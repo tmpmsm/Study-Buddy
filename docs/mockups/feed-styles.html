@@ -1,0 +1,200 @@
+<title>Study Buddy Feed Styles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap">
+<style>
+/* Layout: three scrollable phone frames side by side, each a different feed style, stacking on narrow screens */
+:root {
+  --bg: #eef0f6; --fg: #16182a; --muted: #5d6280; --panel: #ffffff; --line: #d9dcea;
+  --phone: #0f1120; --accent: #4b5bff; --sci: #0ea47a; --tech: #3a7bff; --ai: #9b4bff;
+  --news: #ff6a3d; --phil: #c99400; --self: #e8457c;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --read: "Lexend", "Verdana", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b0c16; --fg: #eceefa; --muted: #9a9fbd; --panel: #161827; --line: #2a2d44; --phone: #05060d; color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #0b0c16; --fg: #eceefa; --muted: #9a9fbd; --panel: #161827; --line: #2a2d44; --phone: #05060d; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--read); }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 48px; max-width: 1180px; margin: 0 auto; }
+h1 { font-family: var(--display); font-size: clamp(28px, 5vw, 40px); margin: 0 0 8px; text-wrap: balance; letter-spacing: -0.02em; }
+.lead { color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 62ch; margin: 0 0 28px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; }
+.opt { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.opt h2 { font-family: var(--display); font-size: 22px; margin: 0; display: flex; gap: 10px; align-items: center; }
+.letter { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 16px; flex: none; }
+.opt p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 14.5px; }
+.like { font-size: 13px; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+
+.phone { background: var(--phone); border-radius: 34px; padding: 10px; width: 100%; max-width: 300px; margin: 0 auto; box-shadow: 0 20px 50px -20px rgba(20,20,60,.45); }
+.screen { height: 560px; border-radius: 26px; overflow: hidden; position: relative; background: #12142a; color: #fff; }
+.bar { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; font-size: 12px; font-weight: 500; background: linear-gradient(#12142aee, #12142a00); }
+.pill { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 99px; color: #fff; }
+
+/* A: full screen snap */
+.snap { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; }
+.snap::-webkit-scrollbar { display: none; }
+.slide { height: 100%; scroll-snap-align: start; padding: 64px 22px 70px; display: flex; flex-direction: column; justify-content: center; gap: 16px; position: relative; }
+.slide h3 { font-family: var(--display); font-size: 27px; line-height: 1.12; margin: 0; }
+.slide .body { font-size: 16px; line-height: 1.65; opacity: .92; }
+.side { position: absolute; right: 12px; bottom: 80px; display: flex; flex-direction: column; gap: 14px; font-size: 11px; text-align: center; }
+.side span { display: block; font-size: 20px; }
+.hint { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 11px; opacity: .6; }
+.quiz { display: flex; flex-direction: column; gap: 8px; }
+.quiz button { font: inherit; font-size: 14px; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid #ffffff33; background: #ffffff14; color: #fff; cursor: pointer; }
+.quiz button.right { background: #0ea47a; border-color: #0ea47a; }
+.quiz button.wrong { background: #ff5a5a55; border-color: #ff5a5a; }
+
+/* B: card feed */
+.feed { height: 100%; overflow-y: auto; padding: 52px 12px 20px; display: flex; flex-direction: column; gap: 12px; background: #f3f4fa; color: #16182a; scrollbar-width: none; }
+.feed::-webkit-scrollbar { display: none; }
+.feedScreen .bar { background: #f3f4faee; color: #16182a; }
+.card { background: #fff; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 8px rgba(30,30,70,.07); }
+.card h3 { font-family: var(--display); font-size: 19px; line-height: 1.2; margin: 0; }
+.card .body { font-size: 14.5px; line-height: 1.6; color: #34384f; }
+.meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #6a6f8c; }
+.acts { display: flex; gap: 16px; font-size: 13px; color: #6a6f8c; }
+.nudge { background: linear-gradient(135deg, #4b5bff, #9b4bff); color: #fff; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.nudge b { font-family: var(--display); font-size: 18px; }
+
+/* C: stories / swipe through pages */
+.story { height: 100%; display: flex; flex-direction: column; }
+.ticks { display: flex; gap: 4px; padding: 44px 16px 0; }
+.ticks i { flex: 1; height: 3px; border-radius: 3px; background: #ffffff40; }
+.ticks i.on { background: #fff; }
+.pages { flex: 1; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.pages::-webkit-scrollbar { display: none; }
+.page { flex: 0 0 100%; scroll-snap-align: start; padding: 22px 22px 30px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.page h3 { font-family: var(--display); font-size: 25px; line-height: 1.15; margin: 0; }
+.page .body { font-size: 16px; line-height: 1.65; opacity: .93; }
+.big { font-family: var(--display); font-size: 64px; line-height: 1; }
+.extra { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; line-height: 1.6; font-size: 14.5px; }
+.box h3 { font-family: var(--display); margin: 0 0 6px; font-size: 18px; }
+</style>
+
+<div class="wrap">
+  <h1>Which feed feels right at 1am?</h1>
+  <p class="lead">Three ways the same cards could scroll. Each phone works, so try scrolling them. The cards use a font called Lexend, which was designed to make reading easier, and dyslexic readers often find it clearer. Tell me which style you like (or mix bits) back in the chat.</p>
+
+  <div class="grid">
+    <!-- A -->
+    <section class="opt">
+      <h2><span class="letter">A</span>Full screen swipe</h2>
+      <p>One idea fills the screen. Swipe up for the next, like TikTok or Reels. Very focused, and the quiz cards slot right into the stream.</p>
+      <div class="phone"><div class="screen">
+        <div class="bar"><span>Study Buddy</span><span>🔥 4 nights</span></div>
+        <div class="snap">
+          <div class="slide" style="background: radial-gradient(120% 80% at 0% 0%, #0ea47a55, transparent), #12142a">
+            <span class="pill" style="background: var(--sci); align-self:flex-start">Science</span>
+            <h3>Your bones are replaced roughly every 10 years</h3>
+            <div class="body">Cells called osteoclasts dissolve old bone while osteoblasts build new bone. So the skeleton you have now is mostly not the one you had a decade ago.</div>
+            <div class="side"><div><span>♡</span>Save</div><div><span>↗</span>Share</div><div><span>＋</span>More</div></div>
+            <div class="hint">swipe up ↑</div>
+          </div>
+          <div class="slide" style="background: radial-gradient(120% 80% at 100% 0%, #9b4bff66, transparent), #12142a">
+            <span class="pill" style="background: var(--ai); align-self:flex-start">AI</span>
+            <h3>What a "token" actually is</h3>
+            <div class="body">AI language models don't read words. They read tokens, chunks of about ¾ of a word. "Unbelievable" might be three tokens: un, believ, able.</div>
+            <div class="side"><div><span>♡</span>Save</div><div><span>↗</span>Share</div><div><span>＋</span>More</div></div>
+          </div>
+          <div class="slide" style="background: #1b1e3a">
+            <span class="pill" style="background: var(--accent); align-self:flex-start">Quick check · from Monday</span>
+            <h3>Roughly how often is your skeleton replaced?</h3>
+            <div class="quiz">
+              <button onclick="pick(this,false)">Every year</button>
+              <button onclick="pick(this,true)">Every 10 years</button>
+              <button onclick="pick(this,false)">Never</button>
+            </div>
+          </div>
+          <div class="slide" style="background: radial-gradient(120% 80% at 50% 100%, #4b5bff88, transparent), #12142a; text-align:center; align-items:center">
+            <div style="font-size:44px">☕</div>
+            <h3>30 minutes in. Pit stop?</h3>
+            <div class="body">You've learned 14 ideas tonight. Your brain stores them better with a break. Keep going if you like.</div>
+          </div>
+        </div>
+      </div></div>
+      <div class="like">Like: TikTok, Reels, Shorts</div>
+    </section>
+
+    <!-- B -->
+    <section class="opt">
+      <h2><span class="letter">B</span>Card feed</h2>
+      <p>Several cards on screen at once, like Instagram or X. Quicker to skim, and you can see what's coming next. Less immersive.</p>
+      <div class="phone"><div class="screen feedScreen">
+        <div class="bar"><span>Study Buddy</span><span>🔥 4 nights</span></div>
+        <div class="feed">
+          <div class="card">
+            <div class="meta"><span class="pill" style="background: var(--phil)">Philosophy</span><span>1 min</span></div>
+            <h3>The Stoic "dichotomy of control"</h3>
+            <div class="body">Epictetus split life into two piles: things you control (your choices, effort, reactions) and things you don't. Worry only about pile one.</div>
+            <div class="acts"><span>♡ Save</span><span>↗ Share</span><span>＋ Go deeper</span></div>
+          </div>
+          <div class="card">
+            <div class="meta"><span class="pill" style="background: var(--news)">Current affairs</span><span>Today</span></div>
+            <h3>Example headline explained in 3 lines</h3>
+            <div class="body">Today's news cards would be written fresh each night: what happened, why it matters, and what to watch next.</div>
+            <div class="acts"><span>♡ Save</span><span>↗ Share</span><span>＋ Go deeper</span></div>
+          </div>
+          <div class="nudge"><b>Quick check 🧠</b><span>What are Epictetus's two piles? Tap to answer.</span></div>
+          <div class="card">
+            <div class="meta"><span class="pill" style="background: var(--tech)">Technology</span><span>1 min</span></div>
+            <h3>Why phones get slower over time</h3>
+            <div class="body">Mostly not old age. Apps get heavier while the chip stays the same, and full storage slows how fast data can be written.</div>
+            <div class="acts"><span>♡ Save</span><span>↗ Share</span><span>＋ Go deeper</span></div>
+          </div>
+          <div class="card">
+            <div class="meta"><span class="pill" style="background: var(--self)">Self improvement</span><span>1 min</span></div>
+            <h3>The 2 minute rule</h3>
+            <div class="body">If a habit feels too big, shrink it until it takes 2 minutes. "Read 1 page" beats "read 1 hour" you never start.</div>
+            <div class="acts"><span>♡ Save</span><span>↗ Share</span><span>＋ Go deeper</span></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="like">Like: Instagram feed, X, Deepstash</div>
+    </section>
+
+    <!-- C -->
+    <section class="opt">
+      <h2><span class="letter">C</span>Stories</h2>
+      <p>Each idea is a short story of 3 to 4 pages. Swipe sideways through the pages, then up for the next idea. Room to explain more, step by step.</p>
+      <div class="phone"><div class="screen">
+        <div class="story" style="background: radial-gradient(130% 70% at 100% 0%, #3a7bff66, transparent), #12142a">
+          <div class="ticks"><i class="on" id="t0"></i><i id="t1"></i><i id="t2"></i></div>
+          <div class="pages" id="pages">
+            <div class="page">
+              <span class="pill" style="background: var(--tech); align-self:flex-start">Technology</span>
+              <h3>How does GPS know where you are?</h3>
+              <div class="body">Swipe → to find out</div>
+            </div>
+            <div class="page">
+              <div class="big">31</div>
+              <div class="body">About 31 GPS satellites circle Earth. Each one constantly shouts out the exact time and where it is.</div>
+            </div>
+            <div class="page">
+              <div class="body">Your phone hears at least 4 of them. The tiny delays between signals tell it how far away each one is, and that pins you down to a few metres.</div>
+              <div class="body" style="opacity:.6; font-size:13px">swipe up for the next idea ↑</div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="like">Like: Instagram Stories, Deepstash ideas</div>
+    </section>
+  </div>
+
+  <div class="extra">
+    <div class="box"><h3>Same in every style</h3>Topic colour tags, a save button, a nightly streak 🔥, quiz cards mixed into the feed, and a pit stop nudge after about 30 minutes.</div>
+    <div class="box"><h3>Example cards</h3>The facts here are real but rough. The current affairs card is a placeholder, because those would be written fresh each night.</div>
+  </div>
+</div>
+
+<script>
+function pick(b, ok) {
+  b.parentElement.querySelectorAll('button').forEach(x => { x.disabled = true; });
+  b.classList.add(ok ? 'right' : 'wrong');
+  if (!ok) b.parentElement.querySelectorAll('button')[1].classList.add('right');
+}
+const pages = document.getElementById('pages');
+pages.addEventListener('scroll', () => {
+  const i = Math.round(pages.scrollLeft / pages.clientWidth);
+  [0,1,2].forEach(n => document.getElementById('t'+n).classList.toggle('on', n <= i));
+});
+</script>
