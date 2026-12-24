@@ -1,7 +1,7 @@
 # Study Buddy — Design
 
 Date: 2026-11-29
-Status: Draft, awaiting owner approval (builder check done)
+Status: Approved by owner (2026-12-24)
 
 ## 1. Intent
 
@@ -57,7 +57,7 @@ Study Buddy is a personal, phone-first app for learning bite-sized ideas, in the
 
 ### 5.1 Subjects and sub-topics
 
-The owner's 16 topics plus the subject lists they shared are organised as **10 big subjects**, each holding many sub-topics. Each subject has its own colour tag. (This list is a proposal for the owner to confirm.)
+The owner's 16 topics plus the subject lists they shared are organised as **10 big subjects**, each holding many sub-topics. Each subject has its own colour tag.
 
 | Subject | Example sub-topics |
 |---|---|
