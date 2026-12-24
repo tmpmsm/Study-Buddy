@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { SUBJECT_IDS } from '../domain/subjects';
 import type { NightStats, Progress, Settings, Story, TrackState } from '../domain/types';
 import type { SBDB } from './db';
-import { defaultSettings } from './repo';
+import { defaultSettings, type MetaKey } from './repo';
 
 export interface BackupFile {
   app: 'study-buddy';
@@ -21,6 +21,10 @@ export interface BackupFile {
 const NOT_OURS = "This isn't a Study Buddy backup.";
 const TOO_NEW = 'This backup is from a newer version of Study Buddy.';
 const DAMAGED = 'This backup file is damaged.';
+const NOT_SAVED = "Couldn't save the backup on this phone.";
+
+// These describe this device's API key, so they never travel in a backup.
+const DEVICE_ONLY: MetaKey[] = ['aiPausedReason', 'lastAiError'];
 
 // Loose objects, so a field this schema doesn't list is restored rather than silently dropped.
 const subject = z.enum(SUBJECT_IDS);
@@ -117,6 +121,7 @@ export async function exportBackup(db: SBDB): Promise<BackupFile> {
   ]);
 
   const meta: Record<string, unknown> = Object.fromEntries(metaKeys.map((key, i) => [key, metaValues[i]]));
+  for (const key of DEVICE_ONLY) delete meta[key];
   if (meta.settings) meta.settings = { ...(meta.settings as Settings), apiKey: '' };
 
   return {
@@ -139,25 +144,51 @@ export async function importBackup(
 
   const file = backupFile.safeParse(raw);
   if (!file.success) return { ok: false, error: DAMAGED };
-  const { stories, progress, nights, meta } = file.data.data;
+  try {
+    return await replaceAll(db, file.data.data);
+  } catch {
+    return { ok: false, error: NOT_SAVED };
+  }
+}
 
+async function replaceAll(
+  db: SBDB,
+  { stories, progress, nights, meta }: BackupFile['data'],
+): Promise<{ ok: true } | { ok: false; error: string }> {
   const tx = db.transaction(STORES, 'readwrite');
+  const writes: Promise<unknown>[] = [];
+  // Handle each promise as it is made: after an abort they all reject, awaited or not.
+  const queue = (p: Promise<unknown>) => {
+    p.catch(() => {});
+    writes.push(p);
+  };
+  queue(tx.done);
   const metaStore = tx.objectStore('meta');
 
-  // The backup holds no key, so carry this device's key across.
+  // The backup holds no key or AI state, so carry this device's own across.
   const apiKey = ((await metaStore.get('settings')) as Settings | undefined)?.apiKey ?? '';
-  const restored = { ...meta };
+  const restored: Record<string, unknown> = { ...meta };
   if (restored.settings || apiKey) {
-    restored.settings = { ...(restored.settings ?? defaultSettings()), apiKey };
+    restored.settings = { ...((restored.settings as Settings | undefined) ?? defaultSettings()), apiKey };
+  }
+  for (const key of DEVICE_ONLY) {
+    const own = await metaStore.get(key);
+    if (own === undefined) delete restored[key];
+    else restored[key] = own;
   }
 
-  await Promise.all([
-    ...STORES.map((name) => tx.objectStore(name).clear()),
-    ...stories.map((s) => tx.objectStore('stories').put(s)),
-    ...progress.map((p) => tx.objectStore('progress').put(p)),
-    ...nights.map((n) => tx.objectStore('nights').put(n)),
-    ...Object.entries(restored).map(([key, value]) => metaStore.put(value, key)),
-    tx.done,
-  ]);
+  try {
+    for (const name of STORES) queue(tx.objectStore(name).clear());
+    for (const s of stories) queue(tx.objectStore('stories').put(s));
+    for (const p of progress) queue(tx.objectStore('progress').put(p));
+    for (const n of nights) queue(tx.objectStore('nights').put(n));
+    for (const [key, value] of Object.entries(restored)) queue(metaStore.put(value, key));
+  } catch {
+    // A record IndexedDB refuses outright. Without the abort, the writes before it would commit.
+    tx.abort();
+    return { ok: false, error: DAMAGED };
+  }
+
+  await Promise.all(writes);
   return { ok: true };
 }

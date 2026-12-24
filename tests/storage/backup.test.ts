@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { exportBackup, importBackup } from '../../src/storage/backup';
 import type { SBDB } from '../../src/storage/db';
 import {
@@ -30,6 +30,68 @@ const snapshot = async (db: SBDB) => ({
 const viaJson = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
 describe('backup', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('leaves the AI pause and last error out of the file', async () => {
+    const db = await filledDb();
+    await setMeta(db, 'aiPausedReason', 'auth');
+    await setMeta(db, 'lastAiError', 'Claude rejected the key');
+
+    const { meta } = (await exportBackup(db)).data;
+    expect(meta).not.toHaveProperty('aiPausedReason');
+    expect(meta).not.toHaveProperty('lastAiError');
+  });
+
+  it("ignores another device's AI pause and error, and keeps its own", async () => {
+    const file = await exportBackup(await filledDb());
+    const foreign = {
+      ...file,
+      data: { ...file.data, meta: { ...file.data.meta, aiPausedReason: 'theirs', lastAiError: 'theirs' } },
+    };
+
+    const clean = await freshDb();
+    expect(await importBackup(clean, foreign)).toEqual({ ok: true });
+    expect(await getMeta(clean, 'aiPausedReason')).toBeUndefined();
+    expect(await getMeta(clean, 'lastAiError')).toBeUndefined();
+
+    const paused = await freshDb();
+    await setMeta(paused, 'aiPausedReason', 'auth');
+    await setMeta(paused, 'lastAiError', 'mine');
+    expect(await importBackup(paused, foreign)).toEqual({ ok: true });
+    expect(await getMeta(paused, 'aiPausedReason')).toBe('auth');
+    expect(await getMeta(paused, 'lastAiError')).toBe('mine');
+  });
+
+  it('changes nothing when a record cannot be written', async () => {
+    const file = await exportBackup(await filledDb());
+    const db = await filledDb();
+    const before = await snapshot(db);
+    // Passes the schema, but IndexedDB cannot copy a function, so put throws.
+    const bad = { ...file, data: { ...file.data, progress: [{ ...prog, extra: () => 0 }] } };
+
+    expect(await importBackup(db, bad)).toEqual({ ok: false, error: 'This backup file is damaged.' });
+    expect(await snapshot(db)).toEqual(before);
+  });
+
+  it('reports a storage failure instead of rejecting, and changes nothing', async () => {
+    const file = await exportBackup(await filledDb());
+    const db = await filledDb();
+    const before = await snapshot(db);
+    const put = IDBObjectStore.prototype.put;
+    // Fail the way a full disk does: the transaction aborts after the writes are queued.
+    vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(function (this: IDBObjectStore, ...args) {
+      const request = put.apply(this, args);
+      if (this.name === 'nights') request.addEventListener('success', () => this.transaction.abort());
+      return request;
+    });
+
+    expect(await importBackup(db, file)).toEqual({ ok: false, error: "Couldn't save the backup on this phone." });
+    vi.restoreAllMocks();
+    expect(await snapshot(db)).toEqual(before);
+  });
+
   it('never exports the API key', async () => {
     const file = await exportBackup(await filledDb());
     expect(file).toMatchObject({ app: 'study-buddy', version: 1 });
