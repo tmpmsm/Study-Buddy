@@ -1,0 +1,7 @@
+{"level": 3, "use": "personal", "core": "time in each city now, day or night there, today or tomorrow there", "asked": "good", "theme": false, "build": "rates", "things": ["airport departure board", "globe with night shadow", "sundial", "hotel wall clocks", "windows showing the sky", "luggage tags"],
+"ideas": [
+{"name": "sky windows", "body": "rounded panes coloured as that city's sky", "holds": "pane colour and sun or moon show day or night, big digits the time", "detail": "no scenery", "own": true, "ground": "#0F1526 #2B6CC4 #B4531F #232B57, dark twin #0B0F1C", "type": "rounded", "rows": "one sky pane per city", "fit": 5},
+{"name": "departure board", "body": "dark board rows, amber digits", "holds": "rows are cities, digits the time", "detail": "no flaps", "own": false, "ground": "#14161A #F2B33D #FFFFFF, same in dark", "type": "default", "rows": "city left, time right", "fit": 4},
+{"name": "daylight strips", "body": "24 hour bar per city, night part dark", "holds": "marker on the bar is now", "detail": "no hour labels", "own": false, "ground": "#FFFFFF #1F2430 #F2A93B, dark twin #15171C", "type": "default", "rows": "name, time, strip", "fit": 4},
+{"name": "calm list", "body": "white card, ink and grey text, blue icons", "holds": "sun or moon beside each time", "detail": "no shapes", "own": false, "ground": "#FFFFFF #1B1D22 #2B6CC4, dark twin #17191E", "type": "default", "rows": "icon, city, time", "fit": 4, "calm": true}
+]}
