@@ -1,0 +1,61 @@
+:root {
+  --bg: #0e0f1a;
+  --surface: #171a2b;
+  --fg: #f1f2fa;
+  --muted: #a3a8c6;
+  --accent: #ffcc33;
+  --font-read: "Lexend", Verdana, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+
+  /* Keep gestures clear of the iOS back swipe and home bar. */
+  --edge-guard: 24px;
+  --bottom-guard: calc(env(safe-area-inset-bottom, 0px) + 16px);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 18px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-read);
+  font-size: 1rem;
+  line-height: 1.6;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+}
+
+.screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px)
+    calc(env(safe-area-inset-right, 0px) + var(--edge-guard))
+    var(--bottom-guard)
+    calc(env(safe-area-inset-left, 0px) + var(--edge-guard));
+}
+
+.story-page {
+  max-width: 34ch;
+}
+
+.muted {
+  color: var(--muted);
+}
