@@ -33,6 +33,8 @@ export default defineConfig({
   ],
   test: {
     environment: "jsdom",
+    // Night keys are local-time logic: pin a zone with clock changes so those tests mean something.
+    env: { TZ: "Europe/London" },
     setupFiles: ["tests/setup.ts"],
     include: ["tests/**/*.test.{ts,tsx}"],
   },

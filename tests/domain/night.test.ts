@@ -2,6 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { addNights, monthKey, nightKey, nightLabel, nightsBetween } from '../../src/domain/night';
 
 // Date constructors here are local time on purpose: a night is a local-time idea.
+describe('test timezone', () => {
+  // Without this the clock-change cases below would pass vacuously on a UTC machine.
+  it('is pinned to Europe/London', () => {
+    expect(new Date(2026, 2, 29, 12).getTimezoneOffset()).toBe(-60);
+    expect(new Date(2026, 2, 28, 12).getTimezoneOffset()).toBe(0);
+  });
+});
+
 describe('nightKey', () => {
   it('counts the small hours as the previous night', () => {
     expect(nightKey(new Date(2026, 11, 24, 1, 30))).toBe('2026-12-23');

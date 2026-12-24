@@ -14,6 +14,21 @@ describe('subjects', () => {
     }
   });
 
+  it('has the agreed neighbours for each subject', () => {
+    expect(Object.fromEntries(SUBJECT_IDS.map((id) => [id, SUBJECTS[id].neighbours]))).toEqual({
+      psychology: ['politics', 'economics', 'philosophy'],
+      philosophy: ['psychology', 'politics', 'science'],
+      economics: ['politics', 'history', 'maths'],
+      history: ['politics', 'economics', 'language'],
+      politics: ['history', 'economics', 'psychology'],
+      language: ['history', 'psychology', 'philosophy'],
+      science: ['earth', 'tech', 'maths'],
+      earth: ['science', 'history', 'economics'],
+      tech: ['maths', 'science', 'economics'],
+      maths: ['tech', 'science', 'economics'],
+    });
+  });
+
   it('gives every subject and the news its own colour', () => {
     expect(new Set(SUBJECT_IDS.map((i) => SUBJECTS[i].color)).size).toBe(10);
     expect(SUBJECT_IDS.map((i) => SUBJECTS[i].color)).not.toContain(NEWS.color);
