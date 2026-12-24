@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest';
+import {
+  allAiStories, allNights, allProgress, clearAll, getMeta, getNight, getProgress, getSettings, getTrack,
+  putAiStory, putNight, putProgress, saveSettings, saveTrack, setMeta,
+} from '../../src/storage/repo';
+import { defaults, freshDb, night, prog, story, track } from './fixtures';
+
+describe('repo', () => {
+  it('creates the four stores at version 1', async () => {
+    const db = await freshDb();
+    expect(db.version).toBe(1);
+    expect([...db.objectStoreNames].sort()).toEqual(['meta', 'nights', 'progress', 'stories']);
+  });
+
+  it('returns default settings and no track when empty', async () => {
+    const db = await freshDb();
+    expect(await getSettings(db)).toEqual(defaults);
+    expect(await getTrack(db)).toBeNull();
+    expect(await getProgress(db, 'none')).toBeUndefined();
+    expect(await getNight(db, '2026-12-20')).toBeUndefined();
+  });
+
+  it('round-trips every kind of record', async () => {
+    const db = await freshDb();
+    await saveSettings(db, { ...defaults, fontScale: 1.15 });
+    await saveTrack(db, track);
+    await putProgress(db, prog);
+    await putNight(db, night);
+    await putAiStory(db, story);
+    await setMeta(db, 'quizRunAllTime', 7);
+
+    expect(await getSettings(db)).toEqual({ ...defaults, fontScale: 1.15 });
+    expect(await getTrack(db)).toEqual(track);
+    expect(await getProgress(db, prog.storyId)).toEqual(prog);
+    expect(await allProgress(db)).toEqual([prog]);
+    expect(await getNight(db, night.night)).toEqual(night);
+    expect(await allNights(db)).toEqual([night]);
+    expect(await allAiStories(db)).toEqual([story]);
+    expect(await getMeta<number>(db, 'quizRunAllTime')).toBe(7);
+  });
+
+  it('clearAll empties every store', async () => {
+    const db = await freshDb();
+    await saveSettings(db, { ...defaults, apiKey: 'sk-x' });
+    await putProgress(db, prog);
+    await putNight(db, night);
+    await putAiStory(db, story);
+    await clearAll(db);
+
+    expect(await getSettings(db)).toEqual(defaults);
+    expect(await allProgress(db)).toEqual([]);
+    expect(await allNights(db)).toEqual([]);
+    expect(await allAiStories(db)).toEqual([]);
+  });
+});
