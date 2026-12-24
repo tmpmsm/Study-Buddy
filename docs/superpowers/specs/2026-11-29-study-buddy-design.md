@@ -23,7 +23,7 @@ Study Buddy is a personal, phone-first app for learning bite-sized ideas, in the
 - Never runs dry: AI adds new stories, follow-ups and daily current affairs.
 
 **Non-goals**
-- Multiple users, logins, social features, comments, followers.
+- Multiple users, logins, social features, comments, followers, leaderboards against other people.
 - App Store / Play Store distribution.
 - Syncing across devices (export/import backup only).
 - A server or backend of any kind.
@@ -121,6 +121,24 @@ Reference mockup: `docs/mockups/feed-styles.html` (option C).
 
 - The builder writes all ~130 starter stories at build time and double-checks the facts. The owner skims them and flags anything odd before or after first use.
 
+### 5.10 Achievements and points (owner chose a mix of badges and an F1-style points table)
+
+**Rule of thumb:** reward learning and coming back, never raw scrolling.
+
+- **Points every night.** Each night is a "race". Points come from:
+  - reading an idea properly (not swiping straight past);
+  - getting quiz answers right (worth the most);
+  - opening "go deeper" follow-ups.
+- **Season table.** Each month is a season. A championship-style table ranks the owner's own seasons against each other (total points, best night, quiz accuracy). It races your past self, with no other players.
+- **Badge cabinet.** Badges to collect, with a little celebration when one unlocks. For example:
+  - streaks: 🔥 7, 30 and 100 nights;
+  - memory: quiz answers right in a row;
+  - breadth: at least one idea read in all 16 topics;
+  - depth: 10 "go deeper" stories opened;
+  - fun ones: night owl (reading after 2am), plus F1-flavoured trophies such as pole position (first quiz of the night right), fastest lap (5 quiz answers right in a row) and grand slam (a perfect week).
+- **Topic levels.** Each topic levels up from Rookie to Champion as its ideas are mastered (quizzed right over time), not just read.
+- **Where it lives:** a Trophies screen (cabinet, topic levels and season table), plus tonight's points shown beside the streak at the top of the feed.
+
 ## 6. Calls I made (owner to check)
 
 - ~8 starter stories per topic (~130).
@@ -131,6 +149,7 @@ Reference mockup: `docs/mockups/feed-styles.html` (option C).
 - Stack: TypeScript, Vite, React, PWA service worker, IndexedDB for storage, official Anthropic TypeScript SDK running in the browser.
 - Settings screen: API key, topic on/off toggles, font size, export/import backup, reset.
 - No push notifications in v1.
+- Points rules: an idea only scores if its pages were actually read (a short minimum time per page). Quiz answers score the most. Exact point values and the badge list are tuned during the build.
 - **Source line, non-news AI stories:** "Written by Claude" plus a "Check this" link that opens a web search for the story's key claim. Only current affairs uses Claude's web search and cites real sources. (Keeps cost and wait down.)
 - **When nothing new is available** (library used up and offline / no key / API error): the feed never stalls. It falls back to due quizzes, then "Rerun" stories (saved first, then older ones, oldest-seen first), with a small banner saying new stories need a connection.
 - **A "night" runs until 4am**, for the streak and for labels like "From Monday", because the owner reads late.
