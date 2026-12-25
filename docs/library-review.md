@@ -19,7 +19,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ A few centimetres a year
 - ❌ A few metres a day
-- ❌ They don't move at all
+- ❌ A few kilometres a year
 
 *Check: plate tectonics speed fingernails Wegener 1912 sea floor spreading 1960s*
 
@@ -59,7 +59,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ The water gets shallower, so the wave slows and piles up
 - ❌ The wind pushes it higher
-- ❌ The Moon pulls it up
+- ❌ The water gets deeper and lifts it
 
 *Check: tsunami speed deep ocean 800 km/h 2004 Indian Ocean 230000 deaths*
 
@@ -79,7 +79,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ A huge volcanic eruption blocked some sunlight
 - ❌ A large meteor struck Europe
-- ❌ The Sun briefly went out
+- ❌ The Gulf Stream stopped flowing
 
 *Check: Tambora 1815 year without a summer 1816 Frankenstein Pinatubo cooling*
 
@@ -138,7 +138,7 @@ Skim each story and flag anything that looks wrong or odd.
 **Quiz:** What do ice cores trap that helps scientists study past climate?
 
 - ✅ Bubbles of ancient air
-- ❌ Frozen fish
+- ❌ Fossil tree rings
 - ❌ Old seawater
 
 *Check: Antarctic ice cores 800,000 years EPICA carbon dioxide 300 ppm*
@@ -159,7 +159,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ Their own weight makes the ice flow and slide
 - ❌ Wind pushes them along
-- ❌ They don't move, they only melt
+- ❌ Earthquakes shake them downhill
 
 *Check: glacier flow ice deformation Jakobshavn speed U-shaped valley*
 
@@ -193,9 +193,9 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Explain:** This slow loop links the world's oceans. A full trip is often put at around 1,000 years. Its Atlantic part helps carry warm water north, which helps keep north-west Europe milder. Scientists are studying whether it is slowing down.
 
-**Takeaway:** Cold, salty water sinking in the North Atlantic drives a slow, ocean-wide loop of currents.
+**Takeaway:** Cold, salty water sinking in the North Atlantic helps drive a slow, ocean-wide loop of currents.
 
-**Quiz:** What makes water sink and drive the ocean conveyor belt?
+**Quiz:** What makes water sink in the North Atlantic?
 
 - ✅ Being cold and salty
 - ❌ Strong winds over the Pacific
@@ -211,7 +211,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Explain:** The oceans have taken in roughly a quarter to a third of the carbon dioxide from burning fossil fuels. That slows warming. But carbon dioxide dissolved in water makes carbonic acid.
 
-**Explain:** Surface seawater has gone from a pH of about 8.2 to about 8.1. It's still slightly alkaline, but that's about 30% more acidic. It makes it harder for corals, shellfish and some plankton to build their shells.
+**Explain:** Surface seawater has gone from a pH of about 8.2 to about 8.1. It's still slightly alkaline, but that's roughly 25 to 30% more acidic. It makes it harder for corals, shellfish and some plankton to build their shells.
 
 **Takeaway:** The ocean absorbs our carbon dioxide, which makes seawater more acidic and harms shell builders.
 
@@ -239,7 +239,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ Its thick carbon dioxide atmosphere traps heat
 - ❌ It's closer to the Sun
-- ❌ It has more active volcanoes than any planet
+- ❌ It spins faster than any other planet
 
 *Check: Venus surface temperature 465 C runaway greenhouse 96% carbon dioxide*
 
@@ -260,7 +260,7 @@ Skim each story and flag anything that looks wrong or odd.
 **Quiz:** When was the last frost fair on the Thames?
 
 - ✅ 1814
-- ❌ 1066
+- ❌ 1683
 - ❌ 1914
 
 *Check: Thames frost fair 1814 Little Ice Age old London Bridge elephant*
@@ -805,7 +805,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ No Roman source says soldiers were paid in salt
 - ❌ 'Salary' has nothing to do with salt
-- ❌ Romans didn't use salt
+- ❌ The word 'salary' is Greek, not Latin
 
 *Check: salary etymology salarium salt myth Roman soldiers*
 
@@ -845,7 +845,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ French, after the Norman Conquest
 - ❌ Old Norse, from the Vikings
-- ❌ Latin, from the Romans
+- ❌ Old English, from Anglo-Saxon farmers
 
 *Check: beef pork mutton Norman French Old English cow pig sheep*
 
@@ -855,7 +855,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Hook:** Six hundred years ago, 'bite' sounded like 'beet' and 'house' sounded like 'hoose'.
 
-**Explain:** Between roughly 1400 and 1700, the long vowels of English moved. Each one shifted up in the mouth, like a row of cars all moving up a place on the grid.
+**Explain:** Between roughly 1400 and 1700, the long vowels of English moved. Most moved up in the mouth, like cars each moving up a place on the grid. The highest ones became two-part sounds.
 
 **Explain:** It's called the Great Vowel Shift. Nobody is sure why it happened. It's one reason Chaucer, writing in the late 1300s, sounds so strange read aloud the way he said it.
 
@@ -885,7 +885,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ Scholars added it to look like Latin
 - ❌ It was once pronounced
-- ❌ Printers ran out of other letters
+- ❌ It came with the word from French
 
 *Check: debt silent b debitum island insula spelling Caxton 1476*
 
@@ -904,7 +904,7 @@ Skim each story and flag anything that looks wrong or odd.
 **Quiz:** Why is the '1,700 words' figure for Shakespeare doubtful?
 
 - ✅ Many of 'his' words turn up in earlier writing
-- ❌ He wrote mostly in Latin
+- ❌ Dictionary makers ignored his plays
 - ❌ Most of his plays are lost
 
 *Check: Shakespeare invented words myth first recorded OED earlier uses*
@@ -945,7 +945,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ A fixed rhyme scheme and metre
 - ❌ Line breaks
-- ❌ Any meaning
+- ❌ Imagery and metaphor
 
 *Check: free verse vers libre Walt Whitman Leaves of Grass 1855*
 
@@ -953,7 +953,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: Free verse*
 
-**Hook:** One shape is spiky, one is blobby. One is called 'bouba', one is 'kiki'. You already know which is which.
+**Hook:** One shape is spiky, one is blobby. One is called 'bouba', one is 'kiki'. Chances are, you know which is which.
 
 **Explain:** In 1929, psychologist Wolfgang Köhler showed people a spiky shape and a rounded one, with two made-up names. Most matched the sharp-sounding name to the spiky shape.
 
@@ -975,7 +975,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Hook:** Why is a dog called 'dog'? There's no good reason, and that's the point.
 
-**Explain:** The Swiss linguist Ferdinand de Saussure argued that the link between a word's sound and its meaning is mostly arbitrary. His students published his lectures in 1916, after his death.
+**Explain:** The Swiss linguist Ferdinand de Saussure argued that the link between a word's sound and its meaning is mostly arbitrary. After his death, two colleagues rebuilt his lectures from students' notes and published them in 1916.
 
 **Explain:** Dog, chien, Hund and perro all mean the same animal. Nothing about the sounds is doggy. Sound-alike words like 'buzz' and the bouba-kiki effect are the exceptions, not the rule.
 
@@ -1005,7 +1005,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ By comparing the languages descended from it
 - ❌ From clay tablets written in it
-- ❌ From recordings made in India
+- ❌ From a dictionary William Jones wrote
 
 *Check: Proto-Indo-European William Jones 1786 Sanskrit Latin Greek*
 
@@ -1019,7 +1019,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Explain:** The pattern is named after Jacob Grimm, of the fairy tales, who described it in 1822. The Danish scholar Rasmus Rask had spotted much of it a few years earlier. It showed that language change follows rules, not chaos.
 
-**Takeaway:** Grimm's law is a regular sound shift, like p to f, that split Germanic languages from Latin's branch.
+**Takeaway:** Grimm's law is a regular sound shift, like p to f, that sets Germanic apart from cousins like Latin.
 
 **Quiz:** Under Grimm's law, which sound did a p often become?
 
@@ -1047,7 +1047,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ Russian speakers were a bit faster at telling some blues apart
 - ❌ Russian speakers can't see the colour blue
-- ❌ Language has no effect on anything at all
+- ❌ Russian speakers see more colours overall
 
 *Check: Winawer 2007 Russian blues goluboy siniy linguistic relativity*
 
@@ -1079,15 +1079,15 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Explain:** Since 2014, F1 has used a 1.6-litre V6 turbo plus electric motors. Until 2025, one motor harvested energy under braking and another recovered it from the turbo. Mercedes reported its unit passing 50% thermal efficiency, far beyond a road car.
 
-**Explain:** The 2026 rules changed the recipe. The turbo motor was dropped, the braking motor got roughly three times more power, and the fuel became fully sustainable. Electric power now makes up about half the total.
+**Explain:** The 2026 rules changed the recipe. The turbo motor was dropped, the braking motor got roughly three times more power, and the fuel became fully sustainable. Electric power now has a far bigger share than before, close to half at peak.
 
-**Takeaway:** F1 uses a small turbo V6 plus electric motors; from 2026, about half its power is electric.
+**Takeaway:** F1 uses a small turbo V6 plus electric motors; from 2026, close to half its peak power can be electric.
 
-**Quiz:** Roughly how much of an F1 power unit's output is electric under the 2026 rules?
+**Quiz:** What did the 2026 F1 rules drop from the power unit?
 
-- ✅ About half
-- ❌ None at all
-- ❌ All of it
+- ✅ The motor that recovered energy from the turbo
+- ❌ The turbocharger itself
+- ❌ The motor that recovers braking energy
 
 *Check: F1 2026 power unit regulations MGU-H dropped MGU-K 350 kW 50% electric*
 
@@ -1099,7 +1099,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Explain:** Air flowing over and under the wing is shaped so the pressure is higher on top than underneath. That pushes the car down. More push means more grip from the tyres, so the car can corner faster.
 
-**Explain:** At high speed, an F1 car makes more downforce than its own weight. In theory, it could drive along a ceiling. Drivers feel around 5 g or more in the fastest corners, as if five times their weight was pulling them sideways.
+**Explain:** At high speed, an F1 car makes more downforce than its own weight. In theory, it could drive along a ceiling. In the fastest corners, drivers can feel up to about 5 g, as if five times their weight was pulling them sideways.
 
 **Takeaway:** Downforce uses air pressure to push the car onto the track, giving more grip in corners.
 
@@ -1126,7 +1126,7 @@ Skim each story and flag anything that looks wrong or odd.
 **Quiz:** How does ground effect create downforce?
 
 - ✅ Air speeds up under the floor, lowering the pressure
-- ❌ Heavy weights are fixed to the floor
+- ❌ Springs press the tyres down harder
 - ❌ Air is blown down onto the car from above
 
 *Check: F1 ground effect Lotus 78 79 Andretti 1978 flat floor 1983 return 2022*
@@ -1181,7 +1181,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Explain:** As tyres wear and overheat, they lose grip, and lap times get slower. That's degradation. At the same time the car burns fuel and gets lighter, which makes it faster. Teams balance the two, lap by lap.
 
-**Takeaway:** Softer tyres are faster but wear quicker, and lap times drop as tyres degrade.
+**Takeaway:** Softer tyres are faster but wear quicker, and lap times get slower as tyres degrade.
 
 **Quiz:** What's the trade-off with a softer F1 tyre?
 
@@ -1197,7 +1197,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Hook:** The fastest F1 pit stops take under two seconds. But each one still costs around 20 seconds. Where does the time go?
 
-**Explain:** The tyre change is quick. The real cost is the pit lane: a speed limit, often 80 km/h, and the extra distance. At many tracks, a stop costs roughly 20 to 25 seconds against staying out.
+**Explain:** The tyre change is quick. The real cost is the pit lane: a speed limit, often 80 km/h, plus slowing down to enter and speeding up to leave. At many tracks, a stop costs roughly 20 to 25 seconds against staying out.
 
 **Explain:** Say fresh tyres are 1 second a lap faster than worn ones, and a stop costs 22 seconds. You need about 22 laps to win the time back. Fewer laps left? Stay out. Real strategy is messier, but that's the core sum.
 
@@ -1267,7 +1267,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ The same as on any other spin
 - ❌ Much higher than usual
-- ❌ Zero
+- ❌ Lower than usual
 
 *Check: gambler's fallacy Monte Carlo 1913 black 26 times in a row*
 
@@ -1279,7 +1279,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Explain:** It sounds wrong, since there are 365 days. But you're not looking for someone with your birthday. Any pair will do, and 23 people make 253 pairs.
 
-**Explain:** With 23 people, the chance is about 51%. With 70, it's over 99.9%. A 22-driver F1 grid has about a 48% chance of two drivers sharing a birthday. These figures assume birthdays are spread evenly through the year.
+**Explain:** With 23 people, the chance is about 51%. With 70, it's over 99.9%. A grid of 22 drivers, as F1 had in 2026, has about a 48% chance of two drivers sharing a birthday. These figures assume birthdays are spread evenly through the year.
 
 **Takeaway:** With just 23 people, there's slightly better than even odds that two share a birthday.
 
@@ -1287,7 +1287,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ There are many possible pairs of people
 - ❌ Most people are born in summer
-- ❌ There are only 52 weeks in a year
+- ❌ Leap years add extra matches
 
 *Check: birthday problem 23 people 50% probability 253 pairs*
 
@@ -1299,7 +1299,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Hook:** Race strategists don't just plan one race. They run it on a computer thousands of times first.
 
-**Explain:** When a problem has too many random parts to solve with a formula, you can simulate it over and over, each time rolling the dice differently, then look at the spread of results.
+**Explain:** Some problems have too many random parts to solve with a formula. So you simulate them over and over, rolling the dice differently each time. Then you look at the spread of results.
 
 **Explain:** Stanislaw Ulam and John von Neumann developed the method in the 1940s, working on nuclear weapons research. It was named after the Monte Carlo casino. F1 teams use simulations like this to test strategies against safety cars, rain and rivals' choices.
 
@@ -2134,7 +2134,7 @@ Skim each story and flag anything that looks wrong or odd.
 **Quiz:** Who, along with Darwin, came up with natural selection?
 
 - ✅ Alfred Russel Wallace
-- ❌ Isaac Newton
+- ❌ Charles Lyell
 - ❌ Gregor Mendel
 
 *Check: natural selection Darwin Wallace 1858 Linnean Society Origin of Species 1859*
@@ -2183,7 +2183,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: Antibiotic resistance*
 
-**Hook:** Your immune system can't read. But it never forgets a face.
+**Hook:** Your immune system can't read. But it's very good at remembering faces.
 
 **Explain:** When a germ invades, your immune system learns its shape and makes antibodies to match. Afterwards, memory cells keep the pattern, so a second attack is beaten faster.
 
@@ -2194,8 +2194,8 @@ Skim each story and flag anything that looks wrong or odd.
 **Quiz:** How does a vaccine protect you?
 
 - ✅ It trains your immune memory without the full disease
-- ❌ It kills every germ in your body
-- ❌ It works as a painkiller
+- ❌ It kills germs directly, like an antibiotic
+- ❌ It makes your blood too warm for germs
 
 *Check: how vaccines work immune memory Jenner 1796 cowpox smallpox eradicated 1980*
 
@@ -2207,7 +2207,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Explain:** Different cells last very different times. The lining of your gut is renewed every few days. Red blood cells last about four months. Fat cells average about ten years.
 
-**Explain:** Some cells stay with you for life, including most neurons in the outer layer of your brain and the cells in the middle of your eye's lens. So there's no clean seven-year reset. You're part brand-new, part original.
+**Explain:** Some cells stay with you for life. They include most neurons in the outer layer of your brain, and the cells in the middle of your eye's lens. So there's no clean seven-year reset. You're part brand-new, part original.
 
 **Takeaway:** Cells renew at very different rates, and some, like many brain cells, last your whole life.
 
@@ -2235,7 +2235,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ Light
 - ❌ Food
-- ❌ Noise
+- ❌ Exercise
 
 *Check: circadian rhythm suprachiasmatic nucleus light jet lag Nobel 2017*
 
@@ -2275,7 +2275,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ From hot to cold
 - ❌ From cold to hot
-- ❌ It doesn't flow at all
+- ❌ From the bigger object to the smaller one
 
 *Check: second law of thermodynamics entropy Clausius 1865 heat flows hot to cold*
 
@@ -2314,7 +2314,7 @@ Skim each story and flag anything that looks wrong or odd.
 **Quiz:** How long does sunlight take to reach Earth?
 
 - ✅ About 8 minutes
-- ❌ Instantly
+- ❌ About 8 seconds
 - ❌ About 8 hours
 
 *Check: sunlight travel time 8 minutes 20 seconds Proxima Centauri 4.2 light years*
@@ -2335,7 +2335,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ Their bones no longer carry their weight
 - ❌ Space radiation dissolves calcium
-- ❌ They eat no dairy in orbit
+- ❌ They drink too little water in orbit
 
 *Check: astronaut bone loss 1-1.5% per month NASA exercise ISS*
 
@@ -2377,7 +2377,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ 256
 - ❌ 8
-- ❌ 1,000
+- ❌ 512
 
 *Check: binary bits bytes 256 values how computers store data*
 
@@ -2427,7 +2427,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Hook:** Plan the shortest round trip through 20 cities. Checking every route by hand would take millions of lifetimes.
 
-**Explain:** Some problems don't halve. They explode. With 10 cities there are 181,440 different round trips. With 20 there are about 60 million billion. Plan a round trip of all 24 tracks on an F1 calendar and the number has 23 digits.
+**Explain:** Some problems don't halve. They explode. With 10 cities there are 181,440 different round trips. With 20 there are about 60 million billion. Plan a round trip of the over 20 tracks on an F1 calendar and the number runs to about 20 digits or more.
 
 **Explain:** This is the travelling salesman problem. No one knows a fast method that's guaranteed to find the best route every time. So delivery firms use clever shortcuts that find very good routes, not perfect ones.
 
@@ -2436,7 +2436,7 @@ Skim each story and flag anything that looks wrong or odd.
 **Quiz:** Why don't delivery firms check every possible route?
 
 - ✅ The number of routes explodes as stops are added
-- ❌ Computers aren't allowed to plan routes
+- ❌ Maps don't have enough detail
 - ❌ Every route is the same length
 
 *Check: travelling salesman problem number of routes factorial heuristics*
@@ -2457,7 +2457,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ It learns patterns from examples
 - ❌ It follows rules a person wrote
-- ❌ It works without any data
+- ❌ It only runs on special AI chips
 
 *Check: machine learning learning from examples versus rules spam filter*
 
@@ -2477,7 +2477,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ The weights between its units
 - ❌ The number of wires in the computer
-- ❌ The language it's written in
+- ❌ The speed of its processor
 
 *Check: neural network weights training Rosenblatt perceptron 1958*
 
@@ -2497,7 +2497,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ By predicting the next piece of text, again and again
 - ❌ By copying a page from a stored database
-- ❌ By asking a human expert in real time
+- ❌ By picking from a list of pre-written answers
 
 *Check: how large language models work next token prediction not a database*
 
@@ -2536,8 +2536,8 @@ Skim each story and flag anything that looks wrong or odd.
 **Quiz:** What does a phishing message try to do?
 
 - ✅ Trick you into giving away access or money
-- ❌ Speed up your internet connection
-- ❌ Repair a virus on your computer
+- ❌ Crash your computer with floods of email
+- ❌ Advertise a real product you might want
 
 *Check: phishing social engineering human element breaches warning signs*
 
@@ -2545,7 +2545,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: Phishing*
 
-**Hook:** Add one letter to a password and you multiply the guesses needed to crack it by 26.
+**Hook:** Add one random letter to a password, and an attacker trying every combination needs 26 times more guesses.
 
 **Explain:** Attackers often just try every combination. Eight random lowercase letters give about 209 billion options. That sounds a lot, but fast hardware can rattle through it quickly.
 
@@ -2557,7 +2557,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ Multiplies the possible combinations by 26
 - ❌ Adds 26 more possible combinations
-- ❌ Makes no difference at all
+- ❌ Doubles the possible combinations
 
 *Check: password length brute force 26^8 combinations password manager*
 
@@ -2569,7 +2569,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Explain:** Imagine sending out open padlocks. Anyone can snap one shut on a box, but only you have the key. That's public-key cryptography: a public key locks, and only the private key unlocks.
 
-**Explain:** Diffie and Hellman published the idea in 1976, and the RSA system followed in 1977. Britain's GCHQ had found versions in secret a few years earlier, revealed in 1997. It's what keeps https web connections private.
+**Explain:** Diffie and Hellman published the idea in 1976, and the RSA system followed in 1977. Britain's GCHQ had found versions in secret a few years earlier, revealed in 1997. It's how https connections are set up securely.
 
 **Takeaway:** Public-key cryptography lets anyone lock a message that only the private key's owner can open.
 
@@ -2577,7 +2577,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ Lock a message so only the private key can open it
 - ❌ Unlock any message sent to anyone
-- ❌ Show who sent every message
+- ❌ Let anyone read messages meant for you
 
 *Check: public key cryptography Diffie Hellman 1976 RSA 1977 GCHQ Cocks*
 
@@ -2618,7 +2618,7 @@ Skim each story and flag anything that looks wrong or odd.
 **Quiz:** Why are prime numbers useful for encryption?
 
 - ✅ Multiplying them is easy, but splitting the result is very hard
-- ❌ They are the only numbers computers can store
+- ❌ Primes are the hardest numbers to multiply
 - ❌ There are only a few of them, so they're easy to hide
 
 *Check: RSA prime factorisation hard Euclid infinitely many primes*

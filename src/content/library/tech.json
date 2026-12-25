@@ -15,7 +15,7 @@
         "answer": "256",
         "wrong": [
           "8",
-          "1,000"
+          "512"
         ]
       },
       "checkQuery": "binary bits bytes 256 values how computers store data"
@@ -66,7 +66,7 @@
       "linkedFrom": "Binary search",
       "hook": "Plan the shortest round trip through 20 cities. Checking every route by hand would take millions of lifetimes.",
       "explain": [
-        "Some problems don't halve. They explode. With 10 cities there are 181,440 different round trips. With 20 there are about 60 million billion. Plan a round trip of all 24 tracks on an F1 calendar and the number has 23 digits.",
+        "Some problems don't halve. They explode. With 10 cities there are 181,440 different round trips. With 20 there are about 60 million billion. Plan a round trip of the over 20 tracks on an F1 calendar and the number runs to about 20 digits or more.",
         "This is the travelling salesman problem. No one knows a fast method that's guaranteed to find the best route every time. So delivery firms use clever shortcuts that find very good routes, not perfect ones."
       ],
       "takeaway": "Some problems grow so fast with size that computers settle for good answers, not perfect ones.",
@@ -74,7 +74,7 @@
         "question": "Why don't delivery firms check every possible route?",
         "answer": "The number of routes explodes as stops are added",
         "wrong": [
-          "Computers aren't allowed to plan routes",
+          "Maps don't have enough detail",
           "Every route is the same length"
         ]
       },
@@ -95,7 +95,7 @@
         "answer": "It learns patterns from examples",
         "wrong": [
           "It follows rules a person wrote",
-          "It works without any data"
+          "It only runs on special AI chips"
         ]
       },
       "checkQuery": "machine learning learning from examples versus rules spam filter"
@@ -115,7 +115,7 @@
         "answer": "The weights between its units",
         "wrong": [
           "The number of wires in the computer",
-          "The language it's written in"
+          "The speed of its processor"
         ]
       },
       "checkQuery": "neural network weights training Rosenblatt perceptron 1958"
@@ -136,7 +136,7 @@
         "answer": "By predicting the next piece of text, again and again",
         "wrong": [
           "By copying a page from a stored database",
-          "By asking a human expert in real time"
+          "By picking from a list of pre-written answers"
         ]
       },
       "checkQuery": "how large language models work next token prediction not a database"
@@ -175,8 +175,8 @@
         "question": "What does a phishing message try to do?",
         "answer": "Trick you into giving away access or money",
         "wrong": [
-          "Speed up your internet connection",
-          "Repair a virus on your computer"
+          "Crash your computer with floods of email",
+          "Advertise a real product you might want"
         ]
       },
       "checkQuery": "phishing social engineering human element breaches warning signs"
@@ -185,7 +185,7 @@
       "id": "password-length",
       "topic": "Why password length matters",
       "linkedFrom": "Phishing",
-      "hook": "Add one letter to a password and you multiply the guesses needed to crack it by 26.",
+      "hook": "Add one random letter to a password, and an attacker trying every combination needs 26 times more guesses.",
       "explain": [
         "Attackers often just try every combination. Eight random lowercase letters give about 209 billion options. That sounds a lot, but fast hardware can rattle through it quickly.",
         "Each extra letter multiplies the total by 26. Twelve letters give about 95 million billion. Length beats clever swaps like 'p@ssw0rd'. Best of all: a different long password for every site, kept in a password manager."
@@ -196,7 +196,7 @@
         "answer": "Multiplies the possible combinations by 26",
         "wrong": [
           "Adds 26 more possible combinations",
-          "Makes no difference at all"
+          "Doubles the possible combinations"
         ]
       },
       "checkQuery": "password length brute force 26^8 combinations password manager"
@@ -208,7 +208,7 @@
       "hook": "How do you share a secret with a website you've never met, while anyone can listen in?",
       "explain": [
         "Imagine sending out open padlocks. Anyone can snap one shut on a box, but only you have the key. That's public-key cryptography: a public key locks, and only the private key unlocks.",
-        "Diffie and Hellman published the idea in 1976, and the RSA system followed in 1977. Britain's GCHQ had found versions in secret a few years earlier, revealed in 1997. It's what keeps https web connections private."
+        "Diffie and Hellman published the idea in 1976, and the RSA system followed in 1977. Britain's GCHQ had found versions in secret a few years earlier, revealed in 1997. It's how https connections are set up securely."
       ],
       "takeaway": "Public-key cryptography lets anyone lock a message that only the private key's owner can open.",
       "quiz": {
@@ -216,7 +216,7 @@
         "answer": "Lock a message so only the private key can open it",
         "wrong": [
           "Unlock any message sent to anyone",
-          "Show who sent every message"
+          "Let anyone read messages meant for you"
         ]
       },
       "checkQuery": "public key cryptography Diffie Hellman 1976 RSA 1977 GCHQ Cocks"
@@ -258,7 +258,7 @@
         "question": "Why are prime numbers useful for encryption?",
         "answer": "Multiplying them is easy, but splitting the result is very hard",
         "wrong": [
-          "They are the only numbers computers can store",
+          "Primes are the hardest numbers to multiply",
           "There are only a few of them, so they're easy to hide"
         ]
       },

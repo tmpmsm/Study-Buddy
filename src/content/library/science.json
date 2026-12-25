@@ -34,7 +34,7 @@
         "question": "Who, along with Darwin, came up with natural selection?",
         "answer": "Alfred Russel Wallace",
         "wrong": [
-          "Isaac Newton",
+          "Charles Lyell",
           "Gregor Mendel"
         ]
       },
@@ -85,7 +85,7 @@
       "id": "how-vaccines-work",
       "topic": "How vaccines work",
       "linkedFrom": "Antibiotic resistance",
-      "hook": "Your immune system can't read. But it never forgets a face.",
+      "hook": "Your immune system can't read. But it's very good at remembering faces.",
       "explain": [
         "When a germ invades, your immune system learns its shape and makes antibodies to match. Afterwards, memory cells keep the pattern, so a second attack is beaten faster.",
         "A vaccine shows your body that shape without the real disease. In 1796, Edward Jenner tested the folk belief that catching cowpox protected you from smallpox. Vaccination grew from his work, and smallpox was declared wiped out in 1980."
@@ -95,8 +95,8 @@
         "question": "How does a vaccine protect you?",
         "answer": "It trains your immune memory without the full disease",
         "wrong": [
-          "It kills every germ in your body",
-          "It works as a painkiller"
+          "It kills germs directly, like an antibiotic",
+          "It makes your blood too warm for germs"
         ]
       },
       "checkQuery": "how vaccines work immune memory Jenner 1796 cowpox smallpox eradicated 1980"
@@ -109,7 +109,7 @@
       "hook": "Myth: every seven years, your body replaces every single cell.",
       "explain": [
         "Different cells last very different times. The lining of your gut is renewed every few days. Red blood cells last about four months. Fat cells average about ten years.",
-        "Some cells stay with you for life, including most neurons in the outer layer of your brain and the cells in the middle of your eye's lens. So there's no clean seven-year reset. You're part brand-new, part original."
+        "Some cells stay with you for life. They include most neurons in the outer layer of your brain, and the cells in the middle of your eye's lens. So there's no clean seven-year reset. You're part brand-new, part original."
       ],
       "takeaway": "Cells renew at very different rates, and some, like many brain cells, last your whole life.",
       "quiz": {
@@ -137,7 +137,7 @@
         "answer": "Light",
         "wrong": [
           "Food",
-          "Noise"
+          "Exercise"
         ]
       },
       "checkQuery": "circadian rhythm suprachiasmatic nucleus light jet lag Nobel 2017"
@@ -177,7 +177,7 @@
         "answer": "From hot to cold",
         "wrong": [
           "From cold to hot",
-          "It doesn't flow at all"
+          "From the bigger object to the smaller one"
         ]
       },
       "checkQuery": "second law of thermodynamics entropy Clausius 1865 heat flows hot to cold"
@@ -216,7 +216,7 @@
         "question": "How long does sunlight take to reach Earth?",
         "answer": "About 8 minutes",
         "wrong": [
-          "Instantly",
+          "About 8 seconds",
           "About 8 hours"
         ]
       },
@@ -237,7 +237,7 @@
         "answer": "Their bones no longer carry their weight",
         "wrong": [
           "Space radiation dissolves calcium",
-          "They eat no dairy in orbit"
+          "They drink too little water in orbit"
         ]
       },
       "checkQuery": "astronaut bone loss 1-1.5% per month NASA exercise ISS"

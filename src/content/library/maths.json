@@ -27,15 +27,15 @@
       "hook": "An F1 engine is only 1.6 litres, smaller than many family cars. Yet the whole power unit makes around 1,000 horsepower.",
       "explain": [
         "Since 2014, F1 has used a 1.6-litre V6 turbo plus electric motors. Until 2025, one motor harvested energy under braking and another recovered it from the turbo. Mercedes reported its unit passing 50% thermal efficiency, far beyond a road car.",
-        "The 2026 rules changed the recipe. The turbo motor was dropped, the braking motor got roughly three times more power, and the fuel became fully sustainable. Electric power now makes up about half the total."
+        "The 2026 rules changed the recipe. The turbo motor was dropped, the braking motor got roughly three times more power, and the fuel became fully sustainable. Electric power now has a far bigger share than before, close to half at peak."
       ],
-      "takeaway": "F1 uses a small turbo V6 plus electric motors; from 2026, about half its power is electric.",
+      "takeaway": "F1 uses a small turbo V6 plus electric motors; from 2026, close to half its peak power can be electric.",
       "quiz": {
-        "question": "Roughly how much of an F1 power unit's output is electric under the 2026 rules?",
-        "answer": "About half",
+        "question": "What did the 2026 F1 rules drop from the power unit?",
+        "answer": "The motor that recovered energy from the turbo",
         "wrong": [
-          "None at all",
-          "All of it"
+          "The turbocharger itself",
+          "The motor that recovers braking energy"
         ]
       },
       "checkQuery": "F1 2026 power unit regulations MGU-H dropped MGU-K 350 kW 50% electric"
@@ -47,7 +47,7 @@
       "hook": "An F1 wing is an aeroplane wing flipped upside down. Instead of lifting the car, it pins it to the track.",
       "explain": [
         "Air flowing over and under the wing is shaped so the pressure is higher on top than underneath. That pushes the car down. More push means more grip from the tyres, so the car can corner faster.",
-        "At high speed, an F1 car makes more downforce than its own weight. In theory, it could drive along a ceiling. Drivers feel around 5 g or more in the fastest corners, as if five times their weight was pulling them sideways."
+        "At high speed, an F1 car makes more downforce than its own weight. In theory, it could drive along a ceiling. In the fastest corners, drivers can feel up to about 5 g, as if five times their weight was pulling them sideways."
       ],
       "takeaway": "Downforce uses air pressure to push the car onto the track, giving more grip in corners.",
       "quiz": {
@@ -74,7 +74,7 @@
         "question": "How does ground effect create downforce?",
         "answer": "Air speeds up under the floor, lowering the pressure",
         "wrong": [
-          "Heavy weights are fixed to the floor",
+          "Springs press the tyres down harder",
           "Air is blown down onto the car from above"
         ]
       },
@@ -129,7 +129,7 @@
         "Pirelli, F1's sole tyre supplier since 2011, brings three dry compounds to each race: soft, medium and hard. Softer tyres grip more but wear faster. In a dry race, each driver must use at least two different compounds.",
         "As tyres wear and overheat, they lose grip, and lap times get slower. That's degradation. At the same time the car burns fuel and gets lighter, which makes it faster. Teams balance the two, lap by lap."
       ],
-      "takeaway": "Softer tyres are faster but wear quicker, and lap times drop as tyres degrade.",
+      "takeaway": "Softer tyres are faster but wear quicker, and lap times get slower as tyres degrade.",
       "quiz": {
         "question": "What's the trade-off with a softer F1 tyre?",
         "answer": "More grip, but it wears out faster",
@@ -146,7 +146,7 @@
       "linkedFrom": "Tyre degradation",
       "hook": "The fastest F1 pit stops take under two seconds. But each one still costs around 20 seconds. Where does the time go?",
       "explain": [
-        "The tyre change is quick. The real cost is the pit lane: a speed limit, often 80 km/h, and the extra distance. At many tracks, a stop costs roughly 20 to 25 seconds against staying out.",
+        "The tyre change is quick. The real cost is the pit lane: a speed limit, often 80 km/h, plus slowing down to enter and speeding up to leave. At many tracks, a stop costs roughly 20 to 25 seconds against staying out.",
         "Say fresh tyres are 1 second a lap faster than worn ones, and a stop costs 22 seconds. You need about 22 laps to win the time back. Fewer laps left? Stay out. Real strategy is messier, but that's the core sum."
       ],
       "takeaway": "A pit stop costs about 20 to 25 seconds, so it only pays if fresh tyres win that time back in the laps left.",
@@ -216,7 +216,7 @@
         "answer": "The same as on any other spin",
         "wrong": [
           "Much higher than usual",
-          "Zero"
+          "Lower than usual"
         ]
       },
       "checkQuery": "gambler's fallacy Monte Carlo 1913 black 26 times in a row"
@@ -228,7 +228,7 @@
       "hook": "Put 23 people in a room, and it's more likely than not that two share a birthday.",
       "explain": [
         "It sounds wrong, since there are 365 days. But you're not looking for someone with your birthday. Any pair will do, and 23 people make 253 pairs.",
-        "With 23 people, the chance is about 51%. With 70, it's over 99.9%. A 22-driver F1 grid has about a 48% chance of two drivers sharing a birthday. These figures assume birthdays are spread evenly through the year."
+        "With 23 people, the chance is about 51%. With 70, it's over 99.9%. A grid of 22 drivers, as F1 had in 2026, has about a 48% chance of two drivers sharing a birthday. These figures assume birthdays are spread evenly through the year."
       ],
       "takeaway": "With just 23 people, there's slightly better than even odds that two share a birthday.",
       "quiz": {
@@ -236,7 +236,7 @@
         "answer": "There are many possible pairs of people",
         "wrong": [
           "Most people are born in summer",
-          "There are only 52 weeks in a year"
+          "Leap years add extra matches"
         ]
       },
       "checkQuery": "birthday problem 23 people 50% probability 253 pairs"
@@ -250,7 +250,7 @@
       "subject": "tech",
       "hook": "Race strategists don't just plan one race. They run it on a computer thousands of times first.",
       "explain": [
-        "When a problem has too many random parts to solve with a formula, you can simulate it over and over, each time rolling the dice differently, then look at the spread of results.",
+        "Some problems have too many random parts to solve with a formula. So you simulate them over and over, rolling the dice differently each time. Then you look at the spread of results.",
         "Stanislaw Ulam and John von Neumann developed the method in the 1940s, working on nuclear weapons research. It was named after the Monte Carlo casino. F1 teams use simulations like this to test strategies against safety cars, rain and rivals' choices."
       ],
       "takeaway": "Monte Carlo simulation runs a random process many times to see the likely spread of results.",

@@ -15,7 +15,7 @@
         "answer": "A few centimetres a year",
         "wrong": [
           "A few metres a day",
-          "They don't move at all"
+          "A few kilometres a year"
         ]
       },
       "checkQuery": "plate tectonics speed fingernails Wegener 1912 sea floor spreading 1960s"
@@ -56,7 +56,7 @@
         "answer": "The water gets shallower, so the wave slows and piles up",
         "wrong": [
           "The wind pushes it higher",
-          "The Moon pulls it up"
+          "The water gets deeper and lifts it"
         ]
       },
       "checkQuery": "tsunami speed deep ocean 800 km/h 2004 Indian Ocean 230000 deaths"
@@ -76,7 +76,7 @@
         "answer": "A huge volcanic eruption blocked some sunlight",
         "wrong": [
           "A large meteor struck Europe",
-          "The Sun briefly went out"
+          "The Gulf Stream stopped flowing"
         ]
       },
       "checkQuery": "Tambora 1815 year without a summer 1816 Frankenstein Pinatubo cooling"
@@ -135,7 +135,7 @@
         "question": "What do ice cores trap that helps scientists study past climate?",
         "answer": "Bubbles of ancient air",
         "wrong": [
-          "Frozen fish",
+          "Fossil tree rings",
           "Old seawater"
         ]
       },
@@ -156,7 +156,7 @@
         "answer": "Their own weight makes the ice flow and slide",
         "wrong": [
           "Wind pushes them along",
-          "They don't move, they only melt"
+          "Earthquakes shake them downhill"
         ]
       },
       "checkQuery": "glacier flow ice deformation Jakobshavn speed U-shaped valley"
@@ -191,9 +191,9 @@
         "In the far North Atlantic, seawater gets cold and salty, which makes it heavy. It sinks and creeps along the ocean floor. Warm water flows in at the surface to replace it.",
         "This slow loop links the world's oceans. A full trip is often put at around 1,000 years. Its Atlantic part helps carry warm water north, which helps keep north-west Europe milder. Scientists are studying whether it is slowing down."
       ],
-      "takeaway": "Cold, salty water sinking in the North Atlantic drives a slow, ocean-wide loop of currents.",
+      "takeaway": "Cold, salty water sinking in the North Atlantic helps drive a slow, ocean-wide loop of currents.",
       "quiz": {
-        "question": "What makes water sink and drive the ocean conveyor belt?",
+        "question": "What makes water sink in the North Atlantic?",
         "answer": "Being cold and salty",
         "wrong": [
           "Strong winds over the Pacific",
@@ -209,7 +209,7 @@
       "hook": "The sea has soaked up a large share of the carbon dioxide we've released. That help comes at a price.",
       "explain": [
         "The oceans have taken in roughly a quarter to a third of the carbon dioxide from burning fossil fuels. That slows warming. But carbon dioxide dissolved in water makes carbonic acid.",
-        "Surface seawater has gone from a pH of about 8.2 to about 8.1. It's still slightly alkaline, but that's about 30% more acidic. It makes it harder for corals, shellfish and some plankton to build their shells."
+        "Surface seawater has gone from a pH of about 8.2 to about 8.1. It's still slightly alkaline, but that's roughly 25 to 30% more acidic. It makes it harder for corals, shellfish and some plankton to build their shells."
       ],
       "takeaway": "The ocean absorbs our carbon dioxide, which makes seawater more acidic and harms shell builders.",
       "quiz": {
@@ -237,7 +237,7 @@
         "answer": "Its thick carbon dioxide atmosphere traps heat",
         "wrong": [
           "It's closer to the Sun",
-          "It has more active volcanoes than any planet"
+          "It spins faster than any other planet"
         ]
       },
       "checkQuery": "Venus surface temperature 465 C runaway greenhouse 96% carbon dioxide"
@@ -259,7 +259,7 @@
         "question": "When was the last frost fair on the Thames?",
         "answer": "1814",
         "wrong": [
-          "1066",
+          "1683",
           "1914"
         ]
       },
