@@ -33,7 +33,7 @@ function renderItem(sb: SB, item: FeedItem, paused: boolean, openSettings: () =>
           onSave={() => void sb.toggleSave(story)}
           saved={sb.saved(story.id)}
           deeperState={sb.deeperState}
-          onDeeper={() => void sb.openDeeper(story)}
+          onDeeper={() => sb.openDeeper(story)}
           onActivity={sb.onActivity}
           paused={paused}
         />

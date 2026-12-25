@@ -6,6 +6,7 @@ import type { Story } from '../domain/types';
 
 const SWIPE_PX = 40;
 const DEEPER_UNAVAILABLE = 'Needs a connection and a Claude key';
+const DEEPER_FAILED = "Couldn't go deeper. Try later.";
 
 export interface StoryViewProps {
   story: Story;
@@ -14,7 +15,8 @@ export interface StoryViewProps {
   onSave(): void;
   saved: boolean;
   deeperState: 'idle' | 'loading' | 'unavailable';
-  onDeeper(): void;
+  /** May resolve to 'failed', to show that the call didn't work. */
+  onDeeper(): void | Promise<unknown>;
   onActivity?(): void;
   /** True while something covers the feed, so the time doesn't count as reading. */
   paused?: boolean;
@@ -165,6 +167,12 @@ export function StoryView({
   const press = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
   const captionId = useId();
+  const [deeperFailed, setDeeperFailed] = useState(false);
+
+  function goDeeper() {
+    setDeeperFailed(false);
+    void Promise.resolve(onDeeper()).then((outcome) => setDeeperFailed(outcome === 'failed'));
+  }
 
   function move(step: 1 | -1) {
     const next = page + step;
@@ -272,7 +280,7 @@ export function StoryView({
           aria-describedby={deeperState === 'unavailable' ? captionId : undefined}
           title={deeperState === 'unavailable' ? DEEPER_UNAVAILABLE : undefined}
           disabled={deeperState !== 'idle'}
-          onClick={onDeeper}
+          onClick={goDeeper}
         >
           {deeperState === 'loading' ? 'Loading…' : '＋ Go deeper'}
         </button>
@@ -285,6 +293,11 @@ export function StoryView({
         {deeperState === 'unavailable' && (
           <p id={captionId} className="action-caption">
             {DEEPER_UNAVAILABLE}
+          </p>
+        )}
+        {deeperFailed && deeperState !== 'unavailable' && (
+          <p className="action-caption" role="status">
+            {DEEPER_FAILED}
           </p>
         )}
       </div>

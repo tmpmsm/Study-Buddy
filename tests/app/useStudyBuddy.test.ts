@@ -376,7 +376,7 @@ describe('useStudyBuddy', () => {
     const before = result.current.items.map((i) => i);
     const source = (before[1] as { story: Story }).story;
 
-    await act(() => result.current.openDeeper(source));
+    expect(await act(() => result.current.openDeeper(source))).toBe('added');
     const items = result.current.items;
     expect(items).toHaveLength(4);
     expect(items[2]).toEqual({ kind: 'story', story: deeperStory(source) });
@@ -405,11 +405,27 @@ describe('useStudyBuddy', () => {
     await ready(result);
     await act(() => result.current.pickTrack('psychology'));
     act(() => result.current.loadMore());
-    await act(() => result.current.openDeeper(trail[0]));
+    expect(await act(() => result.current.openDeeper(trail[0]))).toBe('failed');
     expect(gen.generateDeeper).toHaveBeenCalledTimes(1);
     expect(result.current.items).toHaveLength(3);
     expect(result.current.deeperState).toBe('idle');
     expect(result.current.pointsTonight).toBe(0);
+  });
+
+  it('a rejected key on Go deeper pauses the AI and says why, as the prefetcher does', async () => {
+    const dbName = newDbName();
+    await withKey(dbName, 'sk-bad');
+    const gen = offline();
+    gen.generateDeeper.mockResolvedValue({ ok: false, reason: 'auth' });
+    const { result } = setup({ dbName, generate: gen });
+    await ready(result);
+    await act(() => result.current.pickTrack('psychology'));
+    expect(await act(() => result.current.openDeeper(trail[0]))).toBe('failed');
+    expect(result.current.lastAiError).toBe('Claude rejected the key. Check it in Settings.');
+    expect(result.current.deeperState).toBe('unavailable');
+    const db = await openDb(dbName);
+    expect(await getMeta(db, 'aiPausedReason')).toEqual({ reason: 'auth', keyHash: fingerprint('sk-bad') });
+    db.close();
   });
 
   it("deeper is unavailable once tonight's AI limit is reached, until the next night", async () => {

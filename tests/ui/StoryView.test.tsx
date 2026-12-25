@@ -220,6 +220,19 @@ describe('StoryView', () => {
     expect(onDeeper).toHaveBeenCalledTimes(1);
   });
 
+  it('says so briefly when going deeper fails, and clears it on the next try', async () => {
+    const user = setup();
+    const onDeeper = vi.fn(async () => 'failed' as const);
+    render(<StoryView {...props} story={s3pages} onDeeper={onDeeper} />);
+    expect(screen.queryByText("Couldn't go deeper. Try later.")).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Go deeper' }));
+    expect(await screen.findByText("Couldn't go deeper. Try later.")).toBeVisible();
+    onDeeper.mockResolvedValueOnce('added' as never);
+    await user.click(screen.getByRole('button', { name: 'Go deeper' }));
+    await act(async () => {});
+    expect(screen.queryByText("Couldn't go deeper. Try later.")).toBeNull();
+  });
+
   it('disables Go deeper with a reason when unavailable', () => {
     render(<StoryView {...props} story={s3pages} deeperState="unavailable" />);
     const button = screen.getByRole('button', { name: 'Go deeper' });

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { createClient } from '../ai/client';
 import { atSpendCap, costGBP } from '../ai/cost';
 import * as realGenerate from '../ai/generate';
-import { createPrefetcher, fingerprint } from '../ai/prefetch';
+import { AUTH_MESSAGE, createPrefetcher, fingerprint } from '../ai/prefetch';
 import { promptTopics } from '../ai/prompts';
 import { loadLibrary, type Library } from '../content/library';
 import { evaluateBadges, type BadgeId } from '../domain/badges';
@@ -40,6 +40,8 @@ import { composeItems, itemsOn, seenIds, storiesById, storyOf, type ShownItem } 
 import { blankProgress, recordRead, tonightStats } from './scoring';
 
 export type DeeperState = 'idle' | 'loading' | 'unavailable';
+/** What a Go deeper tap did: added a story, made a call that failed, or made no call. */
+export type DeeperOutcome = 'added' | 'failed' | 'skipped';
 
 export interface SB {
   ready: boolean;
@@ -61,7 +63,7 @@ export interface SB {
   onStoryRead(story: Story, pageMs: number[]): Promise<void>;
   onQuizAnswer(story: Story, correct: boolean): Promise<void>;
   toggleSave(story: Story): Promise<void>;
-  openDeeper(story: Story): Promise<void>;
+  openDeeper(story: Story): Promise<DeeperOutcome>;
   onActivity(): void;
   settings: Settings;
   saveSettings(s: Settings): Promise<void>;
@@ -446,10 +448,10 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
           bump();
         }),
       openDeeper: (story: Story) =>
-        safely('openDeeper', undefined, async () => {
+        safely<DeeperOutcome>('openDeeper', 'failed', async () => {
           const c = begin();
           const { s } = c;
-          if (deeperState(s, navigator.onLine !== false) !== 'idle') return;
+          if (deeperState(s, navigator.onLine !== false) !== 'idle') return 'skipped';
           s.deeperLoading = true;
           bump();
           try {
@@ -464,7 +466,17 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
               const { spend, spendNight } = await addSpend(s.db, tonight(), costGBP(reply.usage));
               if (live(c)) Object.assign(s, { spend, spendNight });
             }
-            if (!reply.ok) return;
+            if (!reply.ok) {
+              if (reply.reason === 'auth') {
+                // The same pause and message as the prefetcher: no more calls with this key.
+                check(c);
+                s.paused = { reason: 'auth', keyHash: fingerprint(s.settings.apiKey) };
+                s.lastAiError = AUTH_MESSAGE;
+                await setMeta(s.db, 'aiPausedReason', s.paused);
+                await setMeta(s.db, 'lastAiError', s.lastAiError);
+              }
+              return 'failed';
+            }
 
             check(c);
             await putAiStory(s.db, reply.story);
@@ -481,6 +493,7 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
               await writeNight(c, { type: 'deeper' });
               await checkBadges(c);
             }
+            return 'added';
           } finally {
             // Success or failure, the button comes back; a failure has inserted nothing.
             s.deeperLoading = false;

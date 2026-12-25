@@ -26,7 +26,7 @@ export function makeStub(over: Partial<SB> = {}): SB {
     onStoryRead: vi.fn(async () => {}),
     onQuizAnswer: vi.fn(async () => {}),
     toggleSave: vi.fn(async () => {}),
-    openDeeper: vi.fn(async () => {}),
+    openDeeper: vi.fn(async () => 'added' as const),
     onActivity: vi.fn(),
     settings: defaultSettings(),
     saveSettings: vi.fn(async () => {}),
