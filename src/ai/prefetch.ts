@@ -29,7 +29,7 @@ export interface PrefetchState {
 const TRAIL_READY = 3;
 const ATTEMPTS = 2;
 const RECENT_TOPICS = 5;
-/** Failed calls allowed per night, so a slot that keeps failing stops costing money. */
+/** Billed but unusable calls allowed per night, so a slot that keeps failing stops costing money. */
 const NIGHTLY_FAILURES = { trail: 4, crossover: 4, news: 2 };
 
 type Slot = keyof typeof NIGHTLY_FAILURES;
@@ -100,7 +100,8 @@ export function createPrefetcher(deps: PrefetchDeps): { run(state: PrefetchState
         await setMeta(db, 'lastAiError', AUTH_MESSAGE);
         return 'stop';
       }
-      await addFailure(state.night, slot);
+      // A call that never got through costs nothing, so it doesn't use up the budget.
+      if (reply.reason !== 'rate' && reply.reason !== 'network') await addFailure(state.night, slot);
       if (reply.reason === 'rate' || reply.reason === 'network' || reply.reason === 'other') {
         await setMeta(db, 'lastAiError', STOP_MESSAGES[reply.reason]);
         return 'stop';

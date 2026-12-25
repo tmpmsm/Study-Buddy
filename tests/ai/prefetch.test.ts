@@ -215,7 +215,7 @@ describe('prefetch', () => {
   const failing = { ok: false, reason: 'invalid' } as const;
 
   it('stops asking for news after two failures, across runs', async () => {
-    gen.generateNews.mockResolvedValue({ ok: false, reason: 'network' });
+    gen.generateNews.mockResolvedValue({ ok: false, reason: 'other' });
     await pf.run(state);
     expect(await getMeta(db, 'newsNight')).toBeUndefined();
     await pf.run(state);
@@ -224,7 +224,18 @@ describe('prefetch', () => {
     expect(gen.generateNews).toHaveBeenCalledTimes(2);
   });
 
-  it.each(['invalid', 'duplicate', 'refusal', 'rate', 'network', 'other'] as const)(
+  it.each(['rate', 'network'] as const)('does not count %s failures, so news still arrives later', async (reason) => {
+    for (let i = 0; i < 3; i++) gen.generateNews.mockResolvedValueOnce({ ok: false, reason });
+    for (let i = 0; i < 3; i++) await pf.run(state);
+    expect(await getMeta(db, 'aiFailures')).toBeUndefined();
+    expect(await getMeta(db, 'newsNight')).toBeUndefined();
+    await pf.run(state);
+    expect(gen.generateNews).toHaveBeenCalledTimes(4);
+    expect(await getMeta(db, 'newsNight')).toBe(NIGHT);
+    expect((await allAiStories(db)).filter((s) => s.subject === 'news')).toHaveLength(2);
+  });
+
+  it.each(['invalid', 'duplicate', 'refusal', 'other'] as const)(
     'stops the trail after four %s failures, across runs',
     async (reason) => {
       gen.generateTrailStory.mockResolvedValue({ ok: false, reason });
