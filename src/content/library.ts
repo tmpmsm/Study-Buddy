@@ -2,6 +2,7 @@
 
 import type { Story, StorySubject, SubjectId } from '../domain/types';
 import { LibraryFileSchema, type StoryInput } from './schema';
+import { toStory } from './toStory';
 
 export interface Library {
   trails: Partial<Record<SubjectId, Story[]>>;
@@ -11,16 +12,14 @@ export interface Library {
 
 export const LIBRARY_LABEL = 'Study Buddy library';
 
-function toStory(input: StoryInput, subject: StorySubject, crossover: boolean): Story {
-  const { checkQuery, ...rest } = input;
-  return {
-    ...rest,
+function libraryStory(input: StoryInput, subject: StorySubject, crossover: boolean): Story {
+  return toStory(input, {
     subject,
-    source: { kind: 'library', label: LIBRARY_LABEL, checkQuery },
+    source: (checkQuery) => ({ kind: 'library', label: LIBRARY_LABEL, checkQuery }),
     origin: 'library',
     createdAt: 0,
-    ...(crossover ? { crossover: true } : {}),
-  };
+    crossover,
+  });
 }
 
 export function loadLibrary(
@@ -40,8 +39,8 @@ export function loadLibrary(
       throw new Error(`Library file ${path} is invalid: ${issues}`);
     }
     const { subject, trail, crossovers } = parsed.data;
-    const trailStories = trail.map((s) => toStory(s, subject, false));
-    const crossStories = crossovers.map(({ subject: to, ...s }) => toStory(s, to, true));
+    const trailStories = trail.map((s) => libraryStory(s, subject, false));
+    const crossStories = crossovers.map(({ subject: to, ...s }) => libraryStory(s, to, true));
     trailStories.forEach((s) => add(path, s));
     crossStories.forEach((s) => add(path, s));
     lib.trails[subject] = [...(lib.trails[subject] ?? []), ...trailStories];
