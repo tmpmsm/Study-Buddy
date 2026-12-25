@@ -372,6 +372,9 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
               ideasTonight: s.nights.get(night)?.ideasRead ?? 0,
               lastExportNight: s.settings.lastExportNight,
               backupReminderNight: s.backupReminderNight,
+              activeNights: [...s.nights.values()].filter(
+                (n) => n.ideasRead + n.quizRight + n.quizWrong + n.deeperOpened > 0,
+              ).length,
               rand: optsRef.current.rand ?? Math.random,
             },
             BATCH,

@@ -6,7 +6,9 @@ import { useStudyBuddy } from '../../src/app/useStudyBuddy';
 import { loadLibrary } from '../../src/content/library';
 import type { FeedItem, Story } from '../../src/domain/types';
 import { openDb } from '../../src/storage/db';
-import { getMeta, getSettings, saveSettings, setMeta } from '../../src/storage/repo';
+import { addNights } from '../../src/domain/night';
+import { emptyNight } from '../../src/domain/points';
+import { getMeta, getSettings, putNight, saveSettings, setMeta } from '../../src/storage/repo';
 
 type Gen = typeof generateModule;
 
@@ -55,6 +57,13 @@ async function withKey(dbName: string, apiKey = 'sk-test') {
   db.close();
 }
 
+/** Nights with something read, ending last night. */
+async function activeNights(dbName: string, count: number) {
+  const db = await openDb(dbName);
+  for (let i = 1; i <= count; i++) await putNight(db, { ...emptyNight(addNights('2026-12-25', -i), null), ideasRead: 1 });
+  db.close();
+}
+
 const storyIds = (items: FeedItem[], kind: FeedItem['kind']) =>
   items.filter((i) => i.kind === kind).map((i) => (i as { story: Story }).story.id);
 
@@ -94,10 +103,10 @@ describe('useStudyBuddy', () => {
     const items = result.current.items;
     expect(items).toHaveLength(63);
     expect(items.every((i) => i !== undefined)).toBe(true);
-    // Fresh stories never repeat, the backup reminder shows once, and reruns take over at the end.
+    // Fresh stories never repeat, there's no backup nag on a first night, and reruns take over at the end.
     const fresh = storyIds(items, 'story');
     expect(new Set(fresh).size).toBe(fresh.length);
-    expect(items.filter((i) => i.kind === 'backup-reminder')).toHaveLength(1);
+    expect(items.filter((i) => i.kind === 'backup-reminder')).toHaveLength(0);
     expect(items.at(-1)!.kind).toBe('rerun');
     expect(result.current.noNewStories).toBe(true);
     expect(result.current.lastAiError).toBeNull();
@@ -210,6 +219,7 @@ describe('useStudyBuddy', () => {
 
   it('shows the backup reminder at most once a night, even after a restart, and not after an export', async () => {
     const dbName = newDbName();
+    await activeNights(dbName, 7);
     const first = setup({ dbName });
     await ready(first.result);
     await act(() => first.result.current.pickTrack('psychology'));
@@ -237,6 +247,20 @@ describe('useStudyBuddy', () => {
     expect(exported.result.current.settings.lastExportNight).toBe('2026-12-26');
     for (let i = 0; i < 3; i++) act(() => exported.result.current.loadMore());
     expect(exported.result.current.items.some((i) => i.kind === 'backup-reminder')).toBe(false);
+  });
+
+  it('waits for 7 nights with activity before the first backup reminder', async () => {
+    const dbName = newDbName();
+    await activeNights(dbName, 6);
+    const { result } = setup({ dbName });
+    await ready(result);
+    await act(() => result.current.pickTrack('psychology'));
+    for (let i = 0; i < 3; i++) act(() => result.current.loadMore());
+    expect(result.current.items.some((i) => i.kind === 'backup-reminder')).toBe(false);
+    // Tonight's first proper read makes the seventh.
+    await act(() => result.current.onStoryRead(trail[0], PROPER));
+    for (let i = 0; i < 3; i++) act(() => result.current.loadMore());
+    expect(result.current.items.filter((i) => i.kind === 'backup-reminder')).toHaveLength(1);
   });
 
   it('rejects a bad backup and keeps data; resets to a first run', async () => {

@@ -26,10 +26,13 @@ export interface FeedSnapshot {
   ideasTonight: number;
   lastExportNight: string | null;
   backupReminderNight: string | null;
+  /** Nights with something read, answered or opened, tonight included. */
+  activeNights: number;
   rand: () => number;
 }
 
 const BACKUP_EVERY_NIGHTS = 14;
+const BACKUP_AFTER_ACTIVE_NIGHTS = 7;
 
 export function storyOf(item: FeedItem): Story | null {
   return 'story' in item ? item.story : null;
@@ -50,13 +53,19 @@ export function seenIds(progress: Iterable<Progress>, tonightItems: FeedItem[]):
   return seen;
 }
 
+/**
+ * Not before 7 nights with activity. Then every 14 nights after the last export, or the last
+ * reminder if that came later, so it never nags night after night.
+ */
 export function isBackupReminderDue(
   lastExportNight: string | null,
   backupReminderNight: string | null,
   tonight: string,
+  activeNights: number,
 ): boolean {
-  if (backupReminderNight === tonight) return false;
-  return lastExportNight === null || nightsBetween(lastExportNight, tonight) >= BACKUP_EVERY_NIGHTS;
+  if (activeNights < BACKUP_AFTER_ACTIVE_NIGHTS) return false;
+  const since = [lastExportNight, backupReminderNight].filter((n): n is string => n !== null).sort().at(-1);
+  return since === undefined || nightsBetween(since, tonight) >= BACKUP_EVERY_NIGHTS;
 }
 
 export function storiesById(library: Library, ai: Story[]): Map<string, Story> {
@@ -141,7 +150,7 @@ export function buildContext(snap: FeedSnapshot, byId = storiesById(snap.library
     reruns,
     fallbackStory,
     pitStopDue: snap.session ? shouldPitStop(snap.session, snap.now) : false,
-    backupReminderDue: isBackupReminderDue(snap.lastExportNight, snap.backupReminderNight, tonight),
+    backupReminderDue: isBackupReminderDue(snap.lastExportNight, snap.backupReminderNight, tonight, snap.activeNights),
     rand: snap.rand,
   };
 }

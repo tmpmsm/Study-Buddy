@@ -45,6 +45,7 @@ function snap(extra: Partial<FeedSnapshot> = {}): FeedSnapshot {
     ideasTonight: 0,
     lastExportNight: TONIGHT,
     backupReminderNight: null,
+    activeNights: 7,
     rand: () => 0,
     ...extra,
   };
@@ -64,12 +65,20 @@ describe('seenIds', () => {
 });
 
 describe('isBackupReminderDue', () => {
-  it('is due with no export or one 14+ nights old, at most once a night', () => {
-    expect(isBackupReminderDue(null, null, TONIGHT)).toBe(true);
-    expect(isBackupReminderDue('2026-12-11', null, TONIGHT)).toBe(true);
-    expect(isBackupReminderDue('2026-12-12', null, TONIGHT)).toBe(false);
-    expect(isBackupReminderDue(null, TONIGHT, TONIGHT)).toBe(false);
-    expect(isBackupReminderDue(null, '2026-12-24', TONIGHT)).toBe(true);
+  it('waits for 7 nights with activity before the first reminder', () => {
+    expect(isBackupReminderDue(null, null, TONIGHT, 6)).toBe(false);
+    expect(isBackupReminderDue(null, null, TONIGHT, 7)).toBe(true);
+  });
+
+  it('then comes every 14 nights after the last export or reminder, at most once a night', () => {
+    expect(isBackupReminderDue('2026-12-11', null, TONIGHT, 20)).toBe(true);
+    expect(isBackupReminderDue('2026-12-12', null, TONIGHT, 20)).toBe(false);
+    expect(isBackupReminderDue(null, TONIGHT, TONIGHT, 20)).toBe(false);
+    // Not every night until the first export: 14 nights after the last reminder.
+    expect(isBackupReminderDue(null, '2026-12-24', TONIGHT, 20)).toBe(false);
+    expect(isBackupReminderDue(null, '2026-12-11', TONIGHT, 20)).toBe(true);
+    // A reminder after an old export also resets the count.
+    expect(isBackupReminderDue('2026-11-01', '2026-12-20', TONIGHT, 20)).toBe(false);
   });
 });
 
@@ -167,5 +176,7 @@ describe('composeItems', () => {
     const out = composeItems(snap({ lastExportNight: null, shown: five }), 3);
     expect(out.added.map((s) => s.item.kind)).toEqual(['backup-reminder', 'story', 'story']);
     expect(out.backupReminderNight).toBe(TONIGHT);
+    const early = composeItems(snap({ lastExportNight: null, shown: five, activeNights: 6 }), 3);
+    expect(early.added.some((s) => s.item.kind === 'backup-reminder')).toBe(false);
   });
 });
