@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadLibrary } from '../../src/content/library';
 import { LibraryFileSchema, StoryInputSchema } from '../../src/content/schema';
-import { SUBJECTS } from '../../src/domain/subjects';
+import { SUBJECT_IDS, SUBJECTS } from '../../src/domain/subjects';
 import type { SubjectId } from '../../src/domain/types';
 
 const valid = {
@@ -66,6 +66,10 @@ describe('loadLibrary', () => {
     expect(Object.keys(lib.trails)).toEqual(
       expect.arrayContaining(['psychology', 'philosophy', 'economics', 'history', 'politics']),
     );
+  });
+
+  it('has a trail for every subject', () => {
+    expect(Object.keys(loadLibrary().trails).sort()).toEqual([...SUBJECT_IDS].sort());
   });
 
   it('has linked trails and crossovers into neighbouring subjects', () => {

@@ -1,0 +1,268 @@
+{
+  "subject": "tech",
+  "trail": [
+    {
+      "id": "binary-ones-and-zeros",
+      "topic": "Binary: ones and zeros",
+      "hook": "Every photo, song and text on your phone is stored as a very long list of 1s and 0s.",
+      "explain": [
+        "A computer is built from billions of tiny switches. Each one is either on or off. Call on 1 and off 0, and you have binary.",
+        "One switch, a bit, gives 2 options. Eight bits, a byte, give 256, enough for every letter, digit and symbol on a keyboard. String enough bytes together and you can store anything, from a lap time to a film."
+      ],
+      "takeaway": "Computers store everything as bits, 1s and 0s; eight bits make a byte with 256 possible values.",
+      "quiz": {
+        "question": "How many different values can one byte (8 bits) hold?",
+        "answer": "256",
+        "wrong": [
+          "8",
+          "1,000"
+        ]
+      },
+      "checkQuery": "binary bits bytes 256 values how computers store data"
+    },
+    {
+      "id": "moores-law",
+      "topic": "Moore's law",
+      "linkedFrom": "Binary: ones and zeros",
+      "hook": "A modern phone chip holds billions of switches. In 1971, a whole processor had about 2,300.",
+      "explain": [
+        "Those switches are transistors. In 1965, Gordon Moore, who went on to co-found Intel, predicted the number on a chip would double every year. In 1975 he revised it to every two years.",
+        "The popular '18 months' version came from someone else at Intel, not Moore. The trend held for decades. Top chips now pack tens of billions of transistors, but shrinking them further is getting much harder."
+      ],
+      "takeaway": "Moore predicted transistor counts on chips would keep doubling, revised in 1975 to every two years.",
+      "quiz": {
+        "question": "In 1975, how often did Gordon Moore say transistor counts would double?",
+        "answer": "Every two years",
+        "wrong": [
+          "Every month",
+          "Every ten years"
+        ]
+      },
+      "checkQuery": "Moore's law 1965 1975 every two years Intel 4004 2300 transistors"
+    },
+    {
+      "id": "binary-search",
+      "topic": "Binary search",
+      "linkedFrom": "Moore's law",
+      "hook": "Pick any number from 1 to a million. A computer can always find it in 20 yes-or-no guesses or fewer.",
+      "explain": [
+        "Guess the middle: 500,000. Too high? Then throw away the top half. Guess the middle of what's left. Each guess cuts the options in half.",
+        "Halve a million 20 times and you're down to one. That's binary search, one of the simplest algorithms. It's how a computer finds a name in a sorted list of millions in a blink. It only works if the list is in order."
+      ],
+      "takeaway": "Binary search halves the options each step, finding one item in a million in about 20 guesses.",
+      "quiz": {
+        "question": "Why can binary search find a number so fast?",
+        "answer": "Each guess halves the options left",
+        "wrong": [
+          "It checks every number at once",
+          "It guesses at random until it's right"
+        ]
+      },
+      "checkQuery": "binary search algorithm halving 20 guesses one million"
+    },
+    {
+      "id": "travelling-salesman",
+      "topic": "The travelling salesman problem",
+      "linkedFrom": "Binary search",
+      "hook": "Plan the shortest round trip through 20 cities. Checking every route by hand would take millions of lifetimes.",
+      "explain": [
+        "Some problems don't halve. They explode. With 10 cities there are 181,440 different round trips. With 20 there are about 60 million billion. Plan a round trip of all 24 tracks on an F1 calendar and the number has 23 digits.",
+        "This is the travelling salesman problem. No one knows a fast method that's guaranteed to find the best route every time. So delivery firms use clever shortcuts that find very good routes, not perfect ones."
+      ],
+      "takeaway": "Some problems grow so fast with size that computers settle for good answers, not perfect ones.",
+      "quiz": {
+        "question": "Why don't delivery firms check every possible route?",
+        "answer": "The number of routes explodes as stops are added",
+        "wrong": [
+          "Computers aren't allowed to plan routes",
+          "Every route is the same length"
+        ]
+      },
+      "checkQuery": "travelling salesman problem number of routes factorial heuristics"
+    },
+    {
+      "id": "machine-learning",
+      "topic": "Machine learning",
+      "linkedFrom": "The travelling salesman problem",
+      "hook": "Nobody can write rules that spot every cat in every photo. So we stopped writing rules.",
+      "explain": [
+        "Traditional programs follow rules a person wrote. Machine learning flips that. You feed the computer lots of examples with the right answers, and it finds the patterns itself.",
+        "Show it thousands of emails marked spam or not spam, and it learns what spam tends to look like. It's like a driver learning a track from laps, not from a rule book. It's only as good as the examples it learns from."
+      ],
+      "takeaway": "Machine learning finds patterns from examples instead of following hand-written rules.",
+      "quiz": {
+        "question": "How does machine learning differ from a traditional program?",
+        "answer": "It learns patterns from examples",
+        "wrong": [
+          "It follows rules a person wrote",
+          "It works without any data"
+        ]
+      },
+      "checkQuery": "machine learning learning from examples versus rules spam filter"
+    },
+    {
+      "id": "neural-networks",
+      "topic": "Neural networks",
+      "linkedFrom": "Machine learning",
+      "hook": "The AI behind face unlock is built from layers of simple maths units, loosely inspired by brain cells.",
+      "explain": [
+        "A neural network is many small units in layers. Each takes in numbers, weighs them, adds them up and passes a result on. The weights decide what the network does.",
+        "Training means nudging millions or billions of weights, bit by bit, to cut the mistakes on known examples. Frank Rosenblatt built an early one, the perceptron, in 1958. Today's networks are vastly bigger and much less like real brains than the name suggests."
+      ],
+      "takeaway": "Neural networks are layers of simple units whose weights are tuned on examples until they get it right.",
+      "quiz": {
+        "question": "What changes when a neural network is trained?",
+        "answer": "The weights between its units",
+        "wrong": [
+          "The number of wires in the computer",
+          "The language it's written in"
+        ]
+      },
+      "checkQuery": "neural network weights training Rosenblatt perceptron 1958"
+    },
+    {
+      "id": "chatbot-database-myth",
+      "topic": "Do chatbots look things up?",
+      "linkedFrom": "Neural networks",
+      "style": "myth",
+      "hook": "Myth: AI chatbots answer by looking things up in a giant database of facts.",
+      "explain": [
+        "A large language model is a huge neural network trained on vast amounts of text. Its job is to predict the next chunk of text, again and again. Out comes an answer, one piece at a time.",
+        "It doesn't store pages to look up. What it learned is spread across its weights. Some chatbots can also search the web, but that's an extra tool bolted on, not how the model itself works."
+      ],
+      "takeaway": "A language model writes by predicting the next piece of text, not by looking facts up.",
+      "quiz": {
+        "question": "How does a large language model produce an answer?",
+        "answer": "By predicting the next piece of text, again and again",
+        "wrong": [
+          "By copying a page from a stored database",
+          "By asking a human expert in real time"
+        ]
+      },
+      "checkQuery": "how large language models work next token prediction not a database"
+    },
+    {
+      "id": "ai-hallucinations",
+      "topic": "AI hallucinations",
+      "linkedFrom": "Do chatbots look things up?",
+      "hook": "In 2023, two New York lawyers were fined after an AI chatbot invented the court cases they cited.",
+      "explain": [
+        "A language model is built to produce text that sounds right. Most of the time, sounding right and being right line up. Sometimes they don't, and the model states something false with total confidence.",
+        "This is called a hallucination. The lawyers' brief quoted cases that never existed, and the judge fined them and their firm $5,000. The lesson: check anything important against a real source."
+      ],
+      "takeaway": "AI can state false things confidently, so check important claims against a real source.",
+      "quiz": {
+        "question": "What is an AI hallucination?",
+        "answer": "A confident answer that is false",
+        "wrong": [
+          "An AI refusing to answer",
+          "A picture made by an AI"
+        ]
+      },
+      "checkQuery": "Mata v Avianca 2023 lawyers fined ChatGPT fake cases hallucination"
+    },
+    {
+      "id": "phishing",
+      "topic": "Phishing",
+      "linkedFrom": "AI hallucinations",
+      "hook": "Many hackers don't break in. They get someone to open the door.",
+      "explain": [
+        "Phishing is a fake message pretending to be someone you trust: your bank, a delivery firm, your boss. It wants you to click a link, type a password or send money.",
+        "It works because it hacks people, not computers. Industry reports regularly find a human slip behind a large share of breaches. Warning signs: urgency, a slightly odd address, and a request you weren't expecting."
+      ],
+      "takeaway": "Phishing tricks people rather than computers, so urgency and odd requests are red flags.",
+      "quiz": {
+        "question": "What does a phishing message try to do?",
+        "answer": "Trick you into giving away access or money",
+        "wrong": [
+          "Speed up your internet connection",
+          "Repair a virus on your computer"
+        ]
+      },
+      "checkQuery": "phishing social engineering human element breaches warning signs"
+    },
+    {
+      "id": "password-length",
+      "topic": "Why password length matters",
+      "linkedFrom": "Phishing",
+      "hook": "Add one letter to a password and you multiply the guesses needed to crack it by 26.",
+      "explain": [
+        "Attackers often just try every combination. Eight random lowercase letters give about 209 billion options. That sounds a lot, but fast hardware can rattle through it quickly.",
+        "Each extra letter multiplies the total by 26. Twelve letters give about 95 million billion. Length beats clever swaps like 'p@ssw0rd'. Best of all: a different long password for every site, kept in a password manager."
+      ],
+      "takeaway": "Every extra character multiplies the possible passwords, so length matters more than tricks.",
+      "quiz": {
+        "question": "What does adding one more random lowercase letter do to a password?",
+        "answer": "Multiplies the possible combinations by 26",
+        "wrong": [
+          "Adds 26 more possible combinations",
+          "Makes no difference at all"
+        ]
+      },
+      "checkQuery": "password length brute force 26^8 combinations password manager"
+    },
+    {
+      "id": "public-key-cryptography",
+      "topic": "Public-key cryptography",
+      "linkedFrom": "Why password length matters",
+      "hook": "How do you share a secret with a website you've never met, while anyone can listen in?",
+      "explain": [
+        "Imagine sending out open padlocks. Anyone can snap one shut on a box, but only you have the key. That's public-key cryptography: a public key locks, and only the private key unlocks.",
+        "Diffie and Hellman published the idea in 1976, and the RSA system followed in 1977. Britain's GCHQ had found versions in secret a few years earlier, revealed in 1997. It's what keeps https web connections private."
+      ],
+      "takeaway": "Public-key cryptography lets anyone lock a message that only the private key's owner can open.",
+      "quiz": {
+        "question": "In public-key cryptography, what can the public key do?",
+        "answer": "Lock a message so only the private key can open it",
+        "wrong": [
+          "Unlock any message sent to anyone",
+          "Show who sent every message"
+        ]
+      },
+      "checkQuery": "public key cryptography Diffie Hellman 1976 RSA 1977 GCHQ Cocks"
+    },
+    {
+      "id": "blockchain",
+      "topic": "How blockchain works",
+      "linkedFrom": "Public-key cryptography",
+      "hook": "Bitcoin has no bank in charge. So who decides who owns what?",
+      "explain": [
+        "A blockchain is a shared record copied across thousands of computers. New transactions are bundled into blocks. Each block carries a digital fingerprint of the one before, so changing an old entry would break every link after it.",
+        "Public and private keys prove who can spend what. Bitcoin, launched in 2009 by the unknown 'Satoshi Nakamoto', was the first big one. Keeping it secure uses a lot of electricity: some estimates compare it to a mid-sized country."
+      ],
+      "takeaway": "A blockchain is a shared, chained record that's very hard to change without everyone noticing.",
+      "quiz": {
+        "question": "Why is it hard to change an old entry on a blockchain?",
+        "answer": "Each block is linked to the one before it",
+        "wrong": [
+          "The record is kept in one locked vault",
+          "A bank checks every change"
+        ]
+      },
+      "checkQuery": "how blockchain works hash chain Bitcoin 2009 Satoshi Nakamoto energy use"
+    }
+  ],
+  "crossovers": [
+    {
+      "id": "primes-guard-cards",
+      "topic": "Prime numbers guard your bank card",
+      "linkedFrom": "Public-key cryptography",
+      "subject": "maths",
+      "hook": "Multiplying two huge prime numbers takes a computer a blink. Undoing it could take longer than the age of the universe.",
+      "explain": [
+        "A prime is a number only divisible by 1 and itself, like 7 or 13. Euclid proved over 2,000 years ago that they never run out.",
+        "The RSA system builds a public key by multiplying two giant primes, each hundreds of digits long. Finding those two primes again from the answer is so hard that no known method on ordinary computers can do it in any useful time."
+      ],
+      "takeaway": "Multiplying primes is easy but splitting the answer back is extremely hard, which keeps RSA safe.",
+      "quiz": {
+        "question": "Why are prime numbers useful for encryption?",
+        "answer": "Multiplying them is easy, but splitting the result is very hard",
+        "wrong": [
+          "They are the only numbers computers can store",
+          "There are only a few of them, so they're easy to hide"
+        ]
+      },
+      "checkQuery": "RSA prime factorisation hard Euclid infinitely many primes"
+    }
+  ]
+}

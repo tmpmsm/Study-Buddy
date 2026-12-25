@@ -1,0 +1,268 @@
+{
+  "subject": "maths",
+  "trail": [
+    {
+      "id": "four-stroke-engine",
+      "topic": "How a four-stroke engine works",
+      "hook": "Suck, squeeze, bang, blow. That's how almost every petrol car engine works, thousands of times a minute.",
+      "explain": [
+        "Suck: the piston moves down and draws in air and fuel. Squeeze: it moves up and compresses them. Bang: a spark ignites the mix, forcing the piston down. Blow: it moves up again and pushes out the exhaust.",
+        "Nikolaus Otto built the first successful four-stroke engine in 1876. A typical road car engine turns only about a third of its fuel's energy into motion, often less. Most of the rest is lost as heat."
+      ],
+      "takeaway": "A four-stroke engine repeats intake, compression, power and exhaust; most fuel energy is lost as heat.",
+      "quiz": {
+        "question": "What happens on the 'bang' stroke?",
+        "answer": "A spark ignites the fuel and pushes the piston down",
+        "wrong": [
+          "Fresh air and fuel are drawn in",
+          "Exhaust gas is pushed out"
+        ]
+      },
+      "checkQuery": "four-stroke engine intake compression power exhaust Otto 1876 efficiency"
+    },
+    {
+      "id": "f1-power-unit",
+      "topic": "F1's hybrid power unit",
+      "linkedFrom": "How a four-stroke engine works",
+      "hook": "An F1 engine is only 1.6 litres, smaller than many family cars. Yet the whole power unit makes around 1,000 horsepower.",
+      "explain": [
+        "Since 2014, F1 has used a 1.6-litre V6 turbo plus electric motors. Until 2025, one motor harvested energy under braking and another recovered it from the turbo. Mercedes reported its unit passing 50% thermal efficiency, far beyond a road car.",
+        "The 2026 rules changed the recipe. The turbo motor was dropped, the braking motor got roughly three times more power, and the fuel became fully sustainable. Electric power now makes up about half the total."
+      ],
+      "takeaway": "F1 uses a small turbo V6 plus electric motors; from 2026, about half its power is electric.",
+      "quiz": {
+        "question": "Roughly how much of an F1 power unit's output is electric under the 2026 rules?",
+        "answer": "About half",
+        "wrong": [
+          "None at all",
+          "All of it"
+        ]
+      },
+      "checkQuery": "F1 2026 power unit regulations MGU-H dropped MGU-K 350 kW 50% electric"
+    },
+    {
+      "id": "downforce",
+      "topic": "Downforce",
+      "linkedFrom": "F1's hybrid power unit",
+      "hook": "An F1 wing is an aeroplane wing flipped upside down. Instead of lifting the car, it pins it to the track.",
+      "explain": [
+        "Air flowing over and under the wing is shaped so the pressure is higher on top than underneath. That pushes the car down. More push means more grip from the tyres, so the car can corner faster.",
+        "At high speed, an F1 car makes more downforce than its own weight. In theory, it could drive along a ceiling. Drivers feel around 5 g or more in the fastest corners, as if five times their weight was pulling them sideways."
+      ],
+      "takeaway": "Downforce uses air pressure to push the car onto the track, giving more grip in corners.",
+      "quiz": {
+        "question": "What does downforce give an F1 car?",
+        "answer": "More grip, so it can corner faster",
+        "wrong": [
+          "A higher top speed on the straights",
+          "Lower fuel use"
+        ]
+      },
+      "checkQuery": "F1 downforce inverted wing more than car weight drive upside down g-force"
+    },
+    {
+      "id": "ground-effect",
+      "topic": "Ground effect",
+      "linkedFrom": "Downforce",
+      "hook": "In 1978, a Lotus won the F1 title partly by turning the whole car into an upside-down wing.",
+      "explain": [
+        "Shape the floor so the gap under the car narrows, and the air rushing through speeds up. Faster air means lower pressure, which sucks the car down. That's ground effect.",
+        "Lotus led the way with the 78 and then the 79, which took Mario Andretti to the 1978 title. Ground effect cars were so fast that F1 required flat floors from 1983. It returned in 2022, along with the bouncing called 'porpoising'. The 2026 rules scaled it back."
+      ],
+      "takeaway": "Ground effect uses the floor to speed up air under the car, lowering pressure and sucking it down.",
+      "quiz": {
+        "question": "How does ground effect create downforce?",
+        "answer": "Air speeds up under the floor, lowering the pressure",
+        "wrong": [
+          "Heavy weights are fixed to the floor",
+          "Air is blown down onto the car from above"
+        ]
+      },
+      "checkQuery": "F1 ground effect Lotus 78 79 Andretti 1978 flat floor 1983 return 2022"
+    },
+    {
+      "id": "drag-cube-law",
+      "topic": "Drag and the cube law",
+      "linkedFrom": "Ground effect",
+      "hook": "To go 10% faster in a straight line, an F1 car needs about a third more power. Blame air.",
+      "explain": [
+        "Downforce has a price: drag, the air pushing back. Drag rises with the square of speed. Double your speed and drag is four times bigger.",
+        "The power needed to beat drag rises even faster, with the cube of speed. Double the speed takes eight times the power. Going 10% faster needs 1.1 × 1.1 × 1.1, about 1.33 times the power. That's why top speeds creep up so slowly."
+      ],
+      "takeaway": "Drag grows with speed squared and the power to beat it with speed cubed, so extra speed is costly.",
+      "quiz": {
+        "question": "If you double your speed, how much more power do you need to beat drag?",
+        "answer": "About eight times as much",
+        "wrong": [
+          "About twice as much",
+          "About four times as much"
+        ]
+      },
+      "checkQuery": "aerodynamic drag speed squared power speed cubed"
+    },
+    {
+      "id": "drs-and-active-aero",
+      "topic": "DRS and what replaced it",
+      "linkedFrom": "Drag and the cube law",
+      "hook": "For 15 seasons, F1 let a chasing driver open a slot in their rear wing to help them pass. Then it changed the rules.",
+      "explain": [
+        "DRS, the drag reduction system, arrived in 2011. In set zones, a driver within a second of the car ahead could open a flap in the rear wing. Less drag meant extra top speed, often 10 km/h or more.",
+        "From 2026, DRS was replaced. Every car can now move parts of its front and rear wings to cut drag on straights. To help passing, a driver close behind gets an extra boost of electric power instead. The details may keep evolving."
+      ],
+      "takeaway": "DRS opened a rear-wing flap to cut drag for overtaking; in 2026 active aero and an electric boost replaced it.",
+      "quiz": {
+        "question": "What did DRS do?",
+        "answer": "Opened a rear-wing flap to cut drag",
+        "wrong": [
+          "Added extra downforce for corners",
+          "Gave the driver an extra gear"
+        ]
+      },
+      "checkQuery": "F1 DRS introduced 2011 replaced 2026 active aerodynamics overtake mode"
+    },
+    {
+      "id": "tyre-degradation",
+      "topic": "Tyre degradation",
+      "linkedFrom": "DRS and what replaced it",
+      "hook": "A soft F1 tyre is fastest for a few laps, then starts to fade. Managing that fade wins races.",
+      "explain": [
+        "Pirelli, F1's sole tyre supplier since 2011, brings three dry compounds to each race: soft, medium and hard. Softer tyres grip more but wear faster. In a dry race, each driver must use at least two different compounds.",
+        "As tyres wear and overheat, they lose grip, and lap times get slower. That's degradation. At the same time the car burns fuel and gets lighter, which makes it faster. Teams balance the two, lap by lap."
+      ],
+      "takeaway": "Softer tyres are faster but wear quicker, and lap times drop as tyres degrade.",
+      "quiz": {
+        "question": "What's the trade-off with a softer F1 tyre?",
+        "answer": "More grip, but it wears out faster",
+        "wrong": [
+          "Less grip, but it lasts the whole race",
+          "More grip, and it lasts longer"
+        ]
+      },
+      "checkQuery": "F1 tyre degradation Pirelli soft medium hard compounds two compound rule"
+    },
+    {
+      "id": "pit-stop-maths",
+      "topic": "Pit stop maths",
+      "linkedFrom": "Tyre degradation",
+      "hook": "The fastest F1 pit stops take under two seconds. But each one still costs around 20 seconds. Where does the time go?",
+      "explain": [
+        "The tyre change is quick. The real cost is the pit lane: a speed limit, often 80 km/h, and the extra distance. At many tracks, a stop costs roughly 20 to 25 seconds against staying out.",
+        "Say fresh tyres are 1 second a lap faster than worn ones, and a stop costs 22 seconds. You need about 22 laps to win the time back. Fewer laps left? Stay out. Real strategy is messier, but that's the core sum."
+      ],
+      "takeaway": "A pit stop costs about 20 to 25 seconds, so it only pays if fresh tyres win that time back in the laps left.",
+      "quiz": {
+        "question": "Where does most of the time lost in a pit stop come from?",
+        "answer": "Driving through the pit lane",
+        "wrong": [
+          "Changing the four tyres",
+          "Refuelling the car"
+        ]
+      },
+      "checkQuery": "F1 pit stop time loss pit lane 20-25 seconds fastest pit stop 1.80"
+    },
+    {
+      "id": "the-undercut",
+      "topic": "The undercut",
+      "linkedFrom": "Pit stop maths",
+      "hook": "Sometimes the fastest way to pass a rival is to stop first.",
+      "explain": [
+        "You're stuck behind a rival. You pit a lap or two before them. On fresh tyres you're much quicker for a few laps, while they're still on worn rubber.",
+        "When they pit, they come out of the pit lane behind you. That's the undercut. It works best when new tyres are a big step faster. The opposite trick, staying out longer on a clear track, is the overcut."
+      ],
+      "takeaway": "The undercut means pitting before a rival and using fresh tyres to get ahead when they stop.",
+      "quiz": {
+        "question": "What is the undercut?",
+        "answer": "Pitting before a rival to gain time on fresh tyres",
+        "wrong": [
+          "Passing a rival on the first corner",
+          "Skipping a pit stop altogether"
+        ]
+      },
+      "checkQuery": "F1 undercut overcut pit strategy fresh tyres"
+    },
+    {
+      "id": "expected-value",
+      "topic": "Expected value",
+      "linkedFrom": "The undercut",
+      "hook": "Should you pit now, or wait in case a safety car makes the stop cheaper? There's a sum for that.",
+      "explain": [
+        "Under a safety car, the field slows down, so a pit stop costs much less time, often around half. Waiting is a bet that one will come out.",
+        "Expected value weighs each outcome by its chance. Say there's a 40% chance a safety car saves you 10 seconds, and a 60% chance waiting costs 2 seconds on old tyres. 0.4 × 10 − 0.6 × 2 = +2.8 seconds. On average, waiting pays."
+      ],
+      "takeaway": "Expected value multiplies each outcome by its chance and adds them up to compare choices.",
+      "quiz": {
+        "question": "How do you work out expected value?",
+        "answer": "Multiply each outcome by its chance, then add them up",
+        "wrong": [
+          "Pick the best possible outcome",
+          "Pick the most likely outcome and ignore the rest"
+        ]
+      },
+      "checkQuery": "expected value probability safety car pit stop strategy"
+    },
+    {
+      "id": "gamblers-fallacy",
+      "topic": "The gambler's fallacy",
+      "linkedFrom": "Expected value",
+      "style": "myth",
+      "hook": "Myth: after a long run of reds on a roulette wheel, black is 'due'.",
+      "explain": [
+        "In 1913, at the Monte Carlo casino, black came up 26 times in a row. Gamblers lost fortunes betting on red, sure the run had to end.",
+        "But the wheel has no memory. On every spin, the chance of red on a single-zero wheel is still 18 in 37. Past spins don't change it. Believing they do is called the gambler's fallacy."
+      ],
+      "takeaway": "Independent events have no memory: a long run doesn't make the other result 'due'.",
+      "quiz": {
+        "question": "After 10 blacks in a row on a fair wheel, what's the chance of red next spin?",
+        "answer": "The same as on any other spin",
+        "wrong": [
+          "Much higher than usual",
+          "Zero"
+        ]
+      },
+      "checkQuery": "gambler's fallacy Monte Carlo 1913 black 26 times in a row"
+    },
+    {
+      "id": "birthday-problem",
+      "topic": "The birthday problem",
+      "linkedFrom": "The gambler's fallacy",
+      "hook": "Put 23 people in a room, and it's more likely than not that two share a birthday.",
+      "explain": [
+        "It sounds wrong, since there are 365 days. But you're not looking for someone with your birthday. Any pair will do, and 23 people make 253 pairs.",
+        "With 23 people, the chance is about 51%. With 70, it's over 99.9%. A 22-driver F1 grid has about a 48% chance of two drivers sharing a birthday. These figures assume birthdays are spread evenly through the year."
+      ],
+      "takeaway": "With just 23 people, there's slightly better than even odds that two share a birthday.",
+      "quiz": {
+        "question": "Why do so few people make a shared birthday likely?",
+        "answer": "There are many possible pairs of people",
+        "wrong": [
+          "Most people are born in summer",
+          "There are only 52 weeks in a year"
+        ]
+      },
+      "checkQuery": "birthday problem 23 people 50% probability 253 pairs"
+    }
+  ],
+  "crossovers": [
+    {
+      "id": "monte-carlo-simulation",
+      "topic": "Monte Carlo simulation",
+      "linkedFrom": "Pit stop maths",
+      "subject": "tech",
+      "hook": "Race strategists don't just plan one race. They run it on a computer thousands of times first.",
+      "explain": [
+        "When a problem has too many random parts to solve with a formula, you can simulate it over and over, each time rolling the dice differently, then look at the spread of results.",
+        "Stanislaw Ulam and John von Neumann developed the method in the 1940s, working on nuclear weapons research. It was named after the Monte Carlo casino. F1 teams use simulations like this to test strategies against safety cars, rain and rivals' choices."
+      ],
+      "takeaway": "Monte Carlo simulation runs a random process many times to see the likely spread of results.",
+      "quiz": {
+        "question": "How does a Monte Carlo simulation work?",
+        "answer": "It runs a random process many times and studies the results",
+        "wrong": [
+          "It solves one exact formula for the answer",
+          "It asks experts to vote on the most likely outcome"
+        ]
+      },
+      "checkQuery": "Monte Carlo method Ulam von Neumann 1940s Los Alamos F1 strategy simulation"
+    }
+  ]
+}

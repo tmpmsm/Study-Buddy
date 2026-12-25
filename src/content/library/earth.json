@@ -1,0 +1,269 @@
+{
+  "subject": "earth",
+  "trail": [
+    {
+      "id": "plate-tectonics",
+      "topic": "Plate tectonics",
+      "hook": "The ground under you is moving right now, at about the speed your fingernails grow.",
+      "explain": [
+        "Earth's outer shell is cracked into giant plates that slide over hot, slowly flowing rock below. They move a few centimetres a year. The Atlantic is getting wider by roughly 2.5 cm every year.",
+        "In 1912, Alfred Wegener argued the continents had drifted apart. Most geologists dismissed him. In the 1960s, maps of the sea floor showed new crust forming and spreading, and the idea won."
+      ],
+      "takeaway": "Earth's surface is broken into plates that move a few centimetres a year.",
+      "quiz": {
+        "question": "How fast do tectonic plates move?",
+        "answer": "A few centimetres a year",
+        "wrong": [
+          "A few metres a day",
+          "They don't move at all"
+        ]
+      },
+      "checkQuery": "plate tectonics speed fingernails Wegener 1912 sea floor spreading 1960s"
+    },
+    {
+      "id": "richter-scale-myth",
+      "topic": "The Richter scale",
+      "linkedFrom": "Plate tectonics",
+      "style": "myth",
+      "hook": "Myth: scientists measure big earthquakes on the Richter scale.",
+      "explain": [
+        "Charles Richter built his scale in 1935 for earthquakes in California. It worked well for those, but it struggled to tell the very biggest quakes apart.",
+        "Today, seismologists mainly use the moment magnitude scale for large quakes. Like Richter's, each whole step up means the ground shakes about 10 times more, and roughly 32 times more energy is released. The biggest ever recorded was a 9.5, in Chile in 1960."
+      ],
+      "takeaway": "Big quakes are now measured on the moment magnitude scale; each step is about 32 times more energy.",
+      "quiz": {
+        "question": "Going up one whole step in magnitude means roughly how much more energy?",
+        "answer": "About 32 times",
+        "wrong": [
+          "About 2 times",
+          "About 1,000 times"
+        ]
+      },
+      "checkQuery": "moment magnitude scale replaced Richter 32 times energy Chile 1960 9.5"
+    },
+    {
+      "id": "tsunamis",
+      "topic": "How tsunamis work",
+      "linkedFrom": "The Richter scale",
+      "hook": "Out at sea, a tsunami can travel as fast as a jet plane and still be hard to spot from a boat.",
+      "explain": [
+        "When an undersea earthquake lifts the sea floor, it shoves up the whole column of water above. In deep ocean, the wave can race at around 800 km/h, but it may be under a metre high.",
+        "Near the coast, the water gets shallow. The wave slows and piles up into a wall of water. In 2004, a magnitude 9.1 quake off Indonesia sent tsunamis across the Indian Ocean, killing about 230,000 people in 14 countries."
+      ],
+      "takeaway": "Tsunamis are fast and low in deep water, then slow and pile up high as they reach the shore.",
+      "quiz": {
+        "question": "Why does a tsunami grow taller near the coast?",
+        "answer": "The water gets shallower, so the wave slows and piles up",
+        "wrong": [
+          "The wind pushes it higher",
+          "The Moon pulls it up"
+        ]
+      },
+      "checkQuery": "tsunami speed deep ocean 800 km/h 2004 Indian Ocean 230000 deaths"
+    },
+    {
+      "id": "tambora-1816",
+      "topic": "The year without a summer",
+      "linkedFrom": "How tsunamis work",
+      "hook": "In 1816, snow fell in New England in June. The cause was a volcano on the other side of the world.",
+      "explain": [
+        "In April 1815, Mount Tambora in Indonesia erupted, the largest eruption in recorded history. It threw a huge cloud of sulphur gas high into the sky, where it reflected sunlight away.",
+        "The next year, harvests failed across Europe and North America. Stuck indoors by the gloom in Switzerland, Mary Shelley began writing Frankenstein. Big eruptions still do this: Pinatubo cooled the globe by about half a degree after 1991."
+      ],
+      "takeaway": "Big volcanic eruptions can cool the whole planet for a year or two by blocking sunlight.",
+      "quiz": {
+        "question": "Why did 1816 have such a cold summer?",
+        "answer": "A huge volcanic eruption blocked some sunlight",
+        "wrong": [
+          "A large meteor struck Europe",
+          "The Sun briefly went out"
+        ]
+      },
+      "checkQuery": "Tambora 1815 year without a summer 1816 Frankenstein Pinatubo cooling"
+    },
+    {
+      "id": "greenhouse-effect",
+      "topic": "The greenhouse effect",
+      "linkedFrom": "The year without a summer",
+      "hook": "Without the greenhouse effect, Earth's average temperature would be about minus 18°C.",
+      "explain": [
+        "Sunlight warms the ground, which gives off heat as infrared. Gases like water vapour and carbon dioxide absorb some of that heat and send part of it back down, like a duvet.",
+        "In 1856, Eunice Foote showed that carbon dioxide warms up more in sunlight than ordinary air. In 1859, John Tyndall measured how gases absorb heat. Thanks to the effect, Earth averages about 15°C. More of these gases means a thicker duvet."
+      ],
+      "takeaway": "Greenhouse gases trap heat, keeping Earth about 33°C warmer than it would be without them.",
+      "quiz": {
+        "question": "What do greenhouse gases do?",
+        "answer": "Absorb heat and send some back to the ground",
+        "wrong": [
+          "Block all sunlight from reaching Earth",
+          "Make holes in the ozone layer"
+        ]
+      },
+      "checkQuery": "greenhouse effect Eunice Foote 1856 Tyndall 1859 minus 18 15 degrees"
+    },
+    {
+      "id": "keeling-curve",
+      "topic": "The Keeling curve",
+      "linkedFrom": "The greenhouse effect",
+      "hook": "Since 1958, a lab on a Hawaiian volcano has measured the air almost every day. The trend only goes one way.",
+      "explain": [
+        "Charles David Keeling began measuring carbon dioxide at Mauna Loa in 1958. It was about 315 parts per million. Now it's over 420.",
+        "The line wiggles each year, as plants in the northern hemisphere soak up carbon in summer and release it in winter. But each year's average is higher than the last. Before the industrial age, it was about 280."
+      ],
+      "takeaway": "Carbon dioxide in the air has risen from about 315 ppm in 1958 to over 420 ppm today.",
+      "quiz": {
+        "question": "What has the Keeling curve measured since 1958?",
+        "answer": "Carbon dioxide in the air",
+        "wrong": [
+          "Sea temperature",
+          "The size of the ozone hole"
+        ]
+      },
+      "checkQuery": "Keeling curve Mauna Loa 1958 315 ppm 420 ppm carbon dioxide"
+    },
+    {
+      "id": "ice-cores",
+      "topic": "Ice cores: bottled old air",
+      "linkedFrom": "The Keeling curve",
+      "hook": "Some ice in Antarctica holds tiny bubbles of air that are around 800,000 years old.",
+      "explain": [
+        "Snow piles up year after year and squashes into ice, trapping air between the grains. Drill down and you pull up a timeline: the deeper the ice, the older the air.",
+        "Cores from Antarctica go back at least 800,000 years. Across all that time, carbon dioxide never rose much above 300 parts per million until the industrial age. Now it's over 420."
+      ],
+      "takeaway": "Air bubbles in ice cores show carbon dioxide is far higher now than at any time in 800,000 years.",
+      "quiz": {
+        "question": "What do ice cores trap that helps scientists study past climate?",
+        "answer": "Bubbles of ancient air",
+        "wrong": [
+          "Frozen fish",
+          "Old seawater"
+        ]
+      },
+      "checkQuery": "Antarctic ice cores 800,000 years EPICA carbon dioxide 300 ppm"
+    },
+    {
+      "id": "glaciers-flow",
+      "topic": "Glaciers are rivers of ice",
+      "linkedFrom": "Ice cores: bottled old air",
+      "hook": "Glaciers look frozen still. In fact they flow downhill like very slow rivers.",
+      "explain": [
+        "When ice gets thick enough, its own weight makes it deform and creep. Glaciers also slide on meltwater underneath. Most move centimetres to metres a day.",
+        "Some are much faster. Greenland's Jakobshavn glacier has been measured moving tens of metres a day. As glaciers flow, they grind rock to dust and carve U-shaped valleys, like many in the Lake District and the Scottish Highlands."
+      ],
+      "takeaway": "Glaciers flow downhill under their own weight, carving valleys as they go.",
+      "quiz": {
+        "question": "Why do glaciers move?",
+        "answer": "Their own weight makes the ice flow and slide",
+        "wrong": [
+          "Wind pushes them along",
+          "They don't move, they only melt"
+        ]
+      },
+      "checkQuery": "glacier flow ice deformation Jakobshavn speed U-shaped valley"
+    },
+    {
+      "id": "sea-ice-myth",
+      "topic": "Melting sea ice and sea level",
+      "linkedFrom": "Glaciers are rivers of ice",
+      "style": "myth",
+      "hook": "Myth: melting Arctic sea ice is a big cause of rising seas.",
+      "explain": [
+        "Sea ice already floats, so it already pushes aside its own weight in water. Melt an ice cube in a glass and the level barely moves. Melting sea ice adds almost nothing to sea level.",
+        "Land ice is different. When glaciers and ice sheets on land melt, that water is new to the sea. Warm water also expands. Together, they've raised the seas about 20 cm since 1900. Greenland's ice alone holds about 7 metres."
+      ],
+      "takeaway": "Melting floating sea ice barely raises sea level; melting land ice and warming water do.",
+      "quiz": {
+        "question": "Which kind of melting ice raises sea level most?",
+        "answer": "Ice on land, like Greenland's ice sheet",
+        "wrong": [
+          "Floating Arctic sea ice",
+          "Icebergs already in the sea"
+        ]
+      },
+      "checkQuery": "does melting sea ice raise sea level land ice Greenland 7 m 20 cm since 1900"
+    },
+    {
+      "id": "ocean-conveyor-belt",
+      "topic": "The ocean conveyor belt",
+      "linkedFrom": "Melting sea ice and sea level",
+      "hook": "A drop of water sinking near Greenland may not see the surface again for about a thousand years.",
+      "explain": [
+        "In the far North Atlantic, seawater gets cold and salty, which makes it heavy. It sinks and creeps along the ocean floor. Warm water flows in at the surface to replace it.",
+        "This slow loop links the world's oceans. A full trip is often put at around 1,000 years. Its Atlantic part helps carry warm water north, which helps keep north-west Europe milder. Scientists are studying whether it is slowing down."
+      ],
+      "takeaway": "Cold, salty water sinking in the North Atlantic drives a slow, ocean-wide loop of currents.",
+      "quiz": {
+        "question": "What makes water sink and drive the ocean conveyor belt?",
+        "answer": "Being cold and salty",
+        "wrong": [
+          "Strong winds over the Pacific",
+          "Being warm and fresh"
+        ]
+      },
+      "checkQuery": "thermohaline circulation global conveyor belt 1000 years AMOC"
+    },
+    {
+      "id": "ocean-acidification",
+      "topic": "Ocean acidification",
+      "linkedFrom": "The ocean conveyor belt",
+      "hook": "The sea has soaked up a large share of the carbon dioxide we've released. That help comes at a price.",
+      "explain": [
+        "The oceans have taken in roughly a quarter to a third of the carbon dioxide from burning fossil fuels. That slows warming. But carbon dioxide dissolved in water makes carbonic acid.",
+        "Surface seawater has gone from a pH of about 8.2 to about 8.1. It's still slightly alkaline, but that's about 30% more acidic. It makes it harder for corals, shellfish and some plankton to build their shells."
+      ],
+      "takeaway": "The ocean absorbs our carbon dioxide, which makes seawater more acidic and harms shell builders.",
+      "quiz": {
+        "question": "What happens when the ocean absorbs carbon dioxide?",
+        "answer": "Seawater becomes more acidic",
+        "wrong": [
+          "Seawater becomes saltier",
+          "The ocean gets colder"
+        ]
+      },
+      "checkQuery": "ocean acidification pH 8.2 to 8.1 30% more acidic quarter of CO2"
+    },
+    {
+      "id": "venus-runaway-greenhouse",
+      "topic": "Venus, a greenhouse gone wrong",
+      "linkedFrom": "Ocean acidification",
+      "hook": "Venus is nearly twice as far from the Sun as Mercury. Yet Venus is the hotter planet.",
+      "explain": [
+        "Venus's air is about 96% carbon dioxide, and it presses down about 90 times harder than Earth's. That thick blanket traps so much heat that the surface sits around 465°C, hot enough to melt lead.",
+        "Scientists think Venus may once have been cooler, perhaps with water. As it warmed, more heat was trapped, which warmed it further. That feedback is called a runaway greenhouse effect."
+      ],
+      "takeaway": "Venus's thick carbon dioxide air traps so much heat it's hotter than Mercury.",
+      "quiz": {
+        "question": "Why is Venus hotter than Mercury?",
+        "answer": "Its thick carbon dioxide atmosphere traps heat",
+        "wrong": [
+          "It's closer to the Sun",
+          "It has more active volcanoes than any planet"
+        ]
+      },
+      "checkQuery": "Venus surface temperature 465 C runaway greenhouse 96% carbon dioxide"
+    }
+  ],
+  "crossovers": [
+    {
+      "id": "thames-frost-fairs",
+      "topic": "Frost fairs on the Thames",
+      "linkedFrom": "Ice cores: bottled old air",
+      "subject": "history",
+      "hook": "Londoners once held fairs on the frozen Thames, with stalls, games and, by one account, an elephant.",
+      "explain": [
+        "From about the 1300s to the 1800s, much of the northern hemisphere was a little cooler. It's called the Little Ice Age. Possible causes include volcanoes and a quiet spell for the Sun.",
+        "The old London Bridge also helped. Its narrow arches slowed the river so it froze more easily. The last frost fair was in 1814. The bridge came down in the 1830s and the Thames hasn't frozen over like that in central London since."
+      ],
+      "takeaway": "In the Little Ice Age, and thanks to the old London Bridge, the Thames froze hard enough for fairs.",
+      "quiz": {
+        "question": "When was the last frost fair on the Thames?",
+        "answer": "1814",
+        "wrong": [
+          "1066",
+          "1914"
+        ]
+      },
+      "checkQuery": "Thames frost fair 1814 Little Ice Age old London Bridge elephant"
+    }
+  ]
+}
