@@ -885,7 +885,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ Scholars added it to look like Latin
 - ❌ It was once pronounced
-- ❌ It came with the word from French
+- ❌ It shows the word came from German
 
 *Check: debt silent b debitum island insula spelling Caxton 1476*
 
@@ -2427,7 +2427,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Hook:** Plan the shortest round trip through 20 cities. Checking every route by hand would take millions of lifetimes.
 
-**Explain:** Some problems don't halve. They explode. With 10 cities there are 181,440 different round trips. With 20 there are about 60 million billion. Plan a round trip of the over 20 tracks on an F1 calendar and the number runs to about 20 digits or more.
+**Explain:** Some problems don't halve. They explode. With 10 cities there are 181,440 different round trips. With 20 there are about 60 million billion. Plan a round trip of the 20-plus tracks on an F1 calendar and the number runs to about 20 digits or more.
 
 **Explain:** This is the travelling salesman problem. No one knows a fast method that's guaranteed to find the best route every time. So delivery firms use clever shortcuts that find very good routes, not perfect ones.
 

@@ -66,7 +66,7 @@
       "linkedFrom": "Binary search",
       "hook": "Plan the shortest round trip through 20 cities. Checking every route by hand would take millions of lifetimes.",
       "explain": [
-        "Some problems don't halve. They explode. With 10 cities there are 181,440 different round trips. With 20 there are about 60 million billion. Plan a round trip of the over 20 tracks on an F1 calendar and the number runs to about 20 digits or more.",
+        "Some problems don't halve. They explode. With 10 cities there are 181,440 different round trips. With 20 there are about 60 million billion. Plan a round trip of the 20-plus tracks on an F1 calendar and the number runs to about 20 digits or more.",
         "This is the travelling salesman problem. No one knows a fast method that's guaranteed to find the best route every time. So delivery firms use clever shortcuts that find very good routes, not perfect ones."
       ],
       "takeaway": "Some problems grow so fast with size that computers settle for good answers, not perfect ones.",
