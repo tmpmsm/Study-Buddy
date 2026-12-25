@@ -1,0 +1,224 @@
+import type Anthropic from '@anthropic-ai/sdk';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type * as generate from '../../src/ai/generate';
+import { createPrefetcher, type PrefetchState } from '../../src/ai/prefetch';
+import { loadLibrary } from '../../src/content/library';
+import { SUBJECTS } from '../../src/domain/subjects';
+import type { Progress, Story, StorySubject, SubjectId } from '../../src/domain/types';
+import type { SBDB } from '../../src/storage/db';
+import { allAiStories, getMeta, putAiStory, putProgress, saveSettings, setMeta } from '../../src/storage/repo';
+import { defaults, freshDb, prog, story as baseStory } from '../storage/fixtures';
+
+const library = loadLibrary();
+const client = {} as Anthropic;
+const usage = { input_tokens: 1000, output_tokens: 1000 };
+const NIGHT = '2026-12-25';
+
+const trail = library.trails.psychology!;
+const allLibraryIdsFor = (s: SubjectId) =>
+  new Set([...library.trails[s]!, ...library.crossovers[s]!].map((x) => x.id));
+/** Every trail story is seen; the library crossovers are not. */
+const trailSeen = () => new Set(trail.map((s) => s.id));
+
+let count = 0;
+function aiStory(subject: StorySubject, extra: Partial<Story> = {}): Story {
+  count += 1;
+  return {
+    ...baseStory,
+    id: `ai-${count}`,
+    topic: `AI topic ${count}`,
+    subject,
+    linkedFrom: undefined,
+    createdAt: count,
+    ...extra,
+  };
+}
+
+function stubs() {
+  return {
+    generateTrailStory: vi.fn(
+      async (_c: Anthropic, a: { subject: SubjectId; recentTopics: string[]; seenTopics: string[] }): Promise<generate.GenResult> => ({
+        ok: true,
+        story: aiStory(a.subject),
+        usage,
+      }),
+    ),
+    generateCrossover: vi.fn(
+      async (_c: Anthropic, a: { from: SubjectId; to: SubjectId; fromTopic: string; seenTopics: string[] }): Promise<generate.GenResult> => ({
+        ok: true,
+        story: aiStory(a.to, { crossover: true, linkedFrom: a.fromTopic }),
+        usage,
+      }),
+    ),
+    generateNews: vi.fn<typeof generate.generateNews>(async () => ({
+      ok: true,
+      stories: [aiStory('news'), aiStory('news')],
+      usage,
+    })),
+    generateDeeper: vi.fn<typeof generate.generateDeeper>(),
+  };
+}
+
+let db: SBDB;
+let gen: ReturnType<typeof stubs>;
+let clientFor: ReturnType<typeof vi.fn<(key: string) => Anthropic>>;
+let pf: ReturnType<typeof createPrefetcher>;
+
+const state: PrefetchState = {
+  apiKey: 'key',
+  track: { current: { subject: 'psychology', startNight: '2026-12-21' }, history: [] },
+  night: NIGHT,
+  seen: new Set<string>(),
+};
+const needsTrail = (): PrefetchState => ({ ...state, seen: allLibraryIdsFor('psychology') });
+const psychTrail = async () => (await allAiStories(db)).filter((s) => s.subject === 'psychology' && !s.crossover);
+
+beforeEach(async () => {
+  db = await freshDb();
+  gen = stubs();
+  clientFor = vi.fn((_key: string) => client);
+  pf = createPrefetcher({ db, library, generate: gen as unknown as typeof generate, clientFor, now: () => 0 });
+});
+
+describe('prefetch', () => {
+  it('does nothing without a key', async () => {
+    await pf.run({ ...needsTrail(), apiKey: '' });
+    expect(clientFor).not.toHaveBeenCalled();
+    expect(gen.generateTrailStory).not.toHaveBeenCalled();
+    expect(gen.generateNews).not.toHaveBeenCalled();
+  });
+
+  it('leaves the trail alone while the library has three unseen', async () => {
+    await pf.run(state);
+    expect(clientFor).toHaveBeenCalledWith('key');
+    expect(gen.generateTrailStory).not.toHaveBeenCalled();
+    expect(gen.generateCrossover).not.toHaveBeenCalled();
+  });
+
+  it('counts unseen library and AI stories together', async () => {
+    await putAiStory(db, aiStory('psychology'));
+    await pf.run({ ...state, seen: new Set(trail.slice(1).map((s) => s.id)) });
+    expect(gen.generateTrailStory).toHaveBeenCalledTimes(1);
+  });
+
+  it('fills three trail stories and fetches news once a night', async () => {
+    await pf.run(needsTrail());
+    expect(await psychTrail()).toHaveLength(3);
+    expect(gen.generateDeeper).not.toHaveBeenCalled();
+    expect(gen.generateNews).toHaveBeenCalledTimes(1);
+    expect((await allAiStories(db)).filter((s) => s.subject === 'news')).toHaveLength(2);
+    expect(await getMeta(db, 'newsNight')).toBe(NIGHT);
+    await pf.run(needsTrail());
+    expect(gen.generateNews).toHaveBeenCalledTimes(1);
+    await pf.run({ ...needsTrail(), night: '2026-12-26' });
+    expect(gen.generateNews).toHaveBeenCalledTimes(2);
+  });
+
+  it('passes every known topic and the last five trail topics', async () => {
+    await pf.run(needsTrail());
+    const [first, second] = gen.generateTrailStory.mock.calls.map((c) => c[1]);
+    expect(first.recentTopics).toEqual(trail.slice(-5).map((s) => s.topic));
+    expect(first.seenTopics).toEqual(expect.arrayContaining([...library.byId.values()].map((s) => s.topic)));
+    const made = (await psychTrail()).sort((a, b) => a.createdAt - b.createdAt)[0];
+    expect(second.recentTopics).toEqual([...trail.slice(-4).map((s) => s.topic), made.topic]);
+    expect(second.seenTopics).toContain(made.topic);
+  });
+
+  it('orders recent topics by when they were read', async () => {
+    const read = (s: Story, readNight: string): Progress => ({ ...prog, storyId: s.id, readNight, lastSeenAt: 1 });
+    await putProgress(db, read(trail[0], '2026-12-24'));
+    await pf.run(needsTrail());
+    expect(gen.generateTrailStory.mock.calls[0][1].recentTopics.at(-1)).toBe(trail[0].topic);
+  });
+
+  it('writes a crossover into an enabled neighbour, rotating by night', async () => {
+    const seen = allLibraryIdsFor('psychology');
+    const neighbours = SUBJECTS.psychology.neighbours;
+    const days = Date.UTC(2026, 11, 25) / 86_400_000;
+    await pf.run({ ...state, seen });
+    expect(gen.generateCrossover).toHaveBeenCalledTimes(1);
+    expect(gen.generateCrossover.mock.calls[0][1]).toMatchObject({
+      from: 'psychology',
+      to: neighbours[days % 3],
+      fromTopic: trail[0].topic,
+    });
+    await pf.run({ ...state, seen });
+    expect(gen.generateCrossover).toHaveBeenCalledTimes(1); // one is ready
+  });
+
+  it('uses the last read trail topic and skips disabled neighbours', async () => {
+    const [off1, off2, on] = SUBJECTS.psychology.neighbours;
+    await saveSettings(db, { ...defaults, disabledSubjects: [off1, off2] });
+    await putProgress(db, { ...prog, storyId: trail[3].id, readNight: '2026-12-22' });
+    await putProgress(db, { ...prog, storyId: trail[1].id, readNight: '2026-12-23' });
+    await pf.run(needsTrail());
+    expect(gen.generateCrossover.mock.calls[0][1]).toMatchObject({ to: on, fromTopic: trail[1].topic });
+  });
+
+  it('skips the crossover when every neighbour is disabled', async () => {
+    await saveSettings(db, { ...defaults, disabledSubjects: [...SUBJECTS.psychology.neighbours] });
+    await pf.run(needsTrail());
+    expect(gen.generateCrossover).not.toHaveBeenCalled();
+    expect(gen.generateNews).toHaveBeenCalledTimes(1);
+  });
+
+  it('adds up spend for the month, including failed calls', async () => {
+    gen.generateTrailStory.mockResolvedValue({ ok: false, reason: 'invalid', usage });
+    await setMeta(db, 'spend', { '2026-11': 1 });
+    await pf.run({ ...state, seen: trailSeen() });
+    const spend = (await getMeta<Record<string, number>>(db, 'spend'))!;
+    const perCall = ((1000 * 2 + 1000 * 10) / 1_000_000) * 0.79;
+    expect(spend['2026-11']).toBe(1);
+    expect(spend['2026-12']).toBeCloseTo(perCall * 3); // two trail tries and the news
+  });
+
+  it('pauses on a rejected key until the key changes', async () => {
+    gen.generateTrailStory.mockResolvedValue({ ok: false, reason: 'auth', usage });
+    await pf.run(needsTrail());
+    await pf.run(needsTrail());
+    expect(gen.generateTrailStory).toHaveBeenCalledTimes(1);
+    expect(gen.generateCrossover).not.toHaveBeenCalled();
+    expect(gen.generateNews).not.toHaveBeenCalled();
+    expect(await getMeta(db, 'lastAiError')).toBe('Claude rejected the key. Check it in Settings.');
+    expect(JSON.stringify(await getMeta(db, 'aiPausedReason'))).toContain('auth');
+    expect(JSON.stringify(await getMeta(db, 'aiPausedReason'))).not.toContain('"key"');
+    await pf.run({ ...needsTrail(), apiKey: 'new-key' });
+    expect(gen.generateTrailStory).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([
+    ['rate', 'Claude is busy. Will try again soon.'],
+    ['network', "Couldn't reach Claude. Will try again soon."],
+    ['other', "Claude didn't work just now. Will try again soon."],
+  ] as const)('stops the run on %s and clears the message after a success', async (reason, message) => {
+    gen.generateTrailStory.mockResolvedValueOnce({ ok: false, reason });
+    await pf.run(needsTrail());
+    expect(gen.generateTrailStory).toHaveBeenCalledTimes(1);
+    expect(gen.generateNews).not.toHaveBeenCalled();
+    expect(await getMeta(db, 'lastAiError')).toBe(message);
+    await pf.run(needsTrail());
+    expect(await psychTrail()).toHaveLength(3);
+    expect(await getMeta(db, 'lastAiError')).toBeNull();
+  });
+
+  it.each(['invalid', 'duplicate', 'refusal'] as const)('tries a %s slot twice, then moves on', async (reason) => {
+    gen.generateTrailStory.mockResolvedValue({ ok: false, reason });
+    gen.generateCrossover.mockResolvedValue({ ok: false, reason });
+    gen.generateNews.mockResolvedValue({ ok: false, reason });
+    await pf.run(needsTrail());
+    expect(gen.generateTrailStory).toHaveBeenCalledTimes(2);
+    expect(gen.generateCrossover).toHaveBeenCalledTimes(2);
+    expect(gen.generateNews).toHaveBeenCalledTimes(2);
+    expect(await getMeta(db, 'newsNight')).toBeUndefined();
+  });
+
+  it('runs once at a time', async () => {
+    const [a, b] = [pf.run(needsTrail()), pf.run(needsTrail())];
+    expect(a).toBe(b);
+    await Promise.all([a, b]);
+    expect(gen.generateTrailStory).toHaveBeenCalledTimes(3);
+    expect(gen.generateNews).toHaveBeenCalledTimes(1);
+    await pf.run({ ...needsTrail(), night: '2026-12-26' }); // free again
+    expect(gen.generateNews).toHaveBeenCalledTimes(2);
+  });
+});

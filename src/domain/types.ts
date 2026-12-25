@@ -83,6 +83,12 @@ export interface Settings {
   lastExportNight: string | null;
 }
 
+/** Why AI calls are stopped. Holds a fingerprint of the key, never the key itself. */
+export interface AiPaused {
+  reason: 'auth';
+  keyHash: string;
+}
+
 export type FeedItem =
   | { kind: 'story'; story: Story }
   | { kind: 'rerun'; story: Story }
