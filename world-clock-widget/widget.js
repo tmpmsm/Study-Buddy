@@ -4,7 +4,6 @@ const CITIES = Object.fromEntries(("London=Europe/London;Dublin=Europe/Dublin;Li
   "Dubai=Asia/Dubai;Abu Dhabi=Asia/Dubai;Doha=Asia/Qatar;Riyadh=Asia/Riyadh;Jeddah=Asia/Riyadh;Bahrain=Asia/Bahrain;Baku=Asia/Baku;Tel Aviv=Asia/Jerusalem;Jerusalem=Asia/Jerusalem;Tehran=Asia/Tehran;Karachi=Asia/Karachi;Delhi=Asia/Kolkata;Mumbai=Asia/Kolkata;Bangalore=Asia/Kolkata;Kathmandu=Asia/Kathmandu;Dhaka=Asia/Dhaka;Bangkok=Asia/Bangkok;Jakarta=Asia/Jakarta;Singapore=Asia/Singapore;Kuala Lumpur=Asia/Kuala_Lumpur;Hong Kong=Asia/Hong_Kong;Shanghai=Asia/Shanghai;Beijing=Asia/Shanghai;Manila=Asia/Manila;Seoul=Asia/Seoul;Tokyo=Asia/Tokyo;Suzuka=Asia/Tokyo;" +
   "Perth=Australia/Perth;Adelaide=Australia/Adelaide;Brisbane=Australia/Brisbane;Sydney=Australia/Sydney;Melbourne=Australia/Melbourne;Auckland=Pacific/Auckland;Wellington=Pacific/Auckland").split(";").map(s => { const [name, zone] = s.split("="); return [name.toLowerCase(), { name, zone }]; }));
 if (CITIES["rio de janeiro"]) CITIES["rio de janeiro"].name = "Rio";
-const EXTRAS = ["Los Angeles", "Dubai", "Singapore", "Sydney", "Paris", "Hong Kong"];
 
 const settingsOf = ctx => ctx.settings ?? Object.fromEntries(Object.entries(widget.settings).map(([key, s]) => [key, s.default]));
 const FORMATS = new Map();
@@ -13,18 +12,18 @@ const formatOf = (locale, options) => { const key = locale + JSON.stringify(opti
 const wall = (zone, now) => { const p = {}; for (const { type, value } of formatOf("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(new Date(now))) p[type] = +value; return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute) / 60000; };
 
 const pick = (typed, fallback) => { const asked = String(typed || "").trim() || fallback; const hit = CITIES[asked.split(",")[0].trim().toLowerCase()]; return hit ? { ...hit } : { name: asked.length > 12 ? "Unknown" : asked, zone: null }; };
-// Every city, with what is true there now. The first is where the iPhone is.
+// Every city, with what is true there now. London leads; the gaps count from the iPhone's own time.
 const places = ctx => {
   const s = settingsOf(ctx), home = ctx.timeZone, mine = wall(home, ctx.now);
-  const here = { name: home.split("/").pop().replace(/_/g, " "), zone: home, here: true };
-  const all = [here, pick(s.city1, "New York"), pick(s.city2, "Tokyo"), ...EXTRAS.map(n => pick(n, n))];
+  const all = [pick("London", "London"), pick(s.city1, "Sydney"), pick(s.city2, "Melbourne"), pick("Brisbane", "Brisbane"), pick("Perth", "Perth")];
   const seen = new Set();
-  return all.filter(c => { const key = c.name.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true; }).slice(0, 7).map(c => {
+  return all.filter(c => { const key = c.name.toLowerCase(); if (seen.has(key)) return false; seen.add(key); return true; }).map(c => {
+    const here = c.zone === home;
     if (!c.zone) return { ...c, night: false, line: "not found", tag: "?", short: "not found" };
     const there = wall(c.zone, ctx.now), hour = Math.floor(there / 60) % 24, days = Math.floor(there / 1440) - Math.floor(mine / 1440);
     const gap = (there - mine) / 60, diff = gap === 0 ? "Same time" : (gap > 0 ? "+" : "\u2212") + Math.abs(Math.round(gap * 100) / 100) + "h";
     const day = days ? formatOf(ctx.locale, { timeZone: c.zone, weekday: "short" }).format(new Date(ctx.now)) : "";
-    return { ...c, tag: days ? day : c.here ? "Here" : diff, night: hour < 6 || hour >= 18, gap, off: there - Math.floor(ctx.now / 60000), line: c.here ? "Here" : gap === 0 ? "Same" : day ? diff + " " + day : diff, short: gap === 0 ? "Same time as you" : Math.abs(Math.round(gap * 100) / 100) + "h " + (gap > 0 ? "ahead" : "behind") };
+    return { ...c, tag: days ? day : here ? "Here" : diff, night: hour < 6 || hour >= 18, gap, off: there - Math.floor(ctx.now / 60000), line: here ? "Here" : gap === 0 ? "Same" : day ? diff + " " + day : diff, short: gap === 0 ? "Same time as you" : Math.abs(Math.round(gap * 100) / 100) + "h " + (gap > 0 ? "ahead" : "behind") };
   });
 };
 
@@ -59,12 +58,12 @@ const hero = (ctx, c) => VStack({ align: "leading", spacing: 2, height: 78, ...L
   time(ctx, c, 48, LEFT));
 
 // Your day from midnight to midnight, one mark per hour: bright is office hours there, faint is awake, empty is asleep.
-const callHours = (ctx, list) => {
+const callHours = (ctx, list, most = 2) => {
   const mine = wall(ctx.timeZone, ctx.now), start = Math.floor(mine / 1440) * 1440;
   return VStack({ align: "leading", spacing: 6, ...LEFT },
     t("Good time to call", 17, "semibold"),
     t("Your day. Bright = 9 to 5 there", 15, "regular", { color: GRAY }),
-    list.filter(c => c.zone).slice(1, 3).map(c => VStack({ align: "leading", spacing: 4, ...LEFT },
+    list.slice(1).filter((c, i, all) => c.zone && (most > 2 || all.findIndex(o => o.off === c.off) === i)).slice(0, most).map(c => VStack({ align: "leading", spacing: 4, ...LEFT },
       t(c.name, 13, "semibold"),
       Dots({ columns: 24, gap: 0.25, shape: "rounded", color: AMBER, maxWidth: "infinity", height: 12, label: "Office hours in " + c.name,
         data: Array.from({ length: 24 }, (_, i) => { const h = ((Math.floor((start + i * 60 + c.gap * 60) / 60) % 24) + 24) % 24; return h >= 9 && h < 17 ? 1 : h >= 7 && h < 22 ? 0.35 : 0; }) }))));
@@ -73,8 +72,8 @@ const callHours = (ctx, list) => {
 widget = {
   layout: 2,
   settings: {
-    city1: { title: "City 1", type: "text", default: "New York" },
-    city2: { title: "City 2", type: "text", default: "Tokyo" },
+    city1: { title: "City 1", type: "text", default: "Sydney" },
+    city2: { title: "City 2", type: "text", default: "Melbourne" },
   },
   initialState: {},
   refreshMinutes: 720,
@@ -94,11 +93,11 @@ widget = {
     if (f === "small") return VStack({ ...col, padding: TOP }, List({ id: "cities", spacing: 0 }, Header({ height: 30, spacing: 4 }, title("World")), list.map(c => tile(ctx, c, 48))));
     if (f === "medium") return VStack({ ...col, padding: TOP }, List({ id: "cities", spacing: 0 }, Header({ height: 30 }, title("World clock")), list.map(c => short(ctx, c, 32))));
     if (f === "large") return VStack(col, List({ id: "cities", spacing: 0 }, Header({ height: 32 }, title("World clock")), list.map(c => row(ctx, c, 56))));
-    const [here, ...others] = list;
+    const [first, ...others] = list;
     if (f === "extraWide") return HStack({ ...root, spacing: 32, align: "top" },
-      VStack({ align: "leading", spacing: 24, ...LEFT }, hero(ctx, here), callHours(ctx, list)),
+      VStack({ align: "leading", spacing: 24, ...LEFT }, hero(ctx, first), callHours(ctx, list, 4)),
       VStack({ align: "leading", spacing: 0, ...LEFT }, board(ctx, 56, others)));
-    return VStack({ ...col, spacing: 16 }, hero(ctx, here), callHours(ctx, list), List({ id: "cities", spacing: 0 }, others.map(c => short(ctx, c, 40))));
+    return VStack({ ...col, spacing: 16 }, hero(ctx, first), callHours(ctx, list), board(ctx, 56, others));
   },
   extraWide: ctx => widget.render(ctx),
   lockScreen: {
