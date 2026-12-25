@@ -1,15 +1,38 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import type { SB } from '../app/useStudyBuddy';
+import type { BackupFile } from '../storage/backup';
 import { nightKey } from '../domain/night';
 import { SUBJECT_IDS, subjectName } from '../domain/subjects';
 import type { Settings as SettingsData, SubjectId } from '../domain/types';
 
-const FONT_SCALES: SettingsData['fontScale'][] = [1, 1.15, 1.3];
+const FONT_SIZES: { scale: SettingsData['fontScale']; label: string }[] = [
+  { scale: 1, label: 'Normal' },
+  { scale: 1.15, label: 'Large' },
+  { scale: 1.3, label: 'Larger' },
+];
 const EXPORT_FAILED = "Couldn't make the backup. Try again.";
 
-/** Hands the backup to the share sheet, or downloads it where files can't be shared. */
-async function sendFile(file: File): Promise<string> {
+function toFile(backup: BackupFile): File {
+  const name = `study-buddy-backup-${nightKey(new Date())}.json`;
+  return new File([JSON.stringify(backup)], name, { type: 'application/json' });
+}
+
+function download(file: File): void {
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = file.name;
+  link.click();
+  // Safari may still be reading the file just after the click.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+/**
+ * Hands the backup to the share sheet, or downloads it where files can't be shared.
+ * `share` is called before anything is awaited: iOS only allows it during the tap itself.
+ */
+async function sendFile(file: File): Promise<'Backup ready.' | 'Backup not saved.'> {
   if (typeof navigator.share === 'function' && navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file] });
@@ -19,13 +42,7 @@ async function sendFile(file: File): Promise<string> {
       // The share sheet refused: fall back to a download.
     }
   }
-  const url = URL.createObjectURL(file);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = file.name;
-  link.click();
-  // Safari may still be reading the file just after the click.
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  download(file);
   return 'Backup ready.';
 }
 
@@ -36,6 +53,21 @@ export function Settings({ sb, onClose }: { sb: SB; onClose(): void }) {
   const [exportMessage, setExportMessage] = useState('');
   const [importMessage, setImportMessage] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
+  const [pending, setPending] = useState<{ raw: unknown } | null>(null);
+  const readyFile = useRef<File | null>(null);
+
+  // Build the file ahead of the tap. New settings (saved here, or from an import) make it stale.
+  const { prepareBackup } = sb;
+  useEffect(() => {
+    let stale = false;
+    readyFile.current = null;
+    void prepareBackup().then((backup) => {
+      if (!stale && backup) readyFile.current = toFile(backup);
+    });
+    return () => {
+      stale = true;
+    };
+  }, [settings, prepareBackup]);
 
   const current = sb.track?.current.subject;
   const enabledCount = SUBJECT_IDS.filter((s) => !settings.disabledSubjects.includes(s)).length;
@@ -55,13 +87,26 @@ export function Settings({ sb, onClose }: { sb: SB; onClose(): void }) {
     void sb.saveSettings({ ...settings, disabledSubjects });
   }
 
-  async function exportNow() {
+  function exportNow() {
     setExportMessage('');
+    const file = readyFile.current;
+    if (!file) return void buildAndDownload();
+    sendFile(file).then(
+      (message) => {
+        setExportMessage(message);
+        if (message === 'Backup ready.') void sb.markExported();
+      },
+      () => setExportMessage(EXPORT_FAILED),
+    );
+  }
+
+  /** For a tap that beat the file. By the time it's built it is too late to share. */
+  async function buildAndDownload() {
     const backup = await sb.exportBackup();
     if (!backup) return setExportMessage(EXPORT_FAILED);
     try {
-      const name = `study-buddy-backup-${nightKey(new Date())}.json`;
-      setExportMessage(await sendFile(new File([JSON.stringify(backup)], name, { type: 'application/json' })));
+      download(toFile(backup));
+      setExportMessage('Backup ready.');
     } catch {
       setExportMessage(EXPORT_FAILED);
     }
@@ -72,6 +117,7 @@ export function Settings({ sb, onClose }: { sb: SB; onClose(): void }) {
     const file = input.files?.[0];
     if (!file) return;
     setImportMessage('');
+    setPending(null);
     let raw: unknown = null;
     try {
       raw = JSON.parse(await file.text());
@@ -79,6 +125,11 @@ export function Settings({ sb, onClose }: { sb: SB; onClose(): void }) {
       // Not JSON: the import says it isn't a backup.
     }
     input.value = ''; // So the same file can be chosen again.
+    setPending({ raw });
+  }
+
+  async function replaceEverything(raw: unknown) {
+    setPending(null);
     const result = await sb.importBackup(raw);
     setImportMessage(result.ok ? 'Backup imported.' : result.error);
   }
@@ -160,17 +211,17 @@ export function Settings({ sb, onClose }: { sb: SB; onClose(): void }) {
 
       <h2>Font size</h2>
       <div className="row">
-        {FONT_SCALES.map((scale) => (
+        {FONT_SIZES.map(({ scale, label }) => (
           <button
             key={scale}
             type="button"
             className="button"
             style={{ fontSize: `${scale}em` }}
-            aria-label={`Font size ${scale}`}
+            aria-label={`${label} text`}
             aria-pressed={settings.fontScale === scale}
             onClick={() => void sb.saveSettings({ ...settings, fontScale: scale })}
           >
-            {scale === 1 ? 'Normal' : scale === 1.15 ? 'Large' : 'Larger'}
+            {label}
           </button>
         ))}
       </div>
@@ -179,7 +230,7 @@ export function Settings({ sb, onClose }: { sb: SB; onClose(): void }) {
       <p>{`AI spend this month (estimate): £${sb.spendThisMonth.toFixed(2)}`}</p>
 
       <h2>Backup</h2>
-      <button type="button" className="button" aria-label="Export backup" onClick={() => void exportNow()}>
+      <button type="button" className="button" aria-label="Export backup" onClick={exportNow}>
         Export backup
       </button>
       <p role="status">{exportMessage}</p>
@@ -187,6 +238,16 @@ export function Settings({ sb, onClose }: { sb: SB; onClose(): void }) {
         Import backup
         <input type="file" accept=".json,application/json" aria-label="Import backup" onChange={(e) => void importFile(e)} />
       </label>
+      {pending && (
+        <button
+          type="button"
+          className="button danger"
+          aria-label="Tap again to replace everything"
+          onClick={() => void replaceEverything(pending.raw)}
+        >
+          Tap again to replace everything
+        </button>
+      )}
       <p role="status">{importMessage}</p>
 
       <h2>Reset</h2>

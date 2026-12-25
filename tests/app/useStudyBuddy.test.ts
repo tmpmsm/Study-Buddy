@@ -490,4 +490,15 @@ describe('useStudyBuddy', () => {
       vi.useRealTimers();
     }
   });
+
+  it('prepareBackup builds a file without counting as an export; markExported records it', async () => {
+    const { result } = setup();
+    await ready(result);
+    let file: unknown;
+    await act(async () => void (file = await result.current.prepareBackup()));
+    expect(file).toMatchObject({ app: 'study-buddy' });
+    expect(result.current.settings.lastExportNight).toBeNull();
+    await act(() => result.current.markExported());
+    expect(result.current.settings.lastExportNight).toBe('2026-12-25');
+  });
 });

@@ -449,6 +449,27 @@ a {
   font-weight: 600;
 }
 
+/* The pill class sits at the start of a column; in a row it stays centred. */
+.track-option .pill-accent {
+  align-self: center;
+}
+
+.link-button {
+  display: block;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 8px auto 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* The sheet itself takes focus; no ring round the whole screen. */
+.sheet:focus {
+  outline: none;
+}
+
 /* Trophies */
 .badges li,
 .levels li {

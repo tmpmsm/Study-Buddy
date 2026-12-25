@@ -7,9 +7,11 @@ export interface TrackPickerProps {
   sb: SB;
   /** Given when switching early, from the top bar. */
   onClose?(): void;
+  /** Opens import. Offered on the very first run, before any track exists. */
+  onRestore?(): void;
 }
 
-export function TrackPicker({ sb, onClose }: TrackPickerProps) {
+export function TrackPicker({ sb, onClose, onRestore }: TrackPickerProps) {
   const picked = useRef(false);
   const suggested = sb.suggestedTrack;
   // Switching to the subject you're already on would only restart the week.
@@ -21,8 +23,12 @@ export function TrackPicker({ sb, onClose }: TrackPickerProps) {
   async function pick(subject: SubjectId) {
     if (picked.current) return; // A double tap would start two weeks.
     picked.current = true;
-    await sb.pickTrack(subject);
-    onClose?.();
+    try {
+      await sb.pickTrack(subject);
+      onClose?.();
+    } finally {
+      picked.current = false; // If we're still here, the buttons must still work.
+    }
   }
 
   return (
@@ -45,6 +51,11 @@ export function TrackPicker({ sb, onClose }: TrackPickerProps) {
       {onClose && (
         <button type="button" className="button" aria-label="Keep current track" onClick={onClose}>
           Keep current track
+        </button>
+      )}
+      {onRestore && !sb.track && (
+        <button type="button" className="link-button" aria-label="Restore from a backup" onClick={onRestore}>
+          Restore from a backup
         </button>
       )}
     </>

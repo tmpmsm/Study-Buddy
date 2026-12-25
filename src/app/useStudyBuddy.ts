@@ -68,6 +68,10 @@ export interface SB {
   spendThisMonth: number;
   /** Null if the backup couldn't be made. */
   exportBackup(): Promise<BackupFile | null>;
+  /** The same file without counting as an export, so it can be ready before the tap. */
+  prepareBackup(): Promise<BackupFile | null>;
+  /** Records that a prepared file was exported. */
+  markExported(): Promise<void>;
   importBackup(raw: unknown): Promise<{ ok: true } | { ok: false; error: string }>;
   resetAll(): Promise<void>;
   nights: NightStats[];
@@ -237,6 +241,13 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
       } catch (error) {
         report(name, error);
       }
+    }
+
+    async function recordExport(c: Ctx): Promise<void> {
+      check(c);
+      c.s.settings = { ...c.s.settings, lastExportNight: tonight() };
+      await saveSettings(c.s.db, c.s.settings);
+      bump();
     }
 
     const subjectOf = (s: Store) => s.track?.current.subject ?? null;
@@ -475,12 +486,11 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
           const c = begin();
           const file = await exportBackup(c.s.db);
           // Only a backup that was actually made counts as an export.
-          check(c);
-          c.s.settings = { ...c.s.settings, lastExportNight: tonight() };
-          await saveSettings(c.s.db, c.s.settings);
-          bump();
+          await recordExport(c);
           return file;
         }),
+      prepareBackup: () => safely<BackupFile | null>('prepareBackup', null, async () => exportBackup(begin().s.db)),
+      markExported: () => safely('markExported', undefined, () => recordExport(begin())),
       importBackup: (raw: unknown) =>
         safely<{ ok: true } | { ok: false; error: string }>('importBackup', { ok: false, error: IMPORT_FAILED }, async () => {
           const { s } = begin();
@@ -592,6 +602,8 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
     lastAiError: s?.lastAiError ?? null,
     spendThisMonth: s?.spend[monthKey(night)] ?? 0,
     exportBackup: engine.exportBackup,
+    prepareBackup: engine.prepareBackup,
+    markExported: engine.markExported,
     importBackup: engine.importBackup,
     resetAll: engine.resetAll,
     nights: s ? [...s.nights.values()].sort((a, b) => a.night.localeCompare(b.night)) : [],

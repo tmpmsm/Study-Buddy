@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { SB } from '../../src/app/useStudyBuddy';
@@ -6,49 +6,12 @@ import type { BadgeId } from '../../src/domain/badges';
 import { SUBJECT_IDS, subjectName } from '../../src/domain/subjects';
 import type { NightStats, Progress } from '../../src/domain/types';
 import { defaultSettings } from '../../src/storage/repo';
+import { BAD_FILE, makeStub } from './stubSB';
 import { Settings } from '../../src/ui/Settings';
 import { TrackPicker } from '../../src/ui/TrackPicker';
 import { Trophies } from '../../src/ui/Trophies';
 
 const s = defaultSettings();
-const BAD_FILE = "This isn't a Study Buddy backup.";
-
-function makeStub(over: Partial<SB> = {}): SB {
-  return {
-    ready: true,
-    needsTrackPick: false,
-    suggestedTrack: null,
-    track: { current: { subject: 'history', startNight: '2026-12-21' }, history: [] },
-    week: 1,
-    trackNight: 1,
-    items: [],
-    loadMore: vi.fn(),
-    streak: 0,
-    pointsTonight: 0,
-    noNewStories: false,
-    pendingBadges: [],
-    dismissBadge: vi.fn(),
-    saved: () => false,
-    deeperState: 'idle',
-    pickTrack: vi.fn(async () => {}),
-    onStoryRead: vi.fn(async () => {}),
-    onQuizAnswer: vi.fn(async () => {}),
-    toggleSave: vi.fn(async () => {}),
-    openDeeper: vi.fn(async () => {}),
-    onActivity: vi.fn(),
-    settings: s,
-    saveSettings: vi.fn(async () => {}),
-    lastAiError: null,
-    spendThisMonth: 0,
-    exportBackup: vi.fn(async () => null),
-    importBackup: vi.fn(async () => ({ ok: false as const, error: BAD_FILE })),
-    resetAll: vi.fn(async () => {}),
-    nights: [],
-    progress: [],
-    unlockedBadges: [],
-    ...over,
-  };
-}
 
 const night = (over: Partial<NightStats>): NightStats => ({
   night: '2026-12-01',
@@ -98,6 +61,27 @@ describe('TrackPicker', () => {
     await userEvent.click(screen.getByRole('button', { name: subjectName('science') }));
     expect(stub.pickTrack).toHaveBeenCalledWith('science');
     expect(onClose).toHaveBeenCalled();
+  });
+});
+
+describe('TrackPicker taps', () => {
+  it('works again if picking did not leave the picker', async () => {
+    const stub = makeStub();
+    render(<TrackPicker sb={stub} />);
+    await userEvent.click(screen.getByRole('button', { name: subjectName('science') }));
+    await userEvent.click(screen.getByRole('button', { name: subjectName('maths') }));
+    expect(stub.pickTrack).toHaveBeenCalledTimes(2);
+  });
+
+  it('offers a restore on the first run only', async () => {
+    const onRestore = vi.fn();
+    const { rerender } = render(<TrackPicker sb={makeStub({ track: null })} onRestore={onRestore} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Restore from a backup' }));
+    expect(onRestore).toHaveBeenCalled();
+    rerender(<TrackPicker sb={makeStub()} onRestore={onRestore} />);
+    expect(screen.queryByRole('button', { name: 'Restore from a backup' })).toBeNull();
+    rerender(<TrackPicker sb={makeStub()} onClose={() => {}} />);
+    expect(screen.queryByRole('button', { name: 'Restore from a backup' })).toBeNull();
   });
 });
 
@@ -179,7 +163,7 @@ describe('Settings', () => {
   it('changes the font size', async () => {
     const stub = makeStub();
     settingsScreen(stub);
-    await userEvent.click(screen.getByRole('button', { name: 'Font size 1.3' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Larger text' }));
     expect(stub.saveSettings).toHaveBeenCalledWith({ ...s, fontScale: 1.3 });
   });
 
@@ -194,24 +178,64 @@ describe('Settings', () => {
     expect(onClose).toHaveBeenCalled();
   });
 
-  it('shows the import error, also for a file that is not JSON', async () => {
+  const choose = (body: string, name = 'x.json') =>
+    userEvent.upload(screen.getByLabelText(/import backup/i), new File([body], name));
+  const confirm = async () =>
+    userEvent.click(await screen.findByRole('button', { name: 'Tap again to replace everything' }));
+
+  it('imports only on the second tap', async () => {
     const stub = makeStub();
     settingsScreen(stub);
-    await userEvent.upload(screen.getByLabelText(/import backup/i), new File(['{}'], 'x.json'));
+    await choose('{}');
+    await screen.findByRole('button', { name: 'Tap again to replace everything' });
+    expect(stub.importBackup).not.toHaveBeenCalled();
+    await confirm();
+    expect(stub.importBackup).toHaveBeenCalledWith({});
     expect(await screen.findByText(BAD_FILE)).toBeVisible();
-    expect(stub.importBackup).toHaveBeenLastCalledWith({});
-    await userEvent.upload(screen.getByLabelText(/import backup/i), new File(['nope'], 'y.json'));
-    expect(stub.importBackup).toHaveBeenLastCalledWith(null);
+    expect(screen.queryByRole('button', { name: /replace everything/ })).toBeNull();
   });
 
-  it('confirms a good import', async () => {
-    settingsScreen(makeStub({ importBackup: async () => ({ ok: true }) }));
-    await userEvent.upload(screen.getByLabelText(/import backup/i), new File(['{}'], 'x.json'));
+  it('starts again when another file is picked, and handles a file that is not JSON', async () => {
+    const stub = makeStub();
+    settingsScreen(stub);
+    await choose('{"a":1}');
+    await choose('nope', 'y.json');
+    expect(stub.importBackup).not.toHaveBeenCalled();
+    await confirm();
+    expect(stub.importBackup).toHaveBeenCalledTimes(1);
+    expect(stub.importBackup).toHaveBeenCalledWith(null);
+  });
+
+  it('confirms a good import and builds a fresh backup file', async () => {
+    const stub = makeStub({ importBackup: async () => ({ ok: true }) });
+    const view = settingsScreen(stub);
+    await choose('{}');
+    await confirm();
     expect(await screen.findByText('Backup imported.')).toBeVisible();
+    // The hook hands over new settings after an import.
+    view.rerender(<Settings sb={{ ...stub, settings: { ...s } }} onClose={() => {}} />);
+    expect(stub.prepareBackup).toHaveBeenCalledTimes(2);
   });
 
   const file = { app: 'study-buddy' as const, version: 1 as const, exportedAt: 'x', data: { stories: [], progress: [], nights: [], meta: {} } };
   const exportButton = () => screen.getByRole('button', { name: 'Export backup' });
+
+  /** Waits for the file that is built as Settings opens. */
+  async function openWithFile() {
+    const stub = makeStub({ prepareBackup: vi.fn(async () => file) });
+    settingsScreen(stub);
+    await waitFor(() => expect(stub.prepareBackup).toHaveBeenCalled());
+    await act(async () => {});
+    return stub;
+  }
+  function fakeDownload() {
+    const create = vi.fn((_: Blob) => 'blob:x');
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: create, revokeObjectURL: vi.fn() }));
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    return { create, click };
+  }
+  const sharing = (share: (data: ShareData) => Promise<void>) =>
+    Object.assign(navigator, { share, canShare: () => true });
 
   it('says when the backup could not be made', async () => {
     settingsScreen(makeStub());
@@ -219,36 +243,61 @@ describe('Settings', () => {
     expect(await screen.findByText("Couldn't make the backup. Try again.")).toBeVisible();
   });
 
-  it('shares the backup as a dated file when the phone can', async () => {
+  it('shares the ready file straight from the tap', async () => {
     const share = vi.fn(async (_: ShareData) => {});
-    Object.assign(navigator, { share, canShare: () => true });
-    settingsScreen(makeStub({ exportBackup: async () => file }));
-    await userEvent.click(exportButton());
+    sharing(share);
+    const stub = await openWithFile();
+    expect(stub.markExported).not.toHaveBeenCalled(); // building a file is not exporting it
+    fireEvent.click(exportButton());
+    // No await in between: iOS only shares while the tap is still being handled.
+    expect(share).toHaveBeenCalledTimes(1);
+    expect(share.mock.calls[0][0].files![0].name).toMatch(/^study-buddy-backup-\d{4}-\d{2}-\d{2}\.json$/);
     expect(await screen.findByText('Backup ready.')).toBeVisible();
-    const shared = share.mock.calls[0][0].files![0];
-    expect(shared.name).toMatch(/^study-buddy-backup-\d{4}-\d{2}-\d{2}\.json$/);
+    expect(stub.markExported).toHaveBeenCalledTimes(1);
+    expect(stub.exportBackup).not.toHaveBeenCalled();
   });
 
   it('downloads the backup when sharing is not possible', async () => {
-    const create = vi.fn((_: Blob) => 'blob:x');
-    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: create, revokeObjectURL: vi.fn() }));
-    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
-    settingsScreen(makeStub({ exportBackup: async () => file }));
+    const { create, click } = fakeDownload();
+    const stub = await openWithFile();
     await userEvent.click(exportButton());
     expect(await screen.findByText('Backup ready.')).toBeVisible();
     expect(click).toHaveBeenCalled();
     expect(create).toHaveBeenCalled();
+    expect(stub.markExported).toHaveBeenCalled();
   });
 
-  it('says so when the share sheet is closed', async () => {
-    Object.assign(navigator, {
-      share: vi.fn(async () => {
-        throw new DOMException('closed', 'AbortError');
-      }),
-      canShare: () => true,
+  it('downloads when the share sheet refuses', async () => {
+    const { click } = fakeDownload();
+    sharing(async () => {
+      throw new DOMException('no', 'NotAllowedError');
     });
-    settingsScreen(makeStub({ exportBackup: async () => file }));
+    await openWithFile();
+    await userEvent.click(exportButton());
+    expect(await screen.findByText('Backup ready.')).toBeVisible();
+    expect(click).toHaveBeenCalled();
+  });
+
+  it('builds the file on the tap if none is ready, then downloads it', async () => {
+    const share = vi.fn(async (_: ShareData) => {});
+    sharing(share);
+    const { click } = fakeDownload();
+    const stub = makeStub({ exportBackup: vi.fn(async () => file) });
+    settingsScreen(stub);
+    await userEvent.click(exportButton());
+    expect(await screen.findByText('Backup ready.')).toBeVisible();
+    expect(click).toHaveBeenCalled();
+    expect(share).not.toHaveBeenCalled();
+    expect(stub.markExported).not.toHaveBeenCalled(); // exportBackup already recorded it
+  });
+
+  it('does not count a closed share sheet as an export', async () => {
+    sharing(async () => {
+      throw new DOMException('closed', 'AbortError');
+    });
+    const stub = await openWithFile();
     await userEvent.click(exportButton());
     expect(await screen.findByText('Backup not saved.')).toBeVisible();
+    expect(stub.markExported).not.toHaveBeenCalled();
   });
 });

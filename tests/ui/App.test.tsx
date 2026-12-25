@@ -20,7 +20,7 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Settings' }));
     expect(screen.getByRole('dialog', { name: 'Settings' })).toBeVisible();
     expect(screen.getByRole('feed')).toBe(feed);
-    await user.click(screen.getByRole('button', { name: 'Font size 1.3' }));
+    await user.click(screen.getByRole('button', { name: 'Larger text' }));
     await waitFor(() => expect(document.documentElement.style.getPropertyValue('--font-scale')).toBe('1.3'));
     await user.click(screen.getByRole('button', { name: 'Close settings' }));
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -37,6 +37,20 @@ describe('App', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('moves focus into a sheet, makes the feed inert, and gives focus back on Escape', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const feed = await screen.findByRole('feed');
+    const opener = screen.getByRole('button', { name: 'Trophies' });
+    await user.click(opener);
+    expect(screen.getByRole('dialog', { name: 'Trophies' })).toHaveFocus();
+    expect(feed.closest('main')).toHaveAttribute('inert');
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(feed.closest('main')).not.toHaveAttribute('inert');
+    expect(opener).toHaveFocus();
+  });
+
   it('after a reset, goes back to the track picker with no sheet open', async () => {
     const user = userEvent.setup();
     render(<App />);
@@ -47,5 +61,10 @@ describe('App', () => {
     expect(await screen.findByRole('heading', { name: "Pick this week's track" })).toBeVisible();
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(document.documentElement.style.getPropertyValue('--font-scale')).toBe('1');
+
+    // A first run can go straight to Settings to restore a backup.
+    await user.click(screen.getByRole('button', { name: 'Restore from a backup' }));
+    expect(screen.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+    expect(screen.getByLabelText('Import backup')).toBeInTheDocument();
   });
 });
