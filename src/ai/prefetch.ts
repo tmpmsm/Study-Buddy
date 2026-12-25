@@ -179,7 +179,8 @@ export function createPrefetcher(deps: PrefetchDeps): {
       const outcome = await fill(
         state,
         'trail',
-        () => generate.generateTrailStory(client, {
+        () =>
+          generate.generateTrailStory(client, {
             subject,
             recentTopics: recentTopics(),
             seenTopics: topicsOf(subject),
