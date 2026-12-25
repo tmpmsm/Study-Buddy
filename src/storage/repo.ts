@@ -86,3 +86,13 @@ export async function clearAll(db: SBDB): Promise<void> {
     tx.done,
   ]);
 }
+
+/** Adds to a month's spend in one transaction, so two callers can't lose each other's update. */
+export async function addSpend(db: SBDB, month: string, gbp: number): Promise<Record<string, number>> {
+  const tx = db.transaction('meta', 'readwrite');
+  const meta = tx.objectStore('meta');
+  const spend = ((await meta.get('spend')) as Record<string, number> | undefined) ?? {};
+  const next = { ...spend, [month]: (spend[month] ?? 0) + gbp };
+  await Promise.all([meta.put(next, 'spend'), tx.done]);
+  return next;
+}

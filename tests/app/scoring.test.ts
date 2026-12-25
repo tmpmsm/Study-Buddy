@@ -11,32 +11,32 @@ const skim = [100, 100, 100, 100];
 describe('recordRead', () => {
   it('schedules the first quiz on a proper read', () => {
     const out = recordRead(undefined, s, proper, NIGHT, 5);
-    expect(out.proper).toBe(true);
+    expect(out.scores).toBe(true);
     expect(out.progress).toMatchObject({ storyId: s.id, readNight: NIGHT, dueNight: '2026-12-26', lastSeenAt: 5 });
   });
 
   it('marks a skim as seen without scheduling a quiz', () => {
     const out = recordRead(undefined, s, skim, NIGHT, 5);
-    expect(out.proper).toBe(false);
+    expect(out.scores).toBe(false);
     expect(out.progress).toMatchObject({ readNight: NIGHT, dueNight: null, box: 0, lastSeenAt: 5 });
   });
 
   it('needs every page, so a 3-page timing of a 4-page story is not proper', () => {
-    expect(recordRead(undefined, s, [2000, 2000, 2000], NIGHT, 5).proper).toBe(false);
+    expect(recordRead(undefined, s, [2000, 2000, 2000], NIGHT, 5).scores).toBe(false);
   });
 
-  it('schedules a quiz when a skimmed story is later read properly', () => {
+  it('a proper read after a skim only marks it seen: only a first read scores', () => {
     const skimmed = recordRead(undefined, s, skim, '2026-12-20', 1).progress;
-    expect(recordRead({ ...skimmed, saved: true }, s, proper, NIGHT, 5).progress).toMatchObject({
-      readNight: NIGHT,
-      dueNight: '2026-12-26',
-      saved: true,
-    });
+    const out = recordRead({ ...skimmed, saved: true }, s, proper, NIGHT, 5);
+    expect(out.scores).toBe(false);
+    expect(out.progress).toEqual({ ...skimmed, saved: true, lastSeenAt: 5 });
   });
 
   it('leaves the schedule alone on a re-read', () => {
     const p = { ...blankProgress(s, 1), readNight: '2026-12-20', box: 2, dueNight: '2026-12-30' };
-    expect(recordRead(p, s, proper, NIGHT, 5).progress).toMatchObject({ box: 2, dueNight: '2026-12-30', lastSeenAt: 5 });
+    const again = recordRead(p, s, proper, NIGHT, 5);
+    expect(again.scores).toBe(false);
+    expect(again.progress).toEqual({ ...p, lastSeenAt: 5 });
     expect(recordRead(p, s, skim, NIGHT, 5).progress).toMatchObject({ readNight: '2026-12-20', lastSeenAt: 5 });
   });
 });

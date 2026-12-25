@@ -294,3 +294,34 @@ describe('prefetch', () => {
     expect(gen.generateNews).toHaveBeenCalledTimes(2);
   });
 });
+
+describe('prefetch guard', () => {
+  it('stops before writing once the caller says its data is out of date', async () => {
+    let current = true;
+    gen.generateTrailStory.mockImplementation(async (_c, a) => {
+      current = false;
+      return { ok: true, story: aiStory(a.subject), usage };
+    });
+    await expect(pf.run({ ...needsTrail(), isCurrent: () => current })).rejects.toThrow();
+    expect(await allAiStories(db)).toEqual([]);
+    expect(await getMeta(db, 'spend')).toBeUndefined();
+    expect(gen.generateTrailStory).toHaveBeenCalledTimes(1);
+  });
+
+  it('idle() waits for the run in flight and never rejects', async () => {
+    let release!: () => void;
+    gen.generateTrailStory.mockImplementation(
+      () => new Promise((resolve) => (release = () => resolve({ ok: false, reason: 'network' }))),
+    );
+    const run = pf.run(needsTrail());
+    let settled = false;
+    const idle = pf.idle().then(() => (settled = true));
+    await vi.waitFor(() => expect(gen.generateTrailStory).toHaveBeenCalled());
+    expect(settled).toBe(false);
+    release();
+    await run;
+    await idle;
+    expect(settled).toBe(true);
+    await expect(pf.idle()).resolves.toBeUndefined();
+  });
+});

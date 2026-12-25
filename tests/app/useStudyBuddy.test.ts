@@ -233,7 +233,7 @@ describe('useStudyBuddy', () => {
     const exported = setup({ dbName, now: () => START + NIGHT_MS });
     await ready(exported.result);
     const file = await act(() => exported.result.current.exportBackup());
-    expect(file.app).toBe('study-buddy');
+    expect(file?.app).toBe('study-buddy');
     expect(exported.result.current.settings.lastExportNight).toBe('2026-12-26');
     for (let i = 0; i < 3; i++) act(() => exported.result.current.loadMore());
     expect(exported.result.current.items.some((i) => i.kind === 'backup-reminder')).toBe(false);
@@ -389,5 +389,93 @@ describe('useStudyBuddy', () => {
       window.dispatchEvent(new Event('offline'));
     });
     expect(result.current.deeperState).toBe('unavailable');
+  });
+
+  it('scores only the first proper read of a story', async () => {
+    const { result } = setup();
+    await ready(result);
+    await act(() => result.current.pickTrack('psychology'));
+    await act(() => result.current.onStoryRead(trail[0], PROPER));
+    await act(() => result.current.onStoryRead(trail[0], PROPER));
+    expect(result.current.pointsTonight).toBe(10);
+    // A skim marks it seen, so reading it properly afterwards doesn't score either.
+    await act(() => result.current.onStoryRead(trail[1], SKIM));
+    await act(() => result.current.onStoryRead(trail[1], PROPER));
+    expect(result.current.pointsTonight).toBe(10);
+    expect(result.current.nights[0].ideasRead).toBe(1);
+  });
+
+  it('scores a quiz answer once a night', async () => {
+    const dbName = newDbName();
+    const first = setup({ dbName });
+    await ready(first.result);
+    await act(() => first.result.current.pickTrack('psychology'));
+    await act(() => first.result.current.onStoryRead(trail[0], PROPER));
+    first.unmount();
+
+    const { result } = setup({ dbName, now: () => START + NIGHT_MS });
+    await ready(result);
+    await act(() => result.current.onQuizAnswer(trail[0], true));
+    await act(() => result.current.onQuizAnswer(trail[0], false));
+    expect(result.current.pointsTonight).toBe(25);
+    expect(result.current.progress.find((p) => p.storyId === trail[0].id)?.box).toBe(1);
+  });
+
+  it('a reset during a scoring write leaves the database empty', async () => {
+    const dbName = newDbName();
+    const { result } = setup({ dbName });
+    await ready(result);
+    await act(() => result.current.pickTrack('psychology'));
+    await act(async () => {
+      const read = result.current.onStoryRead(trail[0], PROPER);
+      const reset = result.current.resetAll();
+      await Promise.all([read, reset]);
+    });
+    expect(result.current.pointsTonight).toBe(0);
+    expect(result.current.progress).toEqual([]);
+    const db = await openDb(dbName);
+    const counts = await Promise.all(
+      (['stories', 'progress', 'nights', 'meta'] as const).map((store) => db.count(store)),
+    );
+    db.close();
+    expect(counts).toEqual([0, 0, 0, 0]);
+  });
+
+  it('a failing action resolves, and warns without story text', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { result } = setup();
+    await ready(result);
+    await act(() => result.current.pickTrack('psychology'));
+    const broken = { ...trail[0], explain: undefined } as unknown as Story;
+    await act(async () => {
+      await expect(result.current.onStoryRead(broken, PROPER)).resolves.toBeUndefined();
+      await expect(result.current.toggleSave(null as unknown as Story)).resolves.toBeUndefined();
+    });
+    expect(warn).toHaveBeenCalled();
+    const logged = JSON.stringify(warn.mock.calls);
+    expect(logged).not.toContain(trail[0].hook);
+    expect(logged).not.toContain(trail[0].id);
+  });
+
+  it('rolls over to a new night at 4am while open', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    try {
+      let now = START;
+      const { result } = setup({ now: () => now });
+      // Testing Library's waitFor polls with setInterval, which is faked here.
+      await vi.waitFor(() => expect(result.current.ready).toBe(true));
+      await act(() => result.current.pickTrack('psychology'));
+      await act(() => result.current.onStoryRead(trail[0], PROPER));
+      expect(result.current.pointsTonight).toBe(10);
+      now = new Date('2026-12-26T03:59:00').getTime();
+      act(() => vi.advanceTimersByTime(60_000));
+      expect(result.current.pointsTonight).toBe(10);
+      now = new Date('2026-12-26T04:01:00').getTime();
+      act(() => vi.advanceTimersByTime(60_000));
+      expect(result.current.pointsTonight).toBe(0);
+      expect(result.current.trackNight).toBe(2);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

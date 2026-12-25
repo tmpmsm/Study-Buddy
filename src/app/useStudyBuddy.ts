@@ -4,7 +4,7 @@
 import type Anthropic from '@anthropic-ai/sdk';
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { createClient } from '../ai/client';
-import { costGBP, type Usage } from '../ai/cost';
+import { costGBP } from '../ai/cost';
 import * as realGenerate from '../ai/generate';
 import { createPrefetcher, fingerprint } from '../ai/prefetch';
 import { loadLibrary, type Library } from '../content/library';
@@ -19,6 +19,7 @@ import type { AiPaused, FeedItem, NightStats, Progress, Settings, Story, Subject
 import { exportBackup, importBackup, type BackupFile } from '../storage/backup';
 import { openDb, type SBDB } from '../storage/db';
 import {
+  addSpend,
   allAiStories,
   allNights,
   allProgress,
@@ -65,7 +66,8 @@ export interface SB {
   saveSettings(s: Settings): Promise<void>;
   lastAiError: string | null;
   spendThisMonth: number;
-  exportBackup(): Promise<BackupFile>;
+  /** Null if the backup couldn't be made. */
+  exportBackup(): Promise<BackupFile | null>;
   importBackup(raw: unknown): Promise<{ ok: true } | { ok: false; error: string }>;
   resetAll(): Promise<void>;
   nights: NightStats[];
@@ -81,6 +83,7 @@ export interface StudyBuddyOptions {
 }
 
 const BATCH = 3;
+const IMPORT_FAILED = "Couldn't import the backup.";
 
 let libraryCache: Library | null = null;
 const getLibrary = () => (libraryCache ??= loadLibrary());
@@ -197,24 +200,59 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
       return prefetcher.instance;
     };
 
-    const store = () => {
+    // Bumped by a reset or import. An action captures it at its start and writes nothing once
+    // it has moved on, so work begun before a reset can't land in the fresh database.
+    let generation = 0;
+    class Stale extends Error {}
+    interface Ctx {
+      s: Store;
+      g: number;
+    }
+    const begin = (): Ctx => {
       const s = storeRef.current;
       if (!s) throw new Error('Study Buddy is still loading.');
-      return s;
+      return { s, g: generation };
     };
+    const live = (c: Ctx) => storeRef.current === c.s && generation === c.g;
+    /** Call right before a change: after a reset (or unmount) the rest of the action is skipped. */
+    const check = (c: Ctx) => {
+      if (!live(c)) throw new Stale();
+    };
+
+    /** Actions never reject. Failures log a generic line: no key, no story text. */
+    function report(name: string, error: unknown): void {
+      if (!(error instanceof Stale)) console.warn(`Study Buddy: ${name} failed.`);
+    }
+    async function safely<T>(name: string, fallback: T, fn: () => Promise<T>): Promise<T> {
+      try {
+        return await fn();
+      } catch (error) {
+        report(name, error);
+        return fallback;
+      }
+    }
+    function safelyNow(name: string, fn: () => void): void {
+      try {
+        fn();
+      } catch (error) {
+        report(name, error);
+      }
+    }
+
     const subjectOf = (s: Store) => s.track?.current.subject ?? null;
     const tonightItems = (s: Store) => itemsOn(s.shown, tonight());
     const isPausedForKey = (s: Store) => !!s.paused && s.paused.keyHash === fingerprint(s.settings.apiKey);
 
     /** Picks up what the prefetcher wrote: new stories, errors, pause and spend. */
-    async function refreshAi(s: Store): Promise<void> {
+    async function refreshAi(c: Ctx): Promise<void> {
+      const { s } = c;
       const [ai, lastAiError, paused, spend] = await Promise.all([
         allAiStories(s.db),
         getMeta<string | null>(s.db, 'lastAiError'),
         getMeta<AiPaused | null>(s.db, 'aiPausedReason'),
         getMeta<Record<string, number>>(s.db, 'spend'),
       ]);
-      if (storeRef.current !== s) return;
+      if (!live(c)) return;
       const changed =
         ai.length !== s.ai.length ||
         (lastAiError ?? null) !== s.lastAiError ||
@@ -229,28 +267,34 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
     function kick(): void {
       const s = storeRef.current;
       if (!s?.track) return;
+      const c: Ctx = { s, g: generation };
       const run = prefetcherFor(s.db).run({
         apiKey: s.settings.apiKey,
         track: s.track,
         night: tonight(),
         seen: seenIds(s.progress.values(), tonightItems(s)),
+        isCurrent: () => live(c),
       });
-      quietly(run.catch(() => {}).then(() => refreshAi(s)));
+      quietly(run.catch(() => {}).then(() => refreshAi(c)));
     }
 
-    async function writeNight(s: Store, e: GameEvent): Promise<void> {
+    async function writeNight(c: Ctx, e: GameEvent): Promise<void> {
+      check(c);
+      const { s } = c;
       const night = tonight();
       const n = applyEvent(tonightStats(s.nights.get(night), night, subjectOf(s)), e, new Date(now()).getHours());
       s.nights.set(night, n);
       await putNight(s.db, n);
     }
 
-    async function writeProgress(s: Store, p: Progress): Promise<void> {
-      s.progress.set(p.storyId, p);
-      await putProgress(s.db, p);
+    async function writeProgress(c: Ctx, p: Progress): Promise<void> {
+      check(c);
+      c.s.progress.set(p.storyId, p);
+      await putProgress(c.s.db, p);
     }
 
-    async function checkBadges(s: Store): Promise<void> {
+    async function checkBadges(c: Ctx): Promise<void> {
+      const { s } = c;
       const earned = evaluateBadges(
         {
           nights: [...s.nights.values()],
@@ -262,16 +306,10 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
         s.badges,
       );
       if (!earned.length) return;
+      check(c);
       s.badges = [...s.badges, ...earned];
       s.pending = [...s.pending, ...earned];
       await setMeta(s.db, 'badges', s.badges);
-    }
-
-    async function addSpend(s: Store, usage: Usage): Promise<void> {
-      const month = monthKey(tonight());
-      const stored = (await getMeta<Record<string, number>>(s.db, 'spend')) ?? {};
-      s.spend = { ...stored, [month]: (stored[month] ?? 0) + costGBP(usage) };
-      await setMeta(s.db, 'spend', s.spend);
     }
 
     function deeperState(s: Store | null, isOnline: boolean): DeeperState {
@@ -283,154 +321,192 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
       kick,
       deeperState,
       loadMore(): void {
-        const s = storeRef.current;
-        const subject = s && subjectOf(s);
-        if (!s || !subject) return;
-        const night = tonight();
-        const out = composeItems(
-          {
-            tonight: night,
-            now: now(),
-            library: getLibrary(),
-            aiStories: s.ai,
-            progress: s.progress,
-            shown: s.shown,
-            subject,
-            disabled: s.settings.disabledSubjects,
-            session: s.session,
-            ideasTonight: s.nights.get(night)?.ideasRead ?? 0,
-            lastExportNight: s.settings.lastExportNight,
-            backupReminderNight: s.backupReminderNight,
-            rand: optsRef.current.rand ?? Math.random,
-          },
-          BATCH,
-        );
-        s.shown = [...s.shown, ...out.added];
-        if (out.session !== s.session) {
-          s.session = out.session;
-          quietly(setMeta(s.db, 'session', s.session));
-        }
-        if (out.backupReminderNight !== s.backupReminderNight) {
-          s.backupReminderNight = out.backupReminderNight;
-          quietly(setMeta(s.db, 'backupReminderNight', s.backupReminderNight));
-        }
-        bump();
-        kick();
-      },
-      dismissBadge(id: BadgeId): void {
-        const s = store();
-        s.pending = s.pending.filter((b) => b !== id);
-        bump();
-      },
-      async pickTrack(subject: SubjectId): Promise<void> {
-        const s = store();
-        const night = tonight();
-        s.track = startTrack(s.track, subject, night);
-        await saveTrack(s.db, s.track);
-        const n = s.nights.get(night);
-        if (n) {
-          const updated = tonightStats(n, night, subject);
-          s.nights.set(night, updated);
-          await putNight(s.db, updated);
-        }
-        bump();
-        kick();
-      },
-      async onStoryRead(story: Story, pageMs: number[]): Promise<void> {
-        const s = store();
-        const { progress, proper } = recordRead(s.progress.get(story.id), story, pageMs, tonight(), now());
-        await writeProgress(s, progress);
-        if (proper) {
-          await writeNight(s, { type: 'read' });
-          await checkBadges(s);
-        }
-        bump();
-      },
-      async onQuizAnswer(story: Story, correct: boolean): Promise<void> {
-        const s = store();
-        const night = tonight();
-        const before = s.progress.get(story.id) ?? { ...blankProgress(story, now()), readNight: night };
-        await writeProgress(s, scheduleAfterQuiz(before, correct, night));
-        await writeNight(s, { type: 'quiz', correct });
-        s.quizRunAllTime = correct ? s.quizRunAllTime + 1 : 0;
-        await setMeta(s.db, 'quizRunAllTime', s.quizRunAllTime);
-        await checkBadges(s);
-        bump();
-      },
-      async toggleSave(story: Story): Promise<void> {
-        const s = store();
-        const p = s.progress.get(story.id) ?? blankProgress(story, now());
-        await writeProgress(s, { ...p, saved: !p.saved });
-        bump();
-      },
-      async openDeeper(story: Story): Promise<void> {
-        const s = store();
-        if (deeperState(s, navigator.onLine !== false) !== 'idle') return;
-        s.deeperLoading = true;
-        bump();
-        try {
-          const lib = getLibrary();
-          const seenTopics = [...lib.byId.values(), ...s.ai].map((x) => x.topic);
-          const reply = await gen().generateDeeper(clientFor(s.settings.apiKey), { story, seenTopics });
-          if (reply.usage) await addSpend(s, reply.usage);
-          if (!reply.ok || storeRef.current !== s) return;
-
-          await putAiStory(s.db, reply.story);
-          s.ai = [...s.ai, reply.story];
-          // Right after the source story's item (its latest showing), or at the end.
-          const at = s.shown.findLastIndex((x) => storyOf(x.item)?.id === story.id);
-          const entry: ShownItem = { item: { kind: 'story', story: reply.story }, night: tonight() };
-          s.shown = at < 0 ? [...s.shown, entry] : [...s.shown.slice(0, at + 1), entry, ...s.shown.slice(at + 1)];
-
-          const p = s.progress.get(story.id) ?? blankProgress(story, now());
-          if (!p.deeperOpened) {
-            await writeProgress(s, { ...p, deeperOpened: true });
-            await writeNight(s, { type: 'deeper' });
-            await checkBadges(s);
+        safelyNow('loadMore', () => {
+          const s = storeRef.current;
+          const subject = s && subjectOf(s);
+          if (!s || !subject) return;
+          const night = tonight();
+          const out = composeItems(
+            {
+              tonight: night,
+              now: now(),
+              library: getLibrary(),
+              aiStories: s.ai,
+              progress: s.progress,
+              shown: s.shown,
+              subject,
+              disabled: s.settings.disabledSubjects,
+              session: s.session,
+              ideasTonight: s.nights.get(night)?.ideasRead ?? 0,
+              lastExportNight: s.settings.lastExportNight,
+              backupReminderNight: s.backupReminderNight,
+              rand: optsRef.current.rand ?? Math.random,
+            },
+            BATCH,
+          );
+          s.shown = [...s.shown, ...out.added];
+          if (out.session !== s.session) {
+            s.session = out.session;
+            quietly(setMeta(s.db, 'session', s.session));
           }
-        } catch {
-          // A failed call inserts nothing; the button simply comes back.
-        } finally {
-          s.deeperLoading = false;
-          bump();
-        }
-      },
-      onActivity(): void {
-        const s = storeRef.current;
-        if (!s) return;
-        s.session = touchSession(s.session, now());
-        quietly(setMeta(s.db, 'session', s.session));
-      },
-      async saveSettings(next: Settings): Promise<void> {
-        const s = store();
-        s.settings = next;
-        await saveSettings(s.db, next);
-        bump();
-        kick();
-      },
-      async exportBackup(): Promise<BackupFile> {
-        const s = store();
-        s.settings = { ...s.settings, lastExportNight: tonight() };
-        await saveSettings(s.db, s.settings);
-        bump();
-        return exportBackup(s.db);
-      },
-      async importBackup(raw: unknown): Promise<{ ok: true } | { ok: false; error: string }> {
-        const s = store();
-        const result = await importBackup(s.db, raw);
-        if (result.ok) {
-          storeRef.current = await loadStore(s.db, s);
+          if (out.backupReminderNight !== s.backupReminderNight) {
+            s.backupReminderNight = out.backupReminderNight;
+            quietly(setMeta(s.db, 'backupReminderNight', s.backupReminderNight));
+          }
           bump();
           kick();
-        }
-        return result;
+        });
       },
-      async resetAll(): Promise<void> {
-        const s = store();
-        await clearAll(s.db);
-        storeRef.current = await loadStore(s.db);
-        bump();
+      dismissBadge(id: BadgeId): void {
+        safelyNow('dismissBadge', () => {
+          const s = storeRef.current;
+          if (!s) return;
+          s.pending = s.pending.filter((b) => b !== id);
+          bump();
+        });
       },
+      pickTrack: (subject: SubjectId) =>
+        safely('pickTrack', undefined, async () => {
+          const c = begin();
+          const { s } = c;
+          const night = tonight();
+          s.track = startTrack(s.track, subject, night);
+          await saveTrack(s.db, s.track);
+          const n = s.nights.get(night);
+          if (n) {
+            check(c);
+            const updated = tonightStats(n, night, subject);
+            s.nights.set(night, updated);
+            await putNight(s.db, updated);
+          }
+          bump();
+          kick();
+        }),
+      onStoryRead: (story: Story, pageMs: number[]) =>
+        safely('onStoryRead', undefined, async () => {
+          const c = begin();
+          const { progress, scores } = recordRead(c.s.progress.get(story.id), story, pageMs, tonight(), now());
+          await writeProgress(c, progress);
+          if (scores) {
+            await writeNight(c, { type: 'read' });
+            await checkBadges(c);
+          }
+          bump();
+        }),
+      onQuizAnswer: (story: Story, correct: boolean) =>
+        safely('onQuizAnswer', undefined, async () => {
+          const c = begin();
+          const { s } = c;
+          const night = tonight();
+          const before = s.progress.get(story.id) ?? { ...blankProgress(story, now()), readNight: night };
+          if (before.lastQuizNight === night) return; // Already answered tonight.
+          await writeProgress(c, scheduleAfterQuiz(before, correct, night));
+          await writeNight(c, { type: 'quiz', correct });
+          check(c);
+          s.quizRunAllTime = correct ? s.quizRunAllTime + 1 : 0;
+          await setMeta(s.db, 'quizRunAllTime', s.quizRunAllTime);
+          await checkBadges(c);
+          bump();
+        }),
+      toggleSave: (story: Story) =>
+        safely('toggleSave', undefined, async () => {
+          const c = begin();
+          const p = c.s.progress.get(story.id) ?? blankProgress(story, now());
+          await writeProgress(c, { ...p, saved: !p.saved });
+          bump();
+        }),
+      openDeeper: (story: Story) =>
+        safely('openDeeper', undefined, async () => {
+          const c = begin();
+          const { s } = c;
+          if (deeperState(s, navigator.onLine !== false) !== 'idle') return;
+          s.deeperLoading = true;
+          bump();
+          try {
+            const lib = getLibrary();
+            const seenTopics = [...lib.byId.values(), ...s.ai].map((x) => x.topic);
+            const reply = await gen().generateDeeper(clientFor(s.settings.apiKey), { story, seenTopics });
+            if (reply.usage) {
+              check(c);
+              const spend = await addSpend(s.db, monthKey(tonight()), costGBP(reply.usage));
+              if (live(c)) s.spend = spend;
+            }
+            if (!reply.ok) return;
+
+            check(c);
+            await putAiStory(s.db, reply.story);
+            check(c);
+            s.ai = [...s.ai, reply.story];
+            // Right after the source story's item (its latest showing), or at the end.
+            const at = s.shown.findLastIndex((x) => storyOf(x.item)?.id === story.id);
+            const entry: ShownItem = { item: { kind: 'story', story: reply.story }, night: tonight() };
+            s.shown = at < 0 ? [...s.shown, entry] : [...s.shown.slice(0, at + 1), entry, ...s.shown.slice(at + 1)];
+
+            const p = s.progress.get(story.id) ?? blankProgress(story, now());
+            if (!p.deeperOpened) {
+              await writeProgress(c, { ...p, deeperOpened: true });
+              await writeNight(c, { type: 'deeper' });
+              await checkBadges(c);
+            }
+          } finally {
+            // Success or failure, the button comes back; a failure has inserted nothing.
+            s.deeperLoading = false;
+            if (live(c)) bump();
+          }
+        }),
+      onActivity(): void {
+        safelyNow('onActivity', () => {
+          const s = storeRef.current;
+          if (!s) return;
+          s.session = touchSession(s.session, now());
+          quietly(setMeta(s.db, 'session', s.session));
+        });
+      },
+      saveSettings: (next: Settings) =>
+        safely('saveSettings', undefined, async () => {
+          const c = begin();
+          c.s.settings = next;
+          await saveSettings(c.s.db, next);
+          bump();
+          kick();
+        }),
+      exportBackup: () =>
+        safely<BackupFile | null>('exportBackup', null, async () => {
+          const c = begin();
+          const file = await exportBackup(c.s.db);
+          // Only a backup that was actually made counts as an export.
+          check(c);
+          c.s.settings = { ...c.s.settings, lastExportNight: tonight() };
+          await saveSettings(c.s.db, c.s.settings);
+          bump();
+          return file;
+        }),
+      importBackup: (raw: unknown) =>
+        safely<{ ok: true } | { ok: false; error: string }>('importBackup', { ok: false, error: IMPORT_FAILED }, async () => {
+          const { s } = begin();
+          const result = await importBackup(s.db, raw);
+          if (result.ok) {
+            generation++;
+            storeRef.current = await loadStore(s.db, s);
+            bump();
+            kick();
+          }
+          return result;
+        }),
+      resetAll: () =>
+        safely('resetAll', undefined, async () => {
+          const { s } = begin();
+          // Stop everything first: no action or prefetch run may write after the clear.
+          generation++;
+          storeRef.current = null;
+          try {
+            await prefetcherFor(s.db).idle();
+            await clearAll(s.db);
+          } finally {
+            storeRef.current = await loadStore(s.db);
+            bump();
+          }
+        }),
     };
   }, []);
 
@@ -439,8 +515,11 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
     let db: SBDB | null = null;
     openDb(optsRef.current.dbName)
       .then(async (opened) => {
+        if (cancelled) {
+          opened.close();
+          return;
+        }
         db = opened;
-        if (cancelled) return;
         const loaded = await loadStore(opened);
         if (cancelled) return;
         storeRef.current = loaded;
@@ -455,8 +534,19 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
     };
   }, [engine]);
 
+  // The night turns over at 4am. Look once a minute, so tonight's numbers reset while open.
+  const shownNight = useRef<string | null>(null);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (shownNight.current !== null && tonight() !== shownNight.current) bump();
+    }, 60_000);
+    return () => clearInterval(timer);
+    // `tonight` reads the latest options through a ref.
+  }, []);
+
   const s = storeRef.current;
   const night = tonight();
+  shownNight.current = night;
   const track = s?.track ?? null;
   const subject = track?.current.subject ?? null;
   const needsTrackPick = !!s && (!track || isTrackOver(track.current, night));

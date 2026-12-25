@@ -7,7 +7,7 @@ import { monthKey, nightsBetween } from '../domain/night';
 import { SUBJECTS } from '../domain/subjects';
 import type { AiFailures, AiPaused, Story, SubjectId, TrackState } from '../domain/types';
 import type { SBDB } from '../storage/db';
-import { allAiStories, allProgress, getMeta, getSettings, putAiStory, setMeta } from '../storage/repo';
+import { addSpend as addSpendTo, allAiStories, allProgress, getMeta, getSettings, putAiStory, setMeta, type MetaKey } from '../storage/repo';
 import { costGBP, type Usage } from './cost';
 import type { GenFail } from './generate';
 
@@ -24,6 +24,8 @@ export interface PrefetchState {
   track: TrackState;
   night: string;
   seen: Set<string>;
+  /** False once the caller's data has gone (e.g. a reset): the run then stops before writing. */
+  isCurrent?: () => boolean;
 }
 
 const TRAIL_READY = 3;
@@ -52,13 +54,25 @@ export function fingerprint(key: string): string {
 
 type Result = { ok: true; usage: Usage } | GenFail;
 
-export function createPrefetcher(deps: PrefetchDeps): { run(state: PrefetchState): Promise<void> } {
+export function createPrefetcher(deps: PrefetchDeps): {
+  run(state: PrefetchState): Promise<void>;
+  idle(): Promise<void>;
+} {
   const { db, library, generate, clientFor } = deps;
 
+  // The current run's guard. Runs are single-flight, so one at a time.
+  let isCurrent: () => boolean = () => true;
+  function guard(): void {
+    if (!isCurrent()) throw new Error('Prefetch run is out of date.');
+  }
+  async function write(key: MetaKey, v: unknown): Promise<void> {
+    guard();
+    await setMeta(db, key, v);
+  }
+
   async function addSpend(night: string, usage: Usage): Promise<void> {
-    const spend = (await getMeta<Record<string, number>>(db, 'spend')) ?? {};
-    const month = monthKey(night);
-    await setMeta(db, 'spend', { ...spend, [month]: (spend[month] ?? 0) + costGBP(usage) });
+    guard();
+    await addSpendTo(db, monthKey(night), costGBP(usage));
   }
 
   async function failuresOn(night: string): Promise<AiFailures> {
@@ -70,9 +84,9 @@ export function createPrefetcher(deps: PrefetchDeps): { run(state: PrefetchState
 
   async function addFailure(night: string, slot: Slot): Promise<void> {
     const failures = await failuresOn(night);
-    await setMeta(db, 'aiFailures', { ...failures, [slot]: failures[slot] + 1 });
+    await write('aiFailures', { ...failures, [slot]: failures[slot] + 1 });
     // News is asked for until newsNight says tonight is done.
-    if (slot === 'news' && (await spent(night, slot))) await setMeta(db, 'newsNight', night);
+    if (slot === 'news' && (await spent(night, slot))) await write('newsNight', night);
   }
 
   /**
@@ -91,20 +105,20 @@ export function createPrefetcher(deps: PrefetchDeps): { run(state: PrefetchState
       if (reply.usage) await addSpend(state.night, reply.usage);
       if (reply.ok) {
         await save(reply as Extract<R, { ok: true }>);
-        await setMeta(db, 'lastAiError', null);
+        await write('lastAiError', null);
         return 'filled';
       }
       if (reply.reason === 'auth') {
         const paused: AiPaused = { reason: 'auth', keyHash: fingerprint(state.apiKey) };
-        await setMeta(db, 'aiPausedReason', paused);
-        await setMeta(db, 'lastAiError', AUTH_MESSAGE);
+        await write('aiPausedReason', paused);
+        await write('lastAiError', AUTH_MESSAGE);
         return 'stop';
       }
       // Only a call that never got through is free; anything billed uses up the budget.
       const free = !reply.usage && (reply.reason === 'rate' || reply.reason === 'network');
       if (!free) await addFailure(state.night, slot);
       if (reply.reason === 'rate' || reply.reason === 'network' || reply.reason === 'other') {
-        await setMeta(db, 'lastAiError', STOP_MESSAGES[reply.reason]);
+        await write('lastAiError', STOP_MESSAGES[reply.reason]);
         return 'stop';
       }
     }
@@ -113,12 +127,13 @@ export function createPrefetcher(deps: PrefetchDeps): { run(state: PrefetchState
 
   async function prefetch(state: PrefetchState): Promise<void> {
     const { apiKey, night, seen } = state;
+    isCurrent = state.isCurrent ?? (() => true);
     const paused = await getMeta<AiPaused | null>(db, 'aiPausedReason');
     const samePausedKey = paused?.keyHash === fingerprint(apiKey);
     // The rejected key has gone, so its pause and message go too.
     if (paused && !samePausedKey) {
-      await setMeta(db, 'aiPausedReason', null);
-      if ((await getMeta(db, 'lastAiError')) === AUTH_MESSAGE) await setMeta(db, 'lastAiError', null);
+      await write('aiPausedReason', null);
+      if ((await getMeta(db, 'lastAiError')) === AUTH_MESSAGE) await write('lastAiError', null);
     }
     if (!apiKey || samePausedKey) return;
 
@@ -130,6 +145,7 @@ export function createPrefetcher(deps: PrefetchDeps): { run(state: PrefetchState
 
     const seenTopics = () => [...library.byId.values(), ...ai].map((s) => s.topic);
     const save = async (story: Story) => {
+      guard();
       await putAiStory(db, story);
       ai.push(story);
     };
@@ -186,7 +202,7 @@ export function createPrefetcher(deps: PrefetchDeps): { run(state: PrefetchState
         () => generate.generateNews(client, { night, seenTopics: seenTopics() }),
         async (reply) => {
           for (const story of reply.stories) await save(story);
-          await setMeta(db, 'newsNight', night);
+          await write('newsNight', night);
         },
       );
     }
@@ -206,6 +222,10 @@ export function createPrefetcher(deps: PrefetchDeps): { run(state: PrefetchState
         running = null;
       });
       return running;
+    },
+    /** Settles when no run is in flight. Never rejects. */
+    idle() {
+      return (running ?? Promise.resolve()).catch(() => {});
     },
   };
 }

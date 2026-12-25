@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  allAiStories, allNights, allProgress, clearAll, getMeta, getNight, getProgress, getSettings, getTrack,
+  addSpend, allAiStories, allNights, allProgress, clearAll, getMeta, getNight, getProgress, getSettings, getTrack,
   putAiStory, putNight, putProgress, saveSettings, saveTrack, setMeta,
 } from '../../src/storage/repo';
 import { defaults, freshDb, night, prog, story, track } from './fixtures';
@@ -51,5 +51,12 @@ describe('repo', () => {
     expect(await allProgress(db)).toEqual([]);
     expect(await allNights(db)).toEqual([]);
     expect(await allAiStories(db)).toEqual([]);
+  });
+
+  it('adds spend in one transaction, so concurrent adds are all kept', async () => {
+    const db = await freshDb();
+    await setMeta(db, 'spend', { '2026-11': 1 });
+    await Promise.all([addSpend(db, '2026-12', 0.5), addSpend(db, '2026-12', 0.25), addSpend(db, '2026-12', 1)]);
+    expect(await getMeta(db, 'spend')).toEqual({ '2026-11': 1, '2026-12': 1.75 });
   });
 });
