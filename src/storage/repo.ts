@@ -12,6 +12,7 @@ export type MetaKey =
   | 'spend'
   | 'newsNight'
   | 'aiPausedReason'
+  | 'aiFailures'
   | 'lastAiError';
 
 export async function getMeta<T>(db: SBDB, key: MetaKey): Promise<T | undefined> {

@@ -209,7 +209,59 @@ describe('prefetch', () => {
     expect(gen.generateTrailStory).toHaveBeenCalledTimes(2);
     expect(gen.generateCrossover).toHaveBeenCalledTimes(2);
     expect(gen.generateNews).toHaveBeenCalledTimes(2);
+    expect(await getMeta(db, 'newsNight')).toBe(NIGHT); // two failures use up tonight's news
+  });
+
+  const failing = { ok: false, reason: 'invalid' } as const;
+
+  it('stops asking for news after two failures, across runs', async () => {
+    gen.generateNews.mockResolvedValue({ ok: false, reason: 'network' });
+    await pf.run(state);
     expect(await getMeta(db, 'newsNight')).toBeUndefined();
+    await pf.run(state);
+    expect(await getMeta(db, 'newsNight')).toBe(NIGHT);
+    await pf.run(state);
+    expect(gen.generateNews).toHaveBeenCalledTimes(2);
+  });
+
+  it.each(['invalid', 'duplicate', 'refusal', 'rate', 'network', 'other'] as const)(
+    'stops the trail after four %s failures, across runs',
+    async (reason) => {
+      gen.generateTrailStory.mockResolvedValue({ ok: false, reason });
+      for (let i = 0; i < 6; i++) await pf.run(needsTrail());
+      expect(gen.generateTrailStory).toHaveBeenCalledTimes(4);
+      // The other slots still get their turn.
+      expect(gen.generateCrossover).toHaveBeenCalledTimes(1);
+      expect(gen.generateNews).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it('stops the crossover after four failures, across runs', async () => {
+    gen.generateCrossover.mockResolvedValue(failing);
+    for (let i = 0; i < 4; i++) await pf.run(needsTrail());
+    expect(gen.generateCrossover).toHaveBeenCalledTimes(4);
+    expect(gen.generateNews).toHaveBeenCalledTimes(1);
+  });
+
+  it('starts a fresh budget on a new night', async () => {
+    gen.generateTrailStory.mockResolvedValue(failing);
+    gen.generateNews.mockResolvedValue(failing);
+    for (let i = 0; i < 3; i++) await pf.run(needsTrail());
+    await pf.run({ ...needsTrail(), night: '2026-12-26' });
+    expect(gen.generateTrailStory).toHaveBeenCalledTimes(6);
+    expect(gen.generateNews).toHaveBeenCalledTimes(4);
+    expect(await getMeta(db, 'aiFailures')).toEqual({ night: '2026-12-26', trail: 2, crossover: 0, news: 2 });
+  });
+
+  it.each(['new-key', ''])('clears the pause and its message once the key is "%s"', async (apiKey) => {
+    gen.generateTrailStory.mockResolvedValueOnce({ ok: false, reason: 'auth' });
+    await pf.run(needsTrail());
+    expect(await getMeta(db, 'aiFailures')).toBeUndefined(); // the pause covers it
+    // Nothing left to ask for, so only the start of the run can clear them.
+    await setMeta(db, 'newsNight', NIGHT);
+    await pf.run({ ...state, apiKey });
+    expect(await getMeta(db, 'aiPausedReason')).toBeNull();
+    expect(await getMeta(db, 'lastAiError')).toBeNull();
   });
 
   it('runs once at a time', async () => {

@@ -23,8 +23,8 @@ const TOO_NEW = 'This backup is from a newer version of Study Buddy.';
 const DAMAGED = 'This backup file is damaged.';
 const NOT_SAVED = "Couldn't save the backup on this phone.";
 
-// These describe this device's API key, so they never travel in a backup.
-const DEVICE_ONLY: MetaKey[] = ['aiPausedReason', 'lastAiError'];
+// These describe AI calls made from this device with its key, so they never travel in a backup.
+const DEVICE_ONLY: MetaKey[] = ['aiPausedReason', 'lastAiError', 'aiFailures'];
 
 // Loose objects, so a field this schema doesn't list is restored rather than silently dropped.
 const subject = z.enum(SUBJECT_IDS);

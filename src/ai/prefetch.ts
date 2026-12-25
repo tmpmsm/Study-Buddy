@@ -5,7 +5,7 @@ import type { Library } from '../content/library';
 import { pickCrossover } from '../domain/feed';
 import { monthKey, nightsBetween } from '../domain/night';
 import { SUBJECTS } from '../domain/subjects';
-import type { AiPaused, Story, SubjectId, TrackState } from '../domain/types';
+import type { AiFailures, AiPaused, Story, SubjectId, TrackState } from '../domain/types';
 import type { SBDB } from '../storage/db';
 import { allAiStories, allProgress, getMeta, getSettings, putAiStory, setMeta } from '../storage/repo';
 import { costGBP, type Usage } from './cost';
@@ -29,6 +29,10 @@ export interface PrefetchState {
 const TRAIL_READY = 3;
 const ATTEMPTS = 2;
 const RECENT_TOPICS = 5;
+/** Failed calls allowed per night, so a slot that keeps failing stops costing money. */
+const NIGHTLY_FAILURES = { trail: 4, crossover: 4, news: 2 };
+
+type Slot = keyof typeof NIGHTLY_FAILURES;
 
 const AUTH_MESSAGE = 'Claude rejected the key. Check it in Settings.';
 const STOP_MESSAGES = {
@@ -57,16 +61,32 @@ export function createPrefetcher(deps: PrefetchDeps): { run(state: PrefetchState
     await setMeta(db, 'spend', { ...spend, [month]: (spend[month] ?? 0) + costGBP(usage) });
   }
 
+  async function failuresOn(night: string): Promise<AiFailures> {
+    const stored = await getMeta<AiFailures>(db, 'aiFailures');
+    return stored?.night === night ? stored : { night, trail: 0, crossover: 0, news: 0 };
+  }
+
+  const spent = async (night: string, slot: Slot) => (await failuresOn(night))[slot] >= NIGHTLY_FAILURES[slot];
+
+  async function addFailure(night: string, slot: Slot): Promise<void> {
+    const failures = await failuresOn(night);
+    await setMeta(db, 'aiFailures', { ...failures, [slot]: failures[slot] + 1 });
+    // News is asked for until newsNight says tonight is done.
+    if (slot === 'news' && (await spent(night, slot))) await setMeta(db, 'newsNight', night);
+  }
+
   /**
    * Fills one slot, trying again if the reply can't be used. `save` gets a good reply.
    * Returns 'stop' when nothing else should be asked for in this run.
    */
   async function fill<R extends Result>(
     state: PrefetchState,
+    slot: Slot,
     call: () => Promise<R>,
     save: (reply: Extract<R, { ok: true }>) => Promise<void>,
   ): Promise<'filled' | 'gave-up' | 'stop'> {
     for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
+      if (await spent(state.night, slot)) break;
       const reply: Result = await call();
       if (reply.usage) await addSpend(state.night, reply.usage);
       if (reply.ok) {
@@ -80,6 +100,7 @@ export function createPrefetcher(deps: PrefetchDeps): { run(state: PrefetchState
         await setMeta(db, 'lastAiError', AUTH_MESSAGE);
         return 'stop';
       }
+      await addFailure(state.night, slot);
       if (reply.reason === 'rate' || reply.reason === 'network' || reply.reason === 'other') {
         await setMeta(db, 'lastAiError', STOP_MESSAGES[reply.reason]);
         return 'stop';
@@ -90,9 +111,14 @@ export function createPrefetcher(deps: PrefetchDeps): { run(state: PrefetchState
 
   async function prefetch(state: PrefetchState): Promise<void> {
     const { apiKey, night, seen } = state;
-    if (!apiKey) return;
-    const paused = await getMeta<AiPaused>(db, 'aiPausedReason');
-    if (paused?.reason === 'auth' && paused.keyHash === fingerprint(apiKey)) return;
+    const paused = await getMeta<AiPaused | null>(db, 'aiPausedReason');
+    const samePausedKey = paused?.keyHash === fingerprint(apiKey);
+    // The rejected key has gone, so its pause and message go too.
+    if (paused && !samePausedKey) {
+      await setMeta(db, 'aiPausedReason', null);
+      if ((await getMeta(db, 'lastAiError')) === AUTH_MESSAGE) await setMeta(db, 'lastAiError', null);
+    }
+    if (!apiKey || samePausedKey) return;
 
     const subject = state.track.current.subject;
     const client = clientFor(apiKey);
@@ -124,6 +150,7 @@ export function createPrefetcher(deps: PrefetchDeps): { run(state: PrefetchState
     for (let ready = trail().filter((s) => !seen.has(s.id)).length; ready < TRAIL_READY; ready++) {
       const outcome = await fill(
         state,
+        'trail',
         () => generate.generateTrailStory(client, { subject, recentTopics: recentTopics(), seenTopics: seenTopics() }),
         (reply) => save(reply.story),
       );
@@ -142,6 +169,7 @@ export function createPrefetcher(deps: PrefetchDeps): { run(state: PrefetchState
         const fromTopic = (lastRead ?? libraryTrail[0])?.topic ?? SUBJECTS[subject].name;
         const outcome = await fill(
           state,
+          'crossover',
           () => generate.generateCrossover(client, { from: subject, to, fromTopic, seenTopics: seenTopics() }),
           (reply) => save(reply.story),
         );
@@ -152,6 +180,7 @@ export function createPrefetcher(deps: PrefetchDeps): { run(state: PrefetchState
     if ((await getMeta<string>(db, 'newsNight')) !== night) {
       await fill(
         state,
+        'news',
         () => generate.generateNews(client, { night, seenTopics: seenTopics() }),
         async (reply) => {
           for (const story of reply.stories) await save(story);

@@ -89,6 +89,14 @@ export interface AiPaused {
   keyHash: string;
 }
 
+/** How many AI calls have failed on `night`, by the kind of story asked for. */
+export interface AiFailures {
+  night: string;
+  trail: number;
+  crossover: number;
+  news: number;
+}
+
 export type FeedItem =
   | { kind: 'story'; story: Story }
   | { kind: 'rerun'; story: Story }

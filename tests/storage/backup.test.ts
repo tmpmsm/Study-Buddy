@@ -38,30 +38,35 @@ describe('backup', () => {
     const db = await filledDb();
     await setMeta(db, 'aiPausedReason', 'auth');
     await setMeta(db, 'lastAiError', 'Claude rejected the key');
+    await setMeta(db, 'aiFailures', { night: '2026-12-25', trail: 1, crossover: 0, news: 2 });
 
     const { meta } = (await exportBackup(db)).data;
     expect(meta).not.toHaveProperty('aiPausedReason');
     expect(meta).not.toHaveProperty('lastAiError');
+    expect(meta).not.toHaveProperty('aiFailures');
   });
 
   it("ignores another device's AI pause and error, and keeps its own", async () => {
     const file = await exportBackup(await filledDb());
     const foreign = {
       ...file,
-      data: { ...file.data, meta: { ...file.data.meta, aiPausedReason: 'theirs', lastAiError: 'theirs' } },
+      data: { ...file.data, meta: { ...file.data.meta, aiPausedReason: 'theirs', lastAiError: 'theirs', aiFailures: 'theirs' } },
     };
 
     const clean = await freshDb();
     expect(await importBackup(clean, foreign)).toEqual({ ok: true });
     expect(await getMeta(clean, 'aiPausedReason')).toBeUndefined();
     expect(await getMeta(clean, 'lastAiError')).toBeUndefined();
+    expect(await getMeta(clean, 'aiFailures')).toBeUndefined();
 
     const paused = await freshDb();
     await setMeta(paused, 'aiPausedReason', 'auth');
     await setMeta(paused, 'lastAiError', 'mine');
+    await setMeta(paused, 'aiFailures', 'mine');
     expect(await importBackup(paused, foreign)).toEqual({ ok: true });
     expect(await getMeta(paused, 'aiPausedReason')).toBe('auth');
     expect(await getMeta(paused, 'lastAiError')).toBe('mine');
+    expect(await getMeta(paused, 'aiFailures')).toBe('mine');
   });
 
   it('changes nothing when a record cannot be written', async () => {
