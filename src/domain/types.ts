@@ -89,6 +89,12 @@ export interface AiPaused {
   keyHash: string;
 }
 
+/** What the AI calls billed on `night` are estimated to have cost. */
+export interface SpendNight {
+  night: string;
+  gbp: number;
+}
+
 /** How many billed AI calls have failed on `night`, by the kind of story asked for. */
 export interface AiFailures {
   night: string;

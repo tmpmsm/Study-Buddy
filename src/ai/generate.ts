@@ -114,7 +114,12 @@ function jsonAfterTools(content: Reply['content']): unknown {
   try {
     return JSON.parse(fenced ? fenced[1] : text);
   } catch {
-    return null;
+    // Prose around the JSON, or a fence that never closed: try the outermost braces.
+    try {
+      return JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+    } catch {
+      return null;
+    }
   }
 }
 
@@ -138,10 +143,19 @@ function buildStory(output: unknown, subject: StorySubject, source: StoryMeta['s
   return toStory(checked.data, { subject, source, origin: 'ai', createdAt, crossover });
 }
 
+/**
+ * `seenTopics` goes in the prompt, so callers keep it short and relevant. `allTopics` is every
+ * topic known, for the repeat check; without it, `seenTopics` is used.
+ */
+interface TopicLists {
+  seenTopics: string[];
+  allTopics?: string[];
+}
+
 interface StoryRequest {
   prompt: string;
   subject: StorySubject;
-  seenTopics: string[];
+  allTopics: string[];
   linkedFrom?: string;
   crossover?: boolean;
 }
@@ -164,7 +178,7 @@ async function generateStory(client: Anthropic, request: StoryRequest): Promise<
     request.crossover,
   );
   if (!story) return { ok: false, reason: 'invalid', usage };
-  if (request.seenTopics.map(normalise).includes(normalise(story.topic))) {
+  if (request.allTopics.map(normalise).includes(normalise(story.topic))) {
     return { ok: false, reason: 'duplicate', usage };
   }
   return { ok: true, story: request.linkedFrom ? { ...story, linkedFrom: request.linkedFrom } : story, usage };
@@ -172,33 +186,33 @@ async function generateStory(client: Anthropic, request: StoryRequest): Promise<
 
 export function generateTrailStory(
   client: Anthropic,
-  a: { subject: SubjectId; recentTopics: string[]; seenTopics: string[] },
+  a: { subject: SubjectId; recentTopics: string[] } & TopicLists,
 ): Promise<GenResult> {
   return generateStory(client, {
     prompt: trailPrompt(a.subject, a.recentTopics, a.seenTopics),
     subject: a.subject,
-    seenTopics: a.seenTopics,
+    allTopics: a.allTopics ?? a.seenTopics,
   });
 }
 
 export function generateCrossover(
   client: Anthropic,
-  a: { from: SubjectId; to: SubjectId; fromTopic: string; seenTopics: string[] },
+  a: { from: SubjectId; to: SubjectId; fromTopic: string } & TopicLists,
 ): Promise<GenResult> {
   return generateStory(client, {
     prompt: crossoverPrompt(a.from, a.to, a.fromTopic, a.seenTopics),
     subject: a.to,
-    seenTopics: a.seenTopics,
+    allTopics: a.allTopics ?? a.seenTopics,
     linkedFrom: a.fromTopic,
     crossover: true,
   });
 }
 
-export function generateDeeper(client: Anthropic, a: { story: Story; seenTopics: string[] }): Promise<GenResult> {
+export function generateDeeper(client: Anthropic, a: { story: Story } & TopicLists): Promise<GenResult> {
   return generateStory(client, {
     prompt: deeperPrompt(a.story, a.seenTopics),
     subject: a.story.subject,
-    seenTopics: a.seenTopics,
+    allTopics: a.allTopics ?? a.seenTopics,
     linkedFrom: a.story.topic,
   });
 }
@@ -277,18 +291,19 @@ function rejectsCombination(error: unknown): boolean {
 
 export async function generateNews(
   client: Anthropic,
-  a: { night: string; seenTopics: string[] },
+  a: { night: string } & TopicLists,
 ): Promise<NewsResult> {
   const prompt = newsPrompt(a.night, a.seenTopics);
+  const allTopics = a.allTopics ?? a.seenTopics;
   let reply: Reply;
   try {
     reply = await ask(client, { prompt, schema: NewsOutputSchema, search: true });
   } catch (error) {
-    if (rejectsCombination(error)) return searchThenFormat(client, prompt, a.seenTopics);
+    if (rejectsCombination(error)) return searchThenFormat(client, prompt, allTopics);
     return failure(error);
   }
   const stopped = stopFailure(reply);
   if (stopped) return stopped;
   const urls = searchResults(reply.content).map((r) => r.url);
-  return buildNews(jsonAfterTools(reply.content), urls, a.seenTopics, reply.usage);
+  return buildNews(jsonAfterTools(reply.content), urls, allTopics, reply.usage);
 }

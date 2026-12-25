@@ -121,6 +121,27 @@ describe('generateTrailStory', () => {
     expect(result).toEqual({ ok: false, reason: 'duplicate', usage });
   });
 
+  it('checks for repeats against the full topic list, not just the prompt list', async () => {
+    const client = fake(parsed(validStory));
+    const result = await generateTrailStory(client, { ...args, seenTopics: ['Anchoring'], allTopics: ['Anchoring', 'Social proof'] });
+    expect(result).toEqual({ ok: false, reason: 'duplicate', usage });
+    expect(JSON.stringify(client.lastRequest.messages)).not.toContain('Social proof');
+    const deeper = await generateDeeper(fake(parsed(validStory)), {
+      story: { id: 's', topic: 'Conformity', subject: 'psychology', hook: 'h', explain: [], takeaway: 't' } as unknown as Story,
+      seenTopics: [],
+      allTopics: ['social proof'],
+    });
+    expect(deeper).toMatchObject({ ok: false, reason: 'duplicate' });
+    const cross = await generateCrossover(fake(parsed(validStory)), {
+      from: 'economics',
+      to: 'psychology',
+      fromTopic: 'Prices',
+      seenTopics: [],
+      allTopics: ['Social Proof'],
+    });
+    expect(cross).toMatchObject({ ok: false, reason: 'duplicate' });
+  });
+
   it('discards a reply that failed schema enforcement', async () => {
     const reply = { ...parsed(validStory), stop_reason: 'schema_enforcement_failed' };
     expect(await generateTrailStory(fake(reply), args)).toEqual({ ok: false, reason: 'invalid', usage });
@@ -285,6 +306,8 @@ describe('generateNews', () => {
     expect(topics(await generateNews(fake(found({ stories })), news))).toHaveLength(1);
     const none = await generateNews(fake(found({ stories })), { ...news, seenTopics: ['Rate Cut'] });
     expect(none).toEqual({ ok: false, reason: 'duplicate', usage });
+    const full = await generateNews(fake(found({ stories })), { ...news, allTopics: ['Rate Cut'] });
+    expect(full).toEqual({ ok: false, reason: 'duplicate', usage });
   });
 
   const searched = {
@@ -409,6 +432,8 @@ describe('through the real SDK', () => {
   it.each([
     ['plain', (json: string) => json],
     ['fenced', (json: string) => '```json\n' + json + '\n```'],
+    ['prose-wrapped', (json: string) => 'Here are the stories: ' + json + ' Hope that helps!'],
+    ['broken-fence', (json: string) => 'Here you go:\n```json\n' + json],
   ])('reads %s news JSON split over blocks after the search', async (_name, wrap) => {
     const json = wrap(JSON.stringify({ stories: [newsItem] }));
     const { client, bodies } = sdk([

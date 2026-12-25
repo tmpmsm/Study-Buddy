@@ -32,6 +32,7 @@ export function makeStub(over: Partial<SB> = {}): SB {
     saveSettings: vi.fn(async () => {}),
     lastAiError: null,
     spendThisMonth: 0,
+    aiLimitReached: false,
     exportBackup: vi.fn(async () => null),
     prepareBackup: vi.fn(async () => null),
     markExported: vi.fn(async () => {}),

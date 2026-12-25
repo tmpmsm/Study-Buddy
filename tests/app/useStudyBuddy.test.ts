@@ -342,9 +342,11 @@ describe('useStudyBuddy', () => {
     expect(result.current.pointsTonight).toBe(5);
     expect(result.current.progress.find((p) => p.storyId === source.id)?.deeperOpened).toBe(true);
     expect(result.current.spendThisMonth).toBeGreaterThan(0);
-    const seenTopics = gen.generateDeeper.mock.calls[0]![1].seenTopics;
+    const { seenTopics, allTopics } = gen.generateDeeper.mock.calls[0]![1];
     expect(seenTopics).toContain(trail[5].topic);
-    expect(seenTopics.length).toBeGreaterThanOrEqual(library.byId.size);
+    const psych = new Set([...library.byId.values()].filter((x) => x.subject === 'psychology').map((x) => x.topic));
+    expect(seenTopics.every((t) => psych.has(t))).toBe(true);
+    expect(allTopics!.length).toBeGreaterThanOrEqual(library.byId.size);
 
     // Again on the same story: another story, no more points.
     gen.generateDeeper.mockImplementationOnce(async () => ({ ok: true, story: { ...deeperStory(source), id: 'x2', topic: 'x2' }, usage }));
@@ -365,6 +367,47 @@ describe('useStudyBuddy', () => {
     expect(result.current.items).toHaveLength(3);
     expect(result.current.deeperState).toBe('idle');
     expect(result.current.pointsTonight).toBe(0);
+  });
+
+  it("deeper is unavailable once tonight's AI limit is reached, until the next night", async () => {
+    const dbName = newDbName();
+    await withKey(dbName);
+    const db = await openDb(dbName);
+    await setMeta(db, 'spendNight', { night: '2026-12-25', gbp: 0.5 });
+    db.close();
+    const first = setup({ dbName });
+    await ready(first.result);
+    expect(first.result.current.deeperState).toBe('unavailable');
+    expect(first.result.current.aiLimitReached).toBe(true);
+    await act(() => first.result.current.pickTrack('psychology'));
+    act(() => first.result.current.loadMore());
+    expect(first.result.current.items).toHaveLength(3); // the feed carries on from the library
+    await act(() => first.result.current.openDeeper(trail[0]));
+    expect(first.gen.generateDeeper).not.toHaveBeenCalled();
+    first.unmount();
+
+    const { result } = setup({ dbName, now: () => START + NIGHT_MS });
+    await ready(result);
+    expect(result.current.deeperState).toBe('idle');
+    expect(result.current.aiLimitReached).toBe(false);
+  });
+
+  it("a deeper call's cost counts towards tonight's limit", async () => {
+    const dbName = newDbName();
+    await withKey(dbName);
+    const gen = offline();
+    gen.generateDeeper.mockImplementation(async (_c, a) => ({
+      ok: true,
+      story: deeperStory(a.story),
+      usage: { input_tokens: 0, output_tokens: 70_000 }, // about 55p
+    }));
+    const { result } = setup({ dbName, generate: gen });
+    await ready(result);
+    await act(() => result.current.pickTrack('psychology'));
+    act(() => result.current.loadMore());
+    await act(() => result.current.openDeeper(trail[0]));
+    expect(result.current.deeperState).toBe('unavailable');
+    expect(result.current.aiLimitReached).toBe(true);
   });
 
   it('deeper is unavailable when the AI is paused for this key, or offline', async () => {

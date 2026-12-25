@@ -70,3 +70,20 @@ export function formatNewsPrompt(prompt: string, found: string, sources: string[
     `Sources:\n${sources.join('\n')}`,
   ].join('\n\n');
 }
+
+/** The most seen topics a prompt carries, so its size stays flat however much has been read. */
+export const PROMPT_TOPICS_MAX = 150;
+
+/** The stories' topics for a prompt: most recent first, without repeats, at most PROMPT_TOPICS_MAX. */
+export function promptTopics(stories: Iterable<Story>): string[] {
+  const topics: string[] = [];
+  const seen = new Set<string>();
+  for (const s of [...stories].sort((a, b) => b.createdAt - a.createdAt)) {
+    const key = s.topic.trim().toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    topics.push(s.topic);
+    if (topics.length === PROMPT_TOPICS_MAX) break;
+  }
+  return topics;
+}

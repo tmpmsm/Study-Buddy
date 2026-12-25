@@ -3,13 +3,14 @@
 import type Anthropic from '@anthropic-ai/sdk';
 import type { Library } from '../content/library';
 import { pickCrossover } from '../domain/feed';
-import { monthKey, nightsBetween } from '../domain/night';
+import { nightsBetween } from '../domain/night';
 import { SUBJECTS } from '../domain/subjects';
-import type { AiFailures, AiPaused, Story, SubjectId, TrackState } from '../domain/types';
+import type { AiFailures, AiPaused, SpendNight, Story, StorySubject, SubjectId, TrackState } from '../domain/types';
 import type { SBDB } from '../storage/db';
 import { addSpend as addSpendTo, allAiStories, allProgress, getMeta, getSettings, putAiStory, setMeta, type MetaKey } from '../storage/repo';
-import { costGBP, type Usage } from './cost';
+import { atSpendCap, costGBP, type Usage } from './cost';
 import type { GenFail } from './generate';
+import { promptTopics } from './prompts';
 
 export interface PrefetchDeps {
   db: SBDB;
@@ -31,12 +32,14 @@ export interface PrefetchState {
 const TRAIL_READY = 3;
 const ATTEMPTS = 2;
 const RECENT_TOPICS = 5;
+/** News topics older than this are left out of the news prompt. */
+const NEWS_TOPIC_MS = 30 * 86_400_000;
 /** Billed but unusable calls allowed per night, so a slot that keeps failing stops costing money. */
 const NIGHTLY_FAILURES = { trail: 4, crossover: 4, news: 2 };
 
 type Slot = keyof typeof NIGHTLY_FAILURES;
 
-const AUTH_MESSAGE = 'Claude rejected the key. Check it in Settings.';
+export const AUTH_MESSAGE = 'Claude rejected the key. Check it in Settings.';
 const STOP_MESSAGES = {
   rate: 'Claude is busy. Will try again soon.',
   network: "Couldn't reach Claude. Will try again soon.",
@@ -72,8 +75,10 @@ export function createPrefetcher(deps: PrefetchDeps): {
 
   async function addSpend(night: string, usage: Usage): Promise<void> {
     guard();
-    await addSpendTo(db, monthKey(night), costGBP(usage));
+    await addSpendTo(db, night, costGBP(usage));
   }
+
+  const atCap = async (night: string) => atSpendCap(await getMeta<SpendNight>(db, 'spendNight'), night);
 
   async function failuresOn(night: string): Promise<AiFailures> {
     const stored = await getMeta<AiFailures>(db, 'aiFailures');
@@ -100,6 +105,8 @@ export function createPrefetcher(deps: PrefetchDeps): {
     save: (reply: Extract<R, { ok: true }>) => Promise<void>,
   ): Promise<'filled' | 'gave-up' | 'stop'> {
     for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
+      // Tonight's spending limit covers every call: nothing more until the next night.
+      if (await atCap(state.night)) return 'stop';
       if (await spent(state.night, slot)) break;
       const reply: Result = await call();
       if (reply.usage) await addSpend(state.night, reply.usage);
@@ -143,7 +150,10 @@ export function createPrefetcher(deps: PrefetchDeps): {
     const progress = new Map((await allProgress(db)).map((p) => [p.storyId, p]));
     const libraryTrail = library.trails[subject] ?? [];
 
-    const seenTopics = () => [...library.byId.values(), ...ai].map((s) => s.topic);
+    // Every topic goes to the repeat check; a prompt carries only the relevant ones.
+    const known = () => [...library.byId.values(), ...ai];
+    const allTopics = () => known().map((s) => s.topic);
+    const topicsOf = (...subjects: StorySubject[]) => promptTopics(known().filter((s) => subjects.includes(s.subject)));
     const save = async (story: Story) => {
       guard();
       await putAiStory(db, story);
@@ -169,7 +179,12 @@ export function createPrefetcher(deps: PrefetchDeps): {
       const outcome = await fill(
         state,
         'trail',
-        () => generate.generateTrailStory(client, { subject, recentTopics: recentTopics(), seenTopics: seenTopics() }),
+        () => generate.generateTrailStory(client, {
+            subject,
+            recentTopics: recentTopics(),
+            seenTopics: topicsOf(subject),
+            allTopics: allTopics(),
+          }),
         (reply) => save(reply.story),
       );
       if (outcome === 'stop') return;
@@ -188,7 +203,14 @@ export function createPrefetcher(deps: PrefetchDeps): {
         const outcome = await fill(
           state,
           'crossover',
-          () => generate.generateCrossover(client, { from: subject, to, fromTopic, seenTopics: seenTopics() }),
+          () =>
+            generate.generateCrossover(client, {
+              from: subject,
+              to,
+              fromTopic,
+              seenTopics: topicsOf(subject, to),
+              allTopics: allTopics(),
+            }),
           (reply) => save(reply.story),
         );
         if (outcome === 'stop') return;
@@ -199,7 +221,11 @@ export function createPrefetcher(deps: PrefetchDeps): {
       await fill(
         state,
         'news',
-        () => generate.generateNews(client, { night, seenTopics: seenTopics() }),
+        () => {
+          const since = deps.now() - NEWS_TOPIC_MS;
+          const recentNews = known().filter((s) => s.subject === 'news' && s.createdAt >= since);
+          return generate.generateNews(client, { night, seenTopics: promptTopics(recentNews), allTopics: allTopics() });
+        },
         async (reply) => {
           for (const story of reply.stories) await save(story);
           await write('newsNight', night);

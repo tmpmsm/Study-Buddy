@@ -1,6 +1,7 @@
 // Typed reads and writes, so the rest of the app never touches store names.
 
-import type { NightStats, Progress, Settings, Story, TrackState } from '../domain/types';
+import { monthKey } from '../domain/night';
+import type { NightStats, Progress, Settings, SpendNight, Story, TrackState } from '../domain/types';
 import type { SBDB } from './db';
 
 export type MetaKey =
@@ -10,6 +11,7 @@ export type MetaKey =
   | 'session'
   | 'quizRunAllTime'
   | 'spend'
+  | 'spendNight'
   | 'newsNight'
   | 'aiPausedReason'
   | 'aiFailures'
@@ -76,23 +78,41 @@ export function allAiStories(db: SBDB): Promise<Story[]> {
   return db.getAll('stories');
 }
 
+/** What the key has been billed: it stays on the device through a reset or an import. */
+export const SPEND_KEYS: MetaKey[] = ['spend', 'spendNight'];
+
+/** Empties every store, except the spend records. */
 export async function clearAll(db: SBDB): Promise<void> {
   const tx = db.transaction(['stories', 'progress', 'nights', 'meta'], 'readwrite');
+  const meta = tx.objectStore('meta');
+  const kept = await Promise.all(SPEND_KEYS.map((key) => meta.get(key)));
   await Promise.all([
     tx.objectStore('stories').clear(),
     tx.objectStore('progress').clear(),
     tx.objectStore('nights').clear(),
-    tx.objectStore('meta').clear(),
+    meta.clear(),
+    ...SPEND_KEYS.flatMap((key, i) => (kept[i] === undefined ? [] : [meta.put(kept[i], key)])),
     tx.done,
   ]);
 }
 
-/** Adds to a month's spend in one transaction, so two callers can't lose each other's update. */
-export async function addSpend(db: SBDB, month: string, gbp: number): Promise<Record<string, number>> {
+/**
+ * Adds a call's cost to its month and to the night, in one transaction, so two callers
+ * can't lose each other's update.
+ */
+export async function addSpend(
+  db: SBDB,
+  night: string,
+  gbp: number,
+): Promise<{ spend: Record<string, number>; spendNight: SpendNight }> {
   const tx = db.transaction('meta', 'readwrite');
   const meta = tx.objectStore('meta');
-  const spend = ((await meta.get('spend')) as Record<string, number> | undefined) ?? {};
+  const [stored, storedNight] = await Promise.all([meta.get('spend'), meta.get('spendNight')]);
+  const spend = (stored as Record<string, number> | undefined) ?? {};
+  const month = monthKey(night);
+  const tonight = storedNight as SpendNight | undefined;
   const next = { ...spend, [month]: (spend[month] ?? 0) + gbp };
-  await Promise.all([meta.put(next, 'spend'), tx.done]);
-  return next;
+  const spendNight = { night, gbp: (tonight?.night === night ? tonight.gbp : 0) + gbp };
+  await Promise.all([meta.put(next, 'spend'), meta.put(spendNight, 'spendNight'), tx.done]);
+  return { spend: next, spendNight };
 }

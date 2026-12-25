@@ -135,6 +135,16 @@ describe('Settings', () => {
     expect(document.body.textContent).not.toContain('sk-secret');
   });
 
+  it("says when tonight's AI limit is reached", () => {
+    settingsScreen(makeStub({ aiLimitReached: true }));
+    expect(screen.getByText("Tonight's AI limit reached. More tomorrow.")).toBeVisible();
+  });
+
+  it('has no limit message otherwise', () => {
+    settingsScreen(makeStub());
+    expect(screen.queryByText(/AI limit/)).toBeNull();
+  });
+
   it('shows the last AI error and the spend', () => {
     settingsScreen(makeStub({ lastAiError: 'Claude key rejected.', spendThisMonth: 1.5 }));
     expect(screen.getByText('Claude key rejected.')).toHaveClass('muted-box');

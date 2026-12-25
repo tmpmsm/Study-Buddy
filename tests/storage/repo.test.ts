@@ -53,10 +53,31 @@ describe('repo', () => {
     expect(await allAiStories(db)).toEqual([]);
   });
 
+  it('clearAll keeps the device-only spend records', async () => {
+    const db = await freshDb();
+    await setMeta(db, 'spend', { '2026-12': 0.3 });
+    await setMeta(db, 'spendNight', { night: '2026-12-25', gbp: 0.3 });
+    await setMeta(db, 'badges', ['night-owl']);
+    await clearAll(db);
+    expect(await getMeta(db, 'spend')).toEqual({ '2026-12': 0.3 });
+    expect(await getMeta(db, 'spendNight')).toEqual({ night: '2026-12-25', gbp: 0.3 });
+    expect(await getMeta(db, 'badges')).toBeUndefined();
+  });
+
   it('adds spend in one transaction, so concurrent adds are all kept', async () => {
     const db = await freshDb();
     await setMeta(db, 'spend', { '2026-11': 1 });
-    await Promise.all([addSpend(db, '2026-12', 0.5), addSpend(db, '2026-12', 0.25), addSpend(db, '2026-12', 1)]);
+    await Promise.all([addSpend(db, '2026-12-25', 0.5), addSpend(db, '2026-12-25', 0.25), addSpend(db, '2026-12-25', 1)]);
     expect(await getMeta(db, 'spend')).toEqual({ '2026-11': 1, '2026-12': 1.75 });
+    expect(await getMeta(db, 'spendNight')).toEqual({ night: '2026-12-25', gbp: 1.75 });
+  });
+
+  it("starts tonight's spend afresh on a new night, and returns both totals", async () => {
+    const db = await freshDb();
+    await addSpend(db, '2026-12-24', 0.4);
+    expect(await addSpend(db, '2026-12-25', 0.1)).toEqual({
+      spend: { '2026-12': 0.5 },
+      spendNight: { night: '2026-12-25', gbp: 0.1 },
+    });
   });
 });

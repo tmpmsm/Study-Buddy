@@ -228,6 +228,7 @@ export function Settings({ sb, onClose }: { sb: SB; onClose(): void }) {
 
       <h2>Spend</h2>
       <p>{`AI spend this month (estimate): £${sb.spendThisMonth.toFixed(2)}`}</p>
+      {sb.aiLimitReached && <p role="status">Tonight's AI limit reached. More tomorrow.</p>}
 
       <h2>Backup</h2>
       <button type="button" className="button" aria-label="Export backup" onClick={exportNow}>

@@ -4,9 +4,10 @@
 import type Anthropic from '@anthropic-ai/sdk';
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { createClient } from '../ai/client';
-import { costGBP } from '../ai/cost';
+import { atSpendCap, costGBP } from '../ai/cost';
 import * as realGenerate from '../ai/generate';
 import { createPrefetcher, fingerprint } from '../ai/prefetch';
+import { promptTopics } from '../ai/prompts';
 import { loadLibrary, type Library } from '../content/library';
 import { evaluateBadges, type BadgeId } from '../domain/badges';
 import { pickTrailNext } from '../domain/feed';
@@ -15,7 +16,7 @@ import { applyEvent, currentStreak, type GameEvent } from '../domain/points';
 import { touchSession, type SessionState } from '../domain/session';
 import { scheduleAfterQuiz } from '../domain/srs';
 import { isTrackOver, startTrack, suggestNextTrack, trackNight as nightOfTrack, TRACK_NIGHTS } from '../domain/track';
-import type { AiPaused, FeedItem, NightStats, Progress, Settings, Story, SubjectId, TrackState } from '../domain/types';
+import type { AiPaused, FeedItem, NightStats, Progress, Settings, SpendNight, Story, SubjectId, TrackState } from '../domain/types';
 import { exportBackup, importBackup, type BackupFile } from '../storage/backup';
 import { openDb, type SBDB } from '../storage/db';
 import {
@@ -66,6 +67,8 @@ export interface SB {
   saveSettings(s: Settings): Promise<void>;
   lastAiError: string | null;
   spendThisMonth: number;
+  /** Tonight's AI spending limit is used up: no AI calls until the next night. */
+  aiLimitReached: boolean;
   /** Null if the backup couldn't be made. */
   exportBackup(): Promise<BackupFile | null>;
   /** The same file without counting as an export, so it can be ready before the tap. */
@@ -104,6 +107,7 @@ interface Store {
   session: SessionState | null;
   quizRunAllTime: number;
   spend: Record<string, number>;
+  spendNight: SpendNight | null;
   lastAiError: string | null;
   paused: AiPaused | null;
   backupReminderNight: string | null;
@@ -114,7 +118,7 @@ interface Store {
 }
 
 async function loadStore(db: SBDB, keep?: Pick<Store, 'shown' | 'pending'>): Promise<Store> {
-  const [settings, track, progress, nights, ai, badges, session, quizRun, spend, lastAiError, paused, reminder] =
+  const [settings, track, progress, nights, ai, badges, session, quizRun, spend, spendNight, lastAiError, paused, reminder] =
     await Promise.all([
       getSettings(db),
       getTrack(db),
@@ -125,6 +129,7 @@ async function loadStore(db: SBDB, keep?: Pick<Store, 'shown' | 'pending'>): Pro
       getMeta<SessionState | null>(db, 'session'),
       getMeta<number>(db, 'quizRunAllTime'),
       getMeta<Record<string, number>>(db, 'spend'),
+      getMeta<SpendNight>(db, 'spendNight'),
       getMeta<string | null>(db, 'lastAiError'),
       getMeta<AiPaused | null>(db, 'aiPausedReason'),
       getMeta<string | null>(db, 'backupReminderNight'),
@@ -140,6 +145,7 @@ async function loadStore(db: SBDB, keep?: Pick<Store, 'shown' | 'pending'>): Pro
     session: session ?? null,
     quizRunAllTime: quizRun ?? 0,
     spend: spend ?? {},
+    spendNight: spendNight ?? null,
     lastAiError: lastAiError ?? null,
     paused: paused ?? null,
     backupReminderNight: reminder ?? null,
@@ -253,24 +259,33 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
     const subjectOf = (s: Store) => s.track?.current.subject ?? null;
     const tonightItems = (s: Store) => itemsOn(s.shown, tonight());
     const isPausedForKey = (s: Store) => !!s.paused && s.paused.keyHash === fingerprint(s.settings.apiKey);
+    const isAtSpendCap = (s: Store) => atSpendCap(s.spendNight, tonight());
 
     /** Picks up what the prefetcher wrote: new stories, errors, pause and spend. */
     async function refreshAi(c: Ctx): Promise<void> {
       const { s } = c;
-      const [ai, lastAiError, paused, spend] = await Promise.all([
+      const [ai, lastAiError, paused, spend, spendNight] = await Promise.all([
         allAiStories(s.db),
         getMeta<string | null>(s.db, 'lastAiError'),
         getMeta<AiPaused | null>(s.db, 'aiPausedReason'),
         getMeta<Record<string, number>>(s.db, 'spend'),
+        getMeta<SpendNight>(s.db, 'spendNight'),
       ]);
       if (!live(c)) return;
       const changed =
         ai.length !== s.ai.length ||
         (lastAiError ?? null) !== s.lastAiError ||
         (paused?.keyHash ?? null) !== (s.paused?.keyHash ?? null) ||
-        JSON.stringify(spend ?? {}) !== JSON.stringify(s.spend);
+        JSON.stringify(spend ?? {}) !== JSON.stringify(s.spend) ||
+        JSON.stringify(spendNight ?? null) !== JSON.stringify(s.spendNight);
       if (!changed) return;
-      Object.assign(s, { ai, lastAiError: lastAiError ?? null, paused: paused ?? null, spend: spend ?? {} });
+      Object.assign(s, {
+        ai,
+        lastAiError: lastAiError ?? null,
+        paused: paused ?? null,
+        spend: spend ?? {},
+        spendNight: spendNight ?? null,
+      });
       bump();
     }
 
@@ -324,13 +339,14 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
     }
 
     function deeperState(s: Store | null, isOnline: boolean): DeeperState {
-      if (!s || !s.settings.apiKey || isPausedForKey(s) || !isOnline) return 'unavailable';
+      if (!s || !s.settings.apiKey || isPausedForKey(s) || isAtSpendCap(s) || !isOnline) return 'unavailable';
       return s.deeperLoading ? 'loading' : 'idle';
     }
 
     return {
       kick,
       deeperState,
+      isAtSpendCap,
       loadMore(): void {
         safelyNow('loadMore', () => {
           const s = storeRef.current;
@@ -434,13 +450,16 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
           s.deeperLoading = true;
           bump();
           try {
-            const lib = getLibrary();
-            const seenTopics = [...lib.byId.values(), ...s.ai].map((x) => x.topic);
-            const reply = await gen().generateDeeper(clientFor(s.settings.apiKey), { story, seenTopics });
+            const known = [...getLibrary().byId.values(), ...s.ai];
+            const reply = await gen().generateDeeper(clientFor(s.settings.apiKey), {
+              story,
+              seenTopics: promptTopics(known.filter((x) => x.subject === story.subject)),
+              allTopics: known.map((x) => x.topic),
+            });
             if (reply.usage) {
               check(c);
-              const spend = await addSpend(s.db, monthKey(tonight()), costGBP(reply.usage));
-              if (live(c)) s.spend = spend;
+              const { spend, spendNight } = await addSpend(s.db, tonight(), costGBP(reply.usage));
+              if (live(c)) Object.assign(s, { spend, spendNight });
             }
             if (!reply.ok) return;
 
@@ -601,6 +620,7 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
     saveSettings: engine.saveSettings,
     lastAiError: s?.lastAiError ?? null,
     spendThisMonth: s?.spend[monthKey(night)] ?? 0,
+    aiLimitReached: !!s && engine.isAtSpendCap(s),
     exportBackup: engine.exportBackup,
     prepareBackup: engine.prepareBackup,
     markExported: engine.markExported,

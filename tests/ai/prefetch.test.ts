@@ -37,14 +37,14 @@ function aiStory(subject: StorySubject, extra: Partial<Story> = {}): Story {
 function stubs() {
   return {
     generateTrailStory: vi.fn(
-      async (_c: Anthropic, a: { subject: SubjectId; recentTopics: string[]; seenTopics: string[] }): Promise<generate.GenResult> => ({
+      async (_c: Anthropic, a: Parameters<typeof generate.generateTrailStory>[1]): Promise<generate.GenResult> => ({
         ok: true,
         story: aiStory(a.subject),
         usage,
       }),
     ),
     generateCrossover: vi.fn(
-      async (_c: Anthropic, a: { from: SubjectId; to: SubjectId; fromTopic: string; seenTopics: string[] }): Promise<generate.GenResult> => ({
+      async (_c: Anthropic, a: Parameters<typeof generate.generateCrossover>[1]): Promise<generate.GenResult> => ({
         ok: true,
         story: aiStory(a.to, { crossover: true, linkedFrom: a.fromTopic }),
         usage,
@@ -114,14 +114,73 @@ describe('prefetch', () => {
     expect(gen.generateNews).toHaveBeenCalledTimes(2);
   });
 
-  it('passes every known topic and the last five trail topics', async () => {
+  it('passes every known topic for the repeat check, the subject\'s in the prompt, and the last five trail topics', async () => {
     await pf.run(needsTrail());
     const [first, second] = gen.generateTrailStory.mock.calls.map((c) => c[1]);
     expect(first.recentTopics).toEqual(trail.slice(-5).map((s) => s.topic));
-    expect(first.seenTopics).toEqual(expect.arrayContaining([...library.byId.values()].map((s) => s.topic)));
+    expect(first.allTopics).toEqual(expect.arrayContaining([...library.byId.values()].map((s) => s.topic)));
+    const psychTopics = [...library.byId.values()].filter((s) => s.subject === 'psychology').map((s) => s.topic);
+    expect([...first.seenTopics].sort()).toEqual([...psychTopics].sort());
     const made = (await psychTrail()).sort((a, b) => a.createdAt - b.createdAt)[0];
     expect(second.recentTopics).toEqual([...trail.slice(-4).map((s) => s.topic), made.topic]);
-    expect(second.seenTopics).toContain(made.topic);
+    expect(second.seenTopics[0]).toBe(made.topic); // most recent first
+    expect(second.allTopics).toContain(made.topic);
+  });
+
+  it('caps the prompt topics at 150, most recent first, keeping the full list for the repeat check', async () => {
+    for (let i = 0; i < 200; i++) await putAiStory(db, aiStory('psychology', { topic: `Old psych ${i}`, createdAt: 1000 + i }));
+    await putAiStory(db, aiStory('economics', { topic: 'Econ idea', createdAt: 5000 }));
+    await pf.run({ ...needsTrail(), seen: new Set([...allLibraryIdsFor('psychology'), ...(await allAiStories(db)).map((s) => s.id)]) });
+    const call = gen.generateTrailStory.mock.calls[0][1];
+    expect(call.seenTopics).toHaveLength(150);
+    expect(call.seenTopics[0]).toBe('Old psych 199');
+    expect(call.seenTopics).not.toContain('Econ idea');
+    expect(call.allTopics).toContain('Econ idea');
+    expect(call.allTopics).toContain('Old psych 0');
+  });
+
+  it('sends a crossover the topics of both subjects, and news only the last 30 nights of news', async () => {
+    const now = Date.UTC(2026, 11, 25, 21);
+    pf = createPrefetcher({ db, library, generate: gen as unknown as typeof generate, clientFor, now: () => now });
+    await putAiStory(db, aiStory('news', { topic: 'Recent news', createdAt: now - 29 * 86_400_000 }));
+    await putAiStory(db, aiStory('news', { topic: 'Old news', createdAt: now - 31 * 86_400_000 }));
+    await pf.run({ ...state, seen: allLibraryIdsFor('psychology') });
+    const cross = gen.generateCrossover.mock.calls[0][1];
+    const known = [...library.byId.values(), ...(await allAiStories(db))];
+    const subjects = new Set(cross.seenTopics.map((t) => known.find((s) => s.topic === t)?.subject));
+    expect([...subjects].every((x) => x === 'psychology' || x === cross.to)).toBe(true);
+    expect(subjects).toContain(cross.to);
+    const news = gen.generateNews.mock.calls[0][1];
+    expect(news.seenTopics).toEqual(['Recent news']);
+    expect(news.allTopics).toEqual(expect.arrayContaining(['Recent news', 'Old news']));
+  });
+
+  it("makes no calls once tonight's spend has reached the cap", async () => {
+    await setMeta(db, 'spendNight', { night: NIGHT, gbp: 0.5 });
+    await pf.run(needsTrail());
+    expect(gen.generateTrailStory).not.toHaveBeenCalled();
+    expect(gen.generateCrossover).not.toHaveBeenCalled();
+    expect(gen.generateNews).not.toHaveBeenCalled();
+    expect(await getMeta(db, 'lastAiError')).toBeUndefined();
+  });
+
+  it('stops at the cap partway through a run, counting failures too', async () => {
+    const costly = { input_tokens: 0, output_tokens: 30_000 }; // about 24p a call
+    gen.generateTrailStory.mockResolvedValueOnce({ ok: false, reason: 'invalid', usage: costly });
+    gen.generateTrailStory.mockResolvedValue({ ok: true, story: aiStory('psychology'), usage: costly });
+    await pf.run(needsTrail());
+    await pf.run(needsTrail());
+    expect(gen.generateTrailStory).toHaveBeenCalledTimes(3);
+    expect(gen.generateCrossover).not.toHaveBeenCalled();
+    expect(gen.generateNews).not.toHaveBeenCalled();
+    expect((await getMeta<{ night: string; gbp: number }>(db, 'spendNight'))!.gbp).toBeGreaterThanOrEqual(0.5);
+  });
+
+  it('starts a new night with a fresh spend cap', async () => {
+    await setMeta(db, 'spendNight', { night: '2026-12-24', gbp: 3 });
+    await pf.run(needsTrail());
+    expect(gen.generateTrailStory).toHaveBeenCalledTimes(3);
+    expect(await getMeta(db, 'spendNight')).toEqual({ night: NIGHT, gbp: expect.any(Number) });
   });
 
   it('orders recent topics by when they were read', async () => {
@@ -170,6 +229,7 @@ describe('prefetch', () => {
     const perCall = ((1000 * 2 + 1000 * 10) / 1_000_000) * 0.79;
     expect(spend['2026-11']).toBe(1);
     expect(spend['2026-12']).toBeCloseTo(perCall * 3); // two trail tries and the news
+    expect((await getMeta<{ night: string; gbp: number }>(db, 'spendNight'))!.gbp).toBeCloseTo(perCall * 3);
   });
 
   it('pauses on a rejected key until the key changes', async () => {
