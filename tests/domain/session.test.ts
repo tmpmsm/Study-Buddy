@@ -33,14 +33,14 @@ describe('pit stop session', () => {
 
   it('is not due once the session has gone quiet', () => {
     const s = readingUntil(30 * MIN);
-    expect(shouldPitStop(s, 40 * MIN)).toBe(true);
-    expect(shouldPitStop(s, 40 * MIN + 1)).toBe(false);
+    expect(shouldPitStop(s, 40 * MIN - 1)).toBe(true);
+    expect(shouldPitStop(s, 40 * MIN)).toBe(false);
   });
 
-  it('resets the timer only after a gap longer than 10 minutes', () => {
+  it('resets the timer after a gap of 10 minutes or more', () => {
     const s = markPitStopShown(readingUntil(30 * MIN));
-    expect(touchSession(s, 40 * MIN)).toEqual({ startedAt: 0, lastActiveAt: 40 * MIN, pitStopShown: true });
-    const later = 30 * MIN + 600_001;
+    expect(touchSession(s, 40 * MIN - 1)).toEqual({ startedAt: 0, lastActiveAt: 40 * MIN - 1, pitStopShown: true });
+    const later = 40 * MIN;
     expect(touchSession(s, later)).toEqual({ startedAt: later, lastActiveAt: later, pitStopShown: false });
   });
 

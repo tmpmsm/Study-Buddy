@@ -112,6 +112,10 @@ describe('suggestNextTrack', () => {
     expect(suggest([], { track: startTrack(track, 'psychology', '2026-12-01') })).toBe('philosophy');
   });
 
+  it('returns psychology when every subject is disabled', () => {
+    expect(suggest([saved('science')], { disabled: [...SUBJECT_IDS] })).toBe('psychology');
+  });
+
   it('drops the last-2 rule, then falls back to the first enabled subject', () => {
     const allBut = (...keep: SubjectId[]) => SUBJECT_IDS.filter((s) => !keep.includes(s));
     const track = tracked('history', 'science', 'psychology');

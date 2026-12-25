@@ -4,7 +4,7 @@ export const PIT_STOP_MS = 1_800_000;
 export type SessionState = { startedAt: number; lastActiveAt: number; pitStopShown: boolean };
 
 function isLive(s: SessionState, now: number): boolean {
-  return now - s.lastActiveAt <= SESSION_GAP_MS;
+  return now - s.lastActiveAt < SESSION_GAP_MS;
 }
 
 /** Records activity, starting a new session after a long enough gap. */
