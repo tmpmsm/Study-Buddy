@@ -1,6 +1,9 @@
+import { existsSync } from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
 
 const URL = 'http://localhost:4173';
+// A preinstalled Chromium if there is one (override with PW_CHROMIUM_PATH), else Playwright's own.
+const CHROMIUM = process.env.PW_CHROMIUM_PATH ?? '/opt/pw-browsers/chromium';
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -10,7 +13,7 @@ export default defineConfig({
     // iPhone size and touch, run in the preinstalled Chromium (the device defaults to WebKit).
     ...devices['iPhone 15'],
     browserName: 'chromium',
-    launchOptions: { executablePath: '/opt/pw-browsers/chromium' },
+    launchOptions: existsSync(CHROMIUM) ? { executablePath: CHROMIUM } : {},
     // So page.route sees every request.
     serviceWorkers: 'block',
   },
