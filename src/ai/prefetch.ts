@@ -192,7 +192,10 @@ export function createPrefetcher(deps: PrefetchDeps): {
       if (outcome === 'gave-up') break;
     }
 
-    if (!pickCrossover(subject, library.crossovers[subject] ?? [], ai, seen)) {
+    // Only crossovers the feed would show: none into a subject that is switched off.
+    const { disabledSubjects } = await getSettings(db);
+    const enabled = (s: Story) => s.subject === 'news' || !disabledSubjects.includes(s.subject);
+    if (!pickCrossover(subject, (library.crossovers[subject] ?? []).filter(enabled), ai.filter(enabled), seen)) {
       const to = await crossoverTarget(subject, night);
       if (to) {
         const lastRead = trail()

@@ -214,6 +214,14 @@ describe('prefetch', () => {
     expect(gen.generateCrossover.mock.calls[0][1]).toMatchObject({ to: on, fromTopic: trail[1].topic });
   });
 
+  it('ignores a ready crossover into a disabled subject, as the feed does', async () => {
+    const target = library.crossovers.psychology![0].subject as SubjectId;
+    await saveSettings(db, { ...defaults, disabledSubjects: [target] });
+    await pf.run({ ...state, seen: trailSeen() });
+    expect(gen.generateCrossover).toHaveBeenCalledTimes(1);
+    expect(gen.generateCrossover.mock.calls[0][1].to).not.toBe(target);
+  });
+
   it('skips the crossover when every neighbour is disabled', async () => {
     await saveSettings(db, { ...defaults, disabledSubjects: [...SUBJECTS.psychology.neighbours] });
     await pf.run(needsTrail());
