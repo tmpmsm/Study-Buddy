@@ -4,9 +4,9 @@
     {
       "id": "bystander-effect",
       "topic": "The bystander effect",
-      "hook": "You're more likely to get help from one stranger than from a crowd of forty. Why?",
+      "hook": "In a crowd of forty, each person is less likely to help than if they were alone. Why?",
       "explain": [
-        "In 1968, Darley and Latané staged a fake seizure over an intercom. People who thought they were the only listener went to help 85% of the time. People who thought four others could hear helped just 31% of the time.",
+        "In 1968, Darley and Latané staged a fake seizure over an intercom. People who thought they were the only listener: 85% went to help before the seizure ended. People who thought four others could hear: just 31%.",
         "The more people watch, the less each one feels it's their job. Everyone assumes someone else has it covered. Psychologists call this diffusion of responsibility."
       ],
       "takeaway": "The more onlookers there are, the less likely any one of them is to help.",
@@ -24,7 +24,7 @@
       "hook": "Bystanders freeze because they copy each other. That copying has a name, and hotels use it on you.",
       "explain": [
         "When we're unsure what to do, we look at what others are doing. That's social proof. It's why a busy restaurant feels safer than an empty one.",
-        "In a 2008 hotel study, a card saying most guests reuse their towels beat a card about saving the planet. Reuse went from about 35% to 44%. Same towels, different peer pressure."
+        "In a 2008 hotel study, a card saying most guests reuse their towels beat a card about saving the planet. Reuse went from about 35% to 44%. Later studies found a smaller effect, but the idea holds up."
       ],
       "takeaway": "When we're unsure, we copy what other people are doing.",
       "quiz": {
@@ -58,7 +58,7 @@
       "hook": "Put a room full of clever people together and they can make a decision none of them would make alone.",
       "explain": [
         "Groupthink is conformity at team level. The group wants harmony so badly that nobody voices doubts. Bad plans sail through because everyone assumes everyone else agrees.",
-        "Psychologist Irving Janis coined the term in 1972. His classic case was the 1961 Bay of Pigs invasion, approved by President Kennedy's advisers. Think of a pit wall where nobody dares question the tyre call."
+        "Psychologist Irving Janis made the term famous in 1972. His classic case was the 1961 Bay of Pigs invasion, approved by President Kennedy's advisers. Think of a pit wall where nobody dares question the tyre call."
       ],
       "takeaway": "Groups that prize agreement can silence the doubts that would have saved them.",
       "quiz": {
@@ -106,7 +106,7 @@
       "id": "forgetting-curve",
       "topic": "The forgetting curve",
       "linkedFrom": "Memory rewrites itself",
-      "hook": "Memories don't just change. They leak. A German scientist spent years learning nonsense to measure how fast.",
+      "hook": "Memories don't just fade. They leak, fast. A German scientist spent years learning nonsense to measure how fast.",
       "explain": [
         "In the 1880s, Hermann Ebbinghaus memorised lists of nonsense syllables like 'DAX' and tested himself. Most of what he learned was gone within a day or two. The drop is steep at first, then levels off.",
         "The fix is spacing. Reviewing just as you're about to forget resets the curve, and each time it falls more slowly. That's why this app quizzes you after 1, 3, 7, 16 and 35 nights."
@@ -161,12 +161,12 @@
       "hook": "Forget '21 days to a new habit'. Researchers timed it. The real answer is longer, and messier.",
       "explain": [
         "In 2009, Phillippa Lally's team at UCL followed 96 people building a new daily habit, like a walk after lunch.",
-        "On average it took 66 days for the habit to feel automatic. But the range ran from 18 days to 254. Easy habits stuck faster. And missing one day didn't ruin it. So the odd lapse isn't a DNF."
+        "Typically it took about 66 days for the habit to feel automatic. But estimates ranged from 18 days to over 250. Easy habits stuck faster. And missing one day didn't ruin it. So the odd lapse isn't a DNF."
       ],
-      "takeaway": "A new habit took 66 days on average to become automatic, and a missed day didn't ruin it.",
+      "takeaway": "A new habit typically took about 66 days to become automatic, and a missed day didn't ruin it.",
       "quiz": {
-        "question": "In Lally's study, how long did a habit take to become automatic on average?",
-        "answer": "66 days",
+        "question": "In Lally's study, how long did a habit typically take to become automatic?",
+        "answer": "About 66 days",
         "wrong": ["21 days", "7 days"]
       },
       "checkQuery": "Lally 2009 habit formation 66 days UCL"

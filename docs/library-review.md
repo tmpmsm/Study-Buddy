@@ -47,7 +47,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: Price elasticity*
 
-**Hook:** Elasticity is about one price. Inflation is when nearly all of them climb at once.
+**Hook:** One price going up is news. Nearly all of them climbing at once is inflation.
 
 **Explain:** Inflation is the rate at which prices rise across the economy. The UK measures it by tracking the cost of a big 'basket' of hundreds of everyday goods and services, month by month.
 
@@ -67,7 +67,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: Inflation*
 
-**Hook:** Nine people meet about eight times a year and change the cost of every mortgage in Britain.
+**Hook:** Nine people meet about eight times a year and change the cost of borrowing across Britain.
 
 **Explain:** The Bank of England's Monetary Policy Committee has nine members. Their job is to keep inflation at 2%. Their main tool is Bank Rate, the interest rate that shapes what banks charge and pay.
 
@@ -107,7 +107,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: Compound interest*
 
-**Hook:** Growth compounds year after year. So what happens when the economy goes into reverse?
+**Hook:** Economies usually grow year after year. So what happens when one goes into reverse?
 
 **Explain:** In the UK, a recession usually means two quarters in a row where the economy shrinks. The economy's size is measured by GDP: the value of everything produced.
 
@@ -127,9 +127,9 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: Recessions*
 
-**Hook:** Myth: there's a fixed number of jobs, so machines or newcomers must take them from someone.
+**Hook:** Myth: there's a fixed number of jobs, so machines must take them from someone.
 
-**Explain:** When recessions bite, it's tempting to think jobs are a fixed pie. Economists call this the lump of labour fallacy. Work isn't a set amount. New workers also spend money, which creates demand for more work.
+**Explain:** When recessions bite, it's tempting to think jobs are a fixed pie. Economists call this the lump of labour fallacy. Work isn't a set amount. People in work also spend money, which creates demand for more work.
 
 **Explain:** In 1900, around 40% of US workers worked on farms. Today it's under 2%. Tractors didn't leave 38% of people jobless forever. New kinds of work appeared. The change can still be painful for the people caught in it.
 
@@ -209,11 +209,11 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Hook:** Game theory assumes cool, rational players. Then two psychologists showed how much we hate losing.
 
-**Explain:** In 1979, Daniel Kahneman and Amos Tversky showed that losses hurt more than equal gains feel good. Losing £100 stings roughly twice as much as winning £100 pleases.
+**Explain:** In 1979, Daniel Kahneman and Amos Tversky showed that losses hurt more than equal gains feel good. Studies often find losing £100 stings about twice as much as winning £100 pleases.
 
 **Explain:** So most people turn down a coin flip that wins £110 or loses £100, even though it's a good bet. It's why a team protecting a podium often drives more cautiously than one chasing it.
 
-**Takeaway:** Losses feel roughly twice as powerful as equal gains, so we play it safe more than logic says.
+**Takeaway:** Losses often feel about twice as powerful as equal gains, so we play it safe more than logic says.
 
 **Quiz:** According to loss aversion, how does losing £100 compare with winning £100?
 
@@ -227,7 +227,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: Loss aversion*
 
-**Hook:** Britain got millions more people saving for retirement without forcing anyone. It just changed the default.
+**Hook:** Britain got millions more people saving for retirement without forcing anyone to save. It just changed the default.
 
 **Explain:** If we're not fully rational, small changes in how choices are set out can steer us. Richard Thaler and Cass Sunstein called these nudges in their 2008 book.
 
@@ -269,7 +269,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 ### 1. Uruk, one of the first cities
 
-**Hook:** Five thousand years ago, tens of thousands of people crammed into one place in Iraq. Nobody had done that before.
+**Hook:** Five thousand years ago, tens of thousands of people crammed into one place in Iraq. Almost nobody had done that before.
 
 **Explain:** Uruk, in southern Mesopotamia, grew into one of the world's first true cities around 3000 BCE. It had tens of thousands of people, huge temples and a wall said to be built by its legendary king, Gilgamesh.
 
@@ -289,7 +289,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: Uruk, one of the first cities*
 
-**Hook:** Writing wasn't invented for poetry or law. It was invented to count beer and sheep.
+**Hook:** In Mesopotamia, writing wasn't invented for poetry or law. It was invented to count beer and sheep.
 
 **Explain:** Cities like Uruk had a problem: too many goods to keep in your head. Around 3200 BCE, scribes started pressing marks into wet clay to track grain, beer and livestock.
 
@@ -329,9 +329,9 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: Hammurabi's Code*
 
-**Hook:** Babylon fell in 539 BCE. The man who took it built the biggest empire the world had yet seen.
+**Hook:** Babylon fell in 539 BCE. The man who took it founded the biggest empire the world had yet seen.
 
-**Explain:** Cyrus the Great of Persia captured Babylon in 539 BCE. His Achaemenid Empire stretched from Egypt and Turkey to India.
+**Explain:** Cyrus the Great of Persia captured Babylon in 539 BCE. At its height, the Achaemenid Empire he founded stretched from Egypt and Turkey to India.
 
 **Explain:** To run it, the Persians built the Royal Road, about 2,500 km long. Relays of riders with fresh horses at each station carried messages along it in around a week. On foot it took about three months. Basically a pit crew for horses.
 
@@ -340,7 +340,7 @@ Skim each story and flag anything that looks wrong or odd.
 **Quiz:** What helped the Persians run their huge empire?
 
 - ✅ The Royal Road and relay riders
-- ❌ A single shared language
+- ❌ Paper money
 - ❌ A railway network
 
 *Check: Cyrus the Great Babylon 539 BCE Royal Road Persian Empire*
@@ -353,7 +353,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Explain:** Persia's roads were part of a much bigger web. The Silk Road was a network of trade routes linking China to the Mediterranean. Goods passed from trader to trader, a few hundred kilometres at a time, like a relay.
 
-**Explain:** Silk, spices, glass, horses and ideas moved along it, and so did religions and diseases. The name itself only dates from 1877, coined by a German geographer.
+**Explain:** Silk, spices, glass, horses and ideas moved along it, and so did religions and diseases. The name only caught on in 1877, popularised by a German geographer.
 
 **Takeaway:** The Silk Road was a web of trade routes linking China and the Mediterranean, mostly travelled in relays.
 
@@ -361,7 +361,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ A network of trade routes
 - ❌ A single paved highway
-- ❌ A Chinese sea route
+- ❌ A Roman canal
 
 *Check: Silk Road network of routes Richthofen 1877*
 
@@ -389,13 +389,13 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: The Han dynasty*
 
-**Hook:** For centuries, only China knew how to make silk. Then, the story goes, two monks smuggled the secret out.
+**Hook:** For centuries, silk-making was a closely kept Asian secret. Then, the story goes, some monks smuggled it out.
 
-**Explain:** Silk was China's most precious export. The Byzantine Empire, ruled from Constantinople, paid fortunes for it.
+**Explain:** Silk was one of Asia's most precious exports. The Byzantine Empire, ruled from Constantinople, paid fortunes for it, much of it through Persian middlemen.
 
 **Explain:** Around 552 CE, the historian Procopius says, monks brought silkworm eggs to Emperor Justinian. Later writers said they hid them in hollow canes. Byzantium soon had its own silk industry. Industrial espionage, sixth-century style.
 
-**Takeaway:** Around 552 CE, smuggled silkworm eggs let the Byzantine Empire break China's silk monopoly.
+**Takeaway:** Around 552 CE, smuggled silkworm eggs let Byzantium make its own silk instead of buying it through Persia.
 
 **Quiz:** How did the Byzantine Empire get the secret of silk?
 
@@ -409,7 +409,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: Smuggling the secret of silk*
 
-**Hook:** A 21-year-old sultan, a giant cannon and walls that had held for a thousand years. Something had to give.
+**Hook:** A 21-year-old sultan, a giant cannon and walls that had stopped almost every attack for 1,000 years. Something gave.
 
 **Explain:** The Byzantine Empire lasted over 1,000 years from its capital, Constantinople. Its walls had beaten off siege after siege.
 
@@ -511,7 +511,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: Cuneiform*
 
-**Hook:** Cuneiform went unread for nearly 2,000 years. The key was carved high on a cliff in Iran.
+**Hook:** Cuneiform went unread for about 1,800 years. The key was carved high on a cliff in Iran.
 
 **Explain:** Around 520 BCE, the Persian king Darius I had his deeds carved into a cliff at Behistun. The same text appears in three languages, all in cuneiform: Old Persian, Elamite and Babylonian.
 
@@ -535,7 +535,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Explain:** Socrates lived in Athens around 470 to 399 BCE. We know him mostly through his student Plato. His method: ask someone what a word like 'justice' means, then keep asking until their answer falls apart.
 
-**Explain:** The point wasn't to win. It was to expose what we only think we know. Athens found it so irritating that it sentenced him to death, by a drink of hemlock.
+**Explain:** The point wasn't to win. It was to expose what we only think we know. Many Athenians found it irritating. In 399 BCE he was convicted of impiety and corrupting the young, and sentenced to death by hemlock.
 
 **Takeaway:** The Socratic method tests ideas by asking questions until weak answers fall apart.
 
@@ -553,7 +553,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Hook:** Imagine you'd only ever seen shadows on a wall. Would you believe someone who said there was a sun?
 
-**Explain:** Plato, Socrates' student, told a story in his book The Republic. Prisoners are chained in a cave, facing a wall. All they ever see are shadows cast by a fire behind them. They think the shadows are reality.
+**Explain:** Plato, Socrates' student, told a story in his book The Republic. Prisoners are chained in a cave, facing a wall. All they ever see are shadows of objects carried in front of a fire behind them. They think the shadows are reality.
 
 **Explain:** One prisoner escapes and sees the real world. When he goes back to tell the others, they laugh at him. For Plato, that's the philosopher's job: leave the cave, then try to explain.
 
@@ -593,7 +593,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Hook:** Myth: being 'stoic' means feeling nothing. The original Stoics would disagree.
 
-**Explain:** Stoicism began in Athens around 300 BCE. Like Aristotle, the Stoics thought a good life meant virtue. Their key tool was the 'dichotomy of control': split the world into what's up to you and what isn't.
+**Explain:** Stoicism began in Athens around 300 BCE. Like Aristotle, the Stoics thought a good life meant virtue. Later Stoics, above all Epictetus, stressed what's now called the 'dichotomy of control': split the world into what's up to you and what isn't.
 
 **Explain:** Epictetus, a former slave, taught that only your own judgements and actions are up to you. The Stoics did feel things. They tried not to be ruled by fear or anger over what they couldn't change. A driver can't control the safety car, only how they react.
 
@@ -653,9 +653,9 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Hook:** A runaway tram will kill five people. You can pull a lever to send it at one person instead. Do you?
 
-**Explain:** Philosopher Philippa Foot posed the dilemma in 1967. Most people say pull the lever: one death is better than five. That's utilitarian thinking.
+**Explain:** Philippa Foot posed a version in 1967. Judith Jarvis Thomson later added the lever. Most people say pull it: one death is better than five. That's utilitarian thinking.
 
-**Explain:** Now change it. The only way to stop the tram is to push a large man off a bridge onto the track. Same maths, one for five. Yet most people say no. Something besides the numbers is going on.
+**Explain:** Thomson then changed it. The only way to stop the tram is to push a large man off a bridge onto the track. Same maths, one for five. Yet most people say no. Something besides the numbers is going on.
 
 **Takeaway:** Most people would pull a lever to save five but won't push someone to do it, so numbers aren't everything.
 
@@ -671,11 +671,11 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: The trolley problem*
 
-**Hook:** Why does pushing the man feel wrong? A German philosopher who barely left his home town had an answer.
+**Hook:** Why does pushing one person to their death feel wrong, even to save five? A German philosopher had an answer.
 
-**Explain:** Immanuel Kant spent almost his whole life in Königsberg. He argued that some acts are wrong whatever the results. His test: only act on a rule you'd want everyone to follow.
+**Explain:** Immanuel Kant spent almost his whole life in Königsberg. He argued that some acts are wrong whatever the results. His test: only act on a rule that could work as a law for everyone.
 
-**Explain:** He added: never treat a person merely as a tool. Pushing the man uses him as a brake. Kant was strict. He argued that you shouldn't even lie to a murderer asking where your friend is hiding.
+**Explain:** He added: never treat a person merely as a tool. Pushing one person in front of a runaway tram to save five uses him as a brake. Kant was strict. He argued that you shouldn't even lie to a murderer asking where your friend is hiding.
 
 **Takeaway:** Kant said some acts are wrong whatever the outcome, and people must never be used merely as tools.
 
@@ -731,9 +731,9 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: Compatibilism*
 
-**Hook:** Hume had another trick: spotting a sneaky jump that most arguments make without noticing.
+**Hook:** Many arguments make a sneaky jump that nobody notices. A Scottish philosopher spotted it.
 
-**Explain:** In 1739, David Hume noticed that writers would describe how things are, then suddenly say how things ought to be. They never explained the jump.
+**Explain:** In 1740, David Hume noticed that writers would describe how things are, then suddenly say how things ought to be. They never explained the jump.
 
 **Explain:** Facts alone can't give you a 'should'. 'Smoking harms health' is a fact. 'You should quit' also needs a value: that your health matters. Hume said we should always spot the missing step.
 
@@ -745,7 +745,7 @@ Skim each story and flag anything that looks wrong or odd.
 - ❌ Values are always facts
 - ❌ What's normal is always right
 
-*Check: Hume is-ought problem Treatise 1739*
+*Check: Hume is-ought problem Treatise 1740*
 
 ### 12. The appeal to nature
 
@@ -865,7 +865,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 - ✅ The barons and the Church
 - ❌ Ordinary farmers
-- ❌ Women and children
+- ❌ The king's tax collectors
 
 *Check: Magna Carta 1215 barons annulled three clauses still law*
 
@@ -917,7 +917,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Explain:** In the UK, the Prime Minister and most ministers sit in Parliament. The government is whoever can command a majority in the House of Commons. So the executive and legislature overlap.
 
-**Explain:** UK courts can't strike down Acts of Parliament. Supporters say this lets elected governments get things done. Critics say a big majority faces fewer checks. The UK Supreme Court was only set up in 2009.
+**Explain:** UK courts can't strike down Acts of Parliament. Supporters say this lets elected governments get things done. Critics say a big majority faces fewer checks.
 
 **Takeaway:** In the UK the government sits inside Parliament, and courts can't strike down Acts of Parliament.
 
@@ -953,7 +953,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: First past the post*
 
-**Hook:** What if a party with 20% of the votes got 20% of the seats? Many countries work exactly like that.
+**Hook:** What if a party with 20% of the votes got 20% of the seats? Many countries work roughly like that.
 
 **Explain:** Proportional representation (PR) aims to make each party's share of seats match its share of votes. Most European democracies use some form of it. So do the Scottish Parliament and the Welsh Senedd.
 
@@ -1055,9 +1055,9 @@ Skim each story and flag anything that looks wrong or odd.
 
 ### 1. The bystander effect
 
-**Hook:** You're more likely to get help from one stranger than from a crowd of forty. Why?
+**Hook:** In a crowd of forty, each person is less likely to help than if they were alone. Why?
 
-**Explain:** In 1968, Darley and Latané staged a fake seizure over an intercom. People who thought they were the only listener went to help 85% of the time. People who thought four others could hear helped just 31% of the time.
+**Explain:** In 1968, Darley and Latané staged a fake seizure over an intercom. People who thought they were the only listener: 85% went to help before the seizure ended. People who thought four others could hear: just 31%.
 
 **Explain:** The more people watch, the less each one feels it's their job. Everyone assumes someone else has it covered. Psychologists call this diffusion of responsibility.
 
@@ -1079,7 +1079,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Explain:** When we're unsure what to do, we look at what others are doing. That's social proof. It's why a busy restaurant feels safer than an empty one.
 
-**Explain:** In a 2008 hotel study, a card saying most guests reuse their towels beat a card about saving the planet. Reuse went from about 35% to 44%. Same towels, different peer pressure.
+**Explain:** In a 2008 hotel study, a card saying most guests reuse their towels beat a card about saving the planet. Reuse went from about 35% to 44%. Later studies found a smaller effect, but the idea holds up.
 
 **Takeaway:** When we're unsure, we copy what other people are doing.
 
@@ -1119,7 +1119,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Explain:** Groupthink is conformity at team level. The group wants harmony so badly that nobody voices doubts. Bad plans sail through because everyone assumes everyone else agrees.
 
-**Explain:** Psychologist Irving Janis coined the term in 1972. His classic case was the 1961 Bay of Pigs invasion, approved by President Kennedy's advisers. Think of a pit wall where nobody dares question the tyre call.
+**Explain:** Psychologist Irving Janis made the term famous in 1972. His classic case was the 1961 Bay of Pigs invasion, approved by President Kennedy's advisers. Think of a pit wall where nobody dares question the tyre call.
 
 **Takeaway:** Groups that prize agreement can silence the doubts that would have saved them.
 
@@ -1175,7 +1175,7 @@ Skim each story and flag anything that looks wrong or odd.
 
 *Linked to: Memory rewrites itself*
 
-**Hook:** Memories don't just change. They leak. A German scientist spent years learning nonsense to measure how fast.
+**Hook:** Memories don't just fade. They leak, fast. A German scientist spent years learning nonsense to measure how fast.
 
 **Explain:** In the 1880s, Hermann Ebbinghaus memorised lists of nonsense syllables like 'DAX' and tested himself. Most of what he learned was gone within a day or two. The drop is steep at first, then levels off.
 
@@ -1239,13 +1239,13 @@ Skim each story and flag anything that looks wrong or odd.
 
 **Explain:** In 2009, Phillippa Lally's team at UCL followed 96 people building a new daily habit, like a walk after lunch.
 
-**Explain:** On average it took 66 days for the habit to feel automatic. But the range ran from 18 days to 254. Easy habits stuck faster. And missing one day didn't ruin it. So the odd lapse isn't a DNF.
+**Explain:** Typically it took about 66 days for the habit to feel automatic. But estimates ranged from 18 days to over 250. Easy habits stuck faster. And missing one day didn't ruin it. So the odd lapse isn't a DNF.
 
-**Takeaway:** A new habit took 66 days on average to become automatic, and a missed day didn't ruin it.
+**Takeaway:** A new habit typically took about 66 days to become automatic, and a missed day didn't ruin it.
 
-**Quiz:** In Lally's study, how long did a habit take to become automatic on average?
+**Quiz:** In Lally's study, how long did a habit typically take to become automatic?
 
-- ✅ 66 days
+- ✅ About 66 days
 - ❌ 21 days
 - ❌ 7 days
 

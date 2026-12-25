@@ -38,7 +38,7 @@
       "id": "inflation",
       "topic": "Inflation",
       "linkedFrom": "Price elasticity",
-      "hook": "Elasticity is about one price. Inflation is when nearly all of them climb at once.",
+      "hook": "One price going up is news. Nearly all of them climbing at once is inflation.",
       "explain": [
         "Inflation is the rate at which prices rise across the economy. The UK measures it by tracking the cost of a big 'basket' of hundreds of everyday goods and services, month by month.",
         "In October 2022, UK inflation hit 11.1%, the highest in about 40 years, driven largely by energy and food prices. If inflation is 10%, a £10 note buys what £9.09 bought a year ago."
@@ -55,7 +55,7 @@
       "id": "interest-rates-boe",
       "topic": "Interest rates and the Bank of England",
       "linkedFrom": "Inflation",
-      "hook": "Nine people meet about eight times a year and change the cost of every mortgage in Britain.",
+      "hook": "Nine people meet about eight times a year and change the cost of borrowing across Britain.",
       "explain": [
         "The Bank of England's Monetary Policy Committee has nine members. Their job is to keep inflation at 2%. Their main tool is Bank Rate, the interest rate that shapes what banks charge and pay.",
         "Raise rates and borrowing gets dearer and saving more rewarding. People spend less and price rises slow. Cut rates and the opposite happens. It's like brake bias: small tweaks, big effect on handling."
@@ -89,7 +89,7 @@
       "id": "recessions",
       "topic": "Recessions",
       "linkedFrom": "Compound interest",
-      "hook": "Growth compounds year after year. So what happens when the economy goes into reverse?",
+      "hook": "Economies usually grow year after year. So what happens when one goes into reverse?",
       "explain": [
         "In the UK, a recession usually means two quarters in a row where the economy shrinks. The economy's size is measured by GDP: the value of everything produced.",
         "In a recession, firms sell less, cut jobs and invest less. People who lose work spend less, so other firms sell less too. The 2008 financial crisis caused the UK's deepest recession in decades at the time."
@@ -107,9 +107,9 @@
       "topic": "The lump of labour fallacy",
       "linkedFrom": "Recessions",
       "style": "myth",
-      "hook": "Myth: there's a fixed number of jobs, so machines or newcomers must take them from someone.",
+      "hook": "Myth: there's a fixed number of jobs, so machines must take them from someone.",
       "explain": [
-        "When recessions bite, it's tempting to think jobs are a fixed pie. Economists call this the lump of labour fallacy. Work isn't a set amount. New workers also spend money, which creates demand for more work.",
+        "When recessions bite, it's tempting to think jobs are a fixed pie. Economists call this the lump of labour fallacy. Work isn't a set amount. People in work also spend money, which creates demand for more work.",
         "In 1900, around 40% of US workers worked on farms. Today it's under 2%. Tractors didn't leave 38% of people jobless forever. New kinds of work appeared. The change can still be painful for the people caught in it."
       ],
       "takeaway": "The number of jobs isn't fixed; new workers and new technology also create new work.",
@@ -177,10 +177,10 @@
       "linkedFrom": "Tit for tat",
       "hook": "Game theory assumes cool, rational players. Then two psychologists showed how much we hate losing.",
       "explain": [
-        "In 1979, Daniel Kahneman and Amos Tversky showed that losses hurt more than equal gains feel good. Losing £100 stings roughly twice as much as winning £100 pleases.",
+        "In 1979, Daniel Kahneman and Amos Tversky showed that losses hurt more than equal gains feel good. Studies often find losing £100 stings about twice as much as winning £100 pleases.",
         "So most people turn down a coin flip that wins £110 or loses £100, even though it's a good bet. It's why a team protecting a podium often drives more cautiously than one chasing it."
       ],
-      "takeaway": "Losses feel roughly twice as powerful as equal gains, so we play it safe more than logic says.",
+      "takeaway": "Losses often feel about twice as powerful as equal gains, so we play it safe more than logic says.",
       "quiz": {
         "question": "According to loss aversion, how does losing £100 compare with winning £100?",
         "answer": "Losing hurts roughly twice as much",
@@ -192,7 +192,7 @@
       "id": "nudges",
       "topic": "Nudges",
       "linkedFrom": "Loss aversion",
-      "hook": "Britain got millions more people saving for retirement without forcing anyone. It just changed the default.",
+      "hook": "Britain got millions more people saving for retirement without forcing anyone to save. It just changed the default.",
       "explain": [
         "If we're not fully rational, small changes in how choices are set out can steer us. Richard Thaler and Cass Sunstein called these nudges in their 2008 book.",
         "From 2012, UK employers had to enrol staff in a workplace pension automatically. You could opt out, but most didn't. Among eligible private-sector staff, the share saving roughly doubled by the end of the decade."

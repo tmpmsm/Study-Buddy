@@ -4,7 +4,7 @@
     {
       "id": "uruk-first-city",
       "topic": "Uruk, one of the first cities",
-      "hook": "Five thousand years ago, tens of thousands of people crammed into one place in Iraq. Nobody had done that before.",
+      "hook": "Five thousand years ago, tens of thousands of people crammed into one place in Iraq. Almost nobody had done that before.",
       "explain": [
         "Uruk, in southern Mesopotamia, grew into one of the world's first true cities around 3000 BCE. It had tens of thousands of people, huge temples and a wall said to be built by its legendary king, Gilgamesh.",
         "Cities needed farmers to grow more food than they ate. The rivers Tigris and Euphrates made that possible. Spare food meant some people could be priests, builders or traders instead."
@@ -21,7 +21,7 @@
       "id": "cuneiform",
       "topic": "Cuneiform",
       "linkedFrom": "Uruk, one of the first cities",
-      "hook": "Writing wasn't invented for poetry or law. It was invented to count beer and sheep.",
+      "hook": "In Mesopotamia, writing wasn't invented for poetry or law. It was invented to count beer and sheep.",
       "explain": [
         "Cities like Uruk had a problem: too many goods to keep in your head. Around 3200 BCE, scribes started pressing marks into wet clay to track grain, beer and livestock.",
         "The marks became wedge-shaped, made with a cut reed. That's what cuneiform means: wedge-shaped. It was used for around 3,000 years, for letters, laws and stories as well as receipts."
@@ -55,16 +55,16 @@
       "id": "persian-empire",
       "topic": "The Persian Empire",
       "linkedFrom": "Hammurabi's Code",
-      "hook": "Babylon fell in 539 BCE. The man who took it built the biggest empire the world had yet seen.",
+      "hook": "Babylon fell in 539 BCE. The man who took it founded the biggest empire the world had yet seen.",
       "explain": [
-        "Cyrus the Great of Persia captured Babylon in 539 BCE. His Achaemenid Empire stretched from Egypt and Turkey to India.",
+        "Cyrus the Great of Persia captured Babylon in 539 BCE. At its height, the Achaemenid Empire he founded stretched from Egypt and Turkey to India.",
         "To run it, the Persians built the Royal Road, about 2,500 km long. Relays of riders with fresh horses at each station carried messages along it in around a week. On foot it took about three months. Basically a pit crew for horses."
       ],
       "takeaway": "Cyrus the Great's Persian Empire was held together by roads and fast relay riders.",
       "quiz": {
         "question": "What helped the Persians run their huge empire?",
         "answer": "The Royal Road and relay riders",
-        "wrong": ["A single shared language", "A railway network"]
+        "wrong": ["Paper money", "A railway network"]
       },
       "checkQuery": "Cyrus the Great Babylon 539 BCE Royal Road Persian Empire"
     },
@@ -75,13 +75,13 @@
       "hook": "The Silk Road wasn't a road, and few people ever travelled the whole thing. So what was it?",
       "explain": [
         "Persia's roads were part of a much bigger web. The Silk Road was a network of trade routes linking China to the Mediterranean. Goods passed from trader to trader, a few hundred kilometres at a time, like a relay.",
-        "Silk, spices, glass, horses and ideas moved along it, and so did religions and diseases. The name itself only dates from 1877, coined by a German geographer."
+        "Silk, spices, glass, horses and ideas moved along it, and so did religions and diseases. The name only caught on in 1877, popularised by a German geographer."
       ],
       "takeaway": "The Silk Road was a web of trade routes linking China and the Mediterranean, mostly travelled in relays.",
       "quiz": {
         "question": "What was the Silk Road?",
         "answer": "A network of trade routes",
-        "wrong": ["A single paved highway", "A Chinese sea route"]
+        "wrong": ["A single paved highway", "A Roman canal"]
       },
       "checkQuery": "Silk Road network of routes Richthofen 1877"
     },
@@ -106,12 +106,12 @@
       "id": "byzantine-silk-smuggling",
       "topic": "Smuggling the secret of silk",
       "linkedFrom": "The Han dynasty",
-      "hook": "For centuries, only China knew how to make silk. Then, the story goes, two monks smuggled the secret out.",
+      "hook": "For centuries, silk-making was a closely kept Asian secret. Then, the story goes, some monks smuggled it out.",
       "explain": [
-        "Silk was China's most precious export. The Byzantine Empire, ruled from Constantinople, paid fortunes for it.",
+        "Silk was one of Asia's most precious exports. The Byzantine Empire, ruled from Constantinople, paid fortunes for it, much of it through Persian middlemen.",
         "Around 552 CE, the historian Procopius says, monks brought silkworm eggs to Emperor Justinian. Later writers said they hid them in hollow canes. Byzantium soon had its own silk industry. Industrial espionage, sixth-century style."
       ],
-      "takeaway": "Around 552 CE, smuggled silkworm eggs let the Byzantine Empire break China's silk monopoly.",
+      "takeaway": "Around 552 CE, smuggled silkworm eggs let Byzantium make its own silk instead of buying it through Persia.",
       "quiz": {
         "question": "How did the Byzantine Empire get the secret of silk?",
         "answer": "Silkworm eggs were smuggled in",
@@ -123,7 +123,7 @@
       "id": "fall-of-constantinople",
       "topic": "The fall of Constantinople",
       "linkedFrom": "Smuggling the secret of silk",
-      "hook": "A 21-year-old sultan, a giant cannon and walls that had held for a thousand years. Something had to give.",
+      "hook": "A 21-year-old sultan, a giant cannon and walls that had stopped almost every attack for 1,000 years. Something gave.",
       "explain": [
         "The Byzantine Empire lasted over 1,000 years from its capital, Constantinople. Its walls had beaten off siege after siege.",
         "In 1453, the Ottoman sultan Mehmed II, aged 21, attacked with huge cannons. After a siege of about 53 days, the city fell. It became the Ottoman capital, now Istanbul. The Ottoman Empire lasted until 1922."
@@ -212,7 +212,7 @@
       "topic": "The Behistun Inscription",
       "linkedFrom": "Cuneiform",
       "subject": "language",
-      "hook": "Cuneiform went unread for nearly 2,000 years. The key was carved high on a cliff in Iran.",
+      "hook": "Cuneiform went unread for about 1,800 years. The key was carved high on a cliff in Iran.",
       "explain": [
         "Around 520 BCE, the Persian king Darius I had his deeds carved into a cliff at Behistun. The same text appears in three languages, all in cuneiform: Old Persian, Elamite and Babylonian.",
         "In the 1830s and 1840s, British officer Henry Rawlinson climbed up to copy it. Old Persian was the easiest to crack. It then unlocked Babylonian, and with it thousands of clay tablets. It's often called Mesopotamia's Rosetta Stone."

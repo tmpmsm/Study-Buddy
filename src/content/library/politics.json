@@ -65,7 +65,7 @@
       "quiz": {
         "question": "Who did Magna Carta mainly protect in 1215?",
         "answer": "The barons and the Church",
-        "wrong": ["Ordinary farmers", "Women and children"]
+        "wrong": ["Ordinary farmers", "The king's tax collectors"]
       },
       "checkQuery": "Magna Carta 1215 barons annulled three clauses still law"
     },
@@ -110,7 +110,7 @@
       "hook": "The US splits its powers. The UK puts its government inside Parliament. Different design, different trade-offs.",
       "explain": [
         "In the UK, the Prime Minister and most ministers sit in Parliament. The government is whoever can command a majority in the House of Commons. So the executive and legislature overlap.",
-        "UK courts can't strike down Acts of Parliament. Supporters say this lets elected governments get things done. Critics say a big majority faces fewer checks. The UK Supreme Court was only set up in 2009."
+        "UK courts can't strike down Acts of Parliament. Supporters say this lets elected governments get things done. Critics say a big majority faces fewer checks."
       ],
       "takeaway": "In the UK the government sits inside Parliament, and courts can't strike down Acts of Parliament.",
       "quiz": {
@@ -141,7 +141,7 @@
       "id": "proportional-representation",
       "topic": "Proportional representation",
       "linkedFrom": "First past the post",
-      "hook": "What if a party with 20% of the votes got 20% of the seats? Many countries work exactly like that.",
+      "hook": "What if a party with 20% of the votes got 20% of the seats? Many countries work roughly like that.",
       "explain": [
         "Proportional representation (PR) aims to make each party's share of seats match its share of votes. Most European democracies use some form of it. So do the Scottish Parliament and the Welsh Senedd.",
         "Supporters say it's fairer and every vote counts. Critics say it often leads to coalitions, can give small parties outsized influence, and can weaken the link to a local representative."

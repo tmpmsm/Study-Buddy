@@ -7,7 +7,7 @@
       "hook": "The most famous philosopher in history never wrote a word. He just asked annoying questions.",
       "explain": [
         "Socrates lived in Athens around 470 to 399 BCE. We know him mostly through his student Plato. His method: ask someone what a word like 'justice' means, then keep asking until their answer falls apart.",
-        "The point wasn't to win. It was to expose what we only think we know. Athens found it so irritating that it sentenced him to death, by a drink of hemlock."
+        "The point wasn't to win. It was to expose what we only think we know. Many Athenians found it irritating. In 399 BCE he was convicted of impiety and corrupting the young, and sentenced to death by hemlock."
       ],
       "takeaway": "The Socratic method tests ideas by asking questions until weak answers fall apart.",
       "quiz": {
@@ -23,7 +23,7 @@
       "linkedFrom": "The Socratic method",
       "hook": "Imagine you'd only ever seen shadows on a wall. Would you believe someone who said there was a sun?",
       "explain": [
-        "Plato, Socrates' student, told a story in his book The Republic. Prisoners are chained in a cave, facing a wall. All they ever see are shadows cast by a fire behind them. They think the shadows are reality.",
+        "Plato, Socrates' student, told a story in his book The Republic. Prisoners are chained in a cave, facing a wall. All they ever see are shadows of objects carried in front of a fire behind them. They think the shadows are reality.",
         "One prisoner escapes and sees the real world. When he goes back to tell the others, they laugh at him. For Plato, that's the philosopher's job: leave the cave, then try to explain."
       ],
       "takeaway": "Plato's cave says what we see may be shadows of the truth, and seeing more takes effort.",
@@ -58,7 +58,7 @@
       "style": "myth",
       "hook": "Myth: being 'stoic' means feeling nothing. The original Stoics would disagree.",
       "explain": [
-        "Stoicism began in Athens around 300 BCE. Like Aristotle, the Stoics thought a good life meant virtue. Their key tool was the 'dichotomy of control': split the world into what's up to you and what isn't.",
+        "Stoicism began in Athens around 300 BCE. Like Aristotle, the Stoics thought a good life meant virtue. Later Stoics, above all Epictetus, stressed what's now called the 'dichotomy of control': split the world into what's up to you and what isn't.",
         "Epictetus, a former slave, taught that only your own judgements and actions are up to you. The Stoics did feel things. They tried not to be ruled by fear or anger over what they couldn't change. A driver can't control the safety car, only how they react."
       ],
       "takeaway": "Stoics didn't aim to feel nothing; they focused only on what was in their control.",
@@ -109,8 +109,8 @@
       "linkedFrom": "Utilitarianism",
       "hook": "A runaway tram will kill five people. You can pull a lever to send it at one person instead. Do you?",
       "explain": [
-        "Philosopher Philippa Foot posed the dilemma in 1967. Most people say pull the lever: one death is better than five. That's utilitarian thinking.",
-        "Now change it. The only way to stop the tram is to push a large man off a bridge onto the track. Same maths, one for five. Yet most people say no. Something besides the numbers is going on."
+        "Philippa Foot posed a version in 1967. Judith Jarvis Thomson later added the lever. Most people say pull it: one death is better than five. That's utilitarian thinking.",
+        "Thomson then changed it. The only way to stop the tram is to push a large man off a bridge onto the track. Same maths, one for five. Yet most people say no. Something besides the numbers is going on."
       ],
       "takeaway": "Most people would pull a lever to save five but won't push someone to do it, so numbers aren't everything.",
       "quiz": {
@@ -124,10 +124,10 @@
       "id": "kant-categorical-imperative",
       "topic": "Kant's categorical imperative",
       "linkedFrom": "The trolley problem",
-      "hook": "Why does pushing the man feel wrong? A German philosopher who barely left his home town had an answer.",
+      "hook": "Why does pushing one person to their death feel wrong, even to save five? A German philosopher had an answer.",
       "explain": [
-        "Immanuel Kant spent almost his whole life in Königsberg. He argued that some acts are wrong whatever the results. His test: only act on a rule you'd want everyone to follow.",
-        "He added: never treat a person merely as a tool. Pushing the man uses him as a brake. Kant was strict. He argued that you shouldn't even lie to a murderer asking where your friend is hiding."
+        "Immanuel Kant spent almost his whole life in Königsberg. He argued that some acts are wrong whatever the results. His test: only act on a rule that could work as a law for everyone.",
+        "He added: never treat a person merely as a tool. Pushing one person in front of a runaway tram to save five uses him as a brake. Kant was strict. He argued that you shouldn't even lie to a murderer asking where your friend is hiding."
       ],
       "takeaway": "Kant said some acts are wrong whatever the outcome, and people must never be used merely as tools.",
       "quiz": {
@@ -175,9 +175,9 @@
       "id": "is-ought-problem",
       "topic": "The is-ought problem",
       "linkedFrom": "Compatibilism",
-      "hook": "Hume had another trick: spotting a sneaky jump that most arguments make without noticing.",
+      "hook": "Many arguments make a sneaky jump that nobody notices. A Scottish philosopher spotted it.",
       "explain": [
-        "In 1739, David Hume noticed that writers would describe how things are, then suddenly say how things ought to be. They never explained the jump.",
+        "In 1740, David Hume noticed that writers would describe how things are, then suddenly say how things ought to be. They never explained the jump.",
         "Facts alone can't give you a 'should'. 'Smoking harms health' is a fact. 'You should quit' also needs a value: that your health matters. Hume said we should always spot the missing step."
       ],
       "takeaway": "You can't get an 'ought' from an 'is' alone; you also need a value.",
@@ -186,7 +186,7 @@
         "answer": "Facts alone can't tell you what you should do",
         "wrong": ["Values are always facts", "What's normal is always right"]
       },
-      "checkQuery": "Hume is-ought problem Treatise 1739"
+      "checkQuery": "Hume is-ought problem Treatise 1740"
     },
     {
       "id": "appeal-to-nature",
