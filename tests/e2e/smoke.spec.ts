@@ -4,8 +4,14 @@ import { expect, test, type Page } from '@playwright/test';
 const DWELL_MS = 1600;
 const LAST_PAGE_MS = 1700;
 
+// These all scroll on their own, so a wide child never shows up in the page's width.
 async function expectNoHorizontalScroll(page: Page) {
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  const tooWide = await page.locator('html, .feed, .feed-item, .story-body, .sheet').evaluateAll((boxes) =>
+    boxes
+      .filter((box) => box.scrollWidth > box.clientWidth + 1)
+      .map((box) => `${box.tagName}.${box.className}: ${box.scrollWidth} > ${box.clientWidth}`),
+  );
+  expect(tooWide).toEqual([]);
 }
 
 test('pick a track, read an idea, scroll to the next, open Settings', async ({ page }) => {

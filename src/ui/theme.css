@@ -126,6 +126,7 @@ a {
 .feed {
   height: calc(100vh - var(--topbar-height));
   height: calc(100dvh - var(--topbar-height));
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   scroll-snap-type: y mandatory;
@@ -141,6 +142,7 @@ a {
   padding-bottom: var(--bottom-guard);
   scroll-snap-align: start;
   scroll-snap-stop: always;
+  overflow-x: hidden;
   overflow-y: auto;
 }
 
@@ -178,6 +180,7 @@ a {
 .story-body {
   flex: 1;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
   touch-action: pan-y;
 }
