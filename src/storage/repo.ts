@@ -13,7 +13,8 @@ export type MetaKey =
   | 'newsNight'
   | 'aiPausedReason'
   | 'aiFailures'
-  | 'lastAiError';
+  | 'lastAiError'
+  | 'backupReminderNight';
 
 export async function getMeta<T>(db: SBDB, key: MetaKey): Promise<T | undefined> {
   return (await db.get('meta', key)) as T | undefined;

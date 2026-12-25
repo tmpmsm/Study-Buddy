@@ -42,7 +42,7 @@ const STOP_MESSAGES = {
 };
 
 /** FNV-1a: enough to tell one key from another. crypto.subtle isn't always there. */
-function fingerprint(key: string): string {
+export function fingerprint(key: string): string {
   let hash = 0x811c9dc5;
   for (let i = 0; i < key.length; i++) {
     hash = Math.imul(hash ^ key.charCodeAt(i), 0x01000193);
