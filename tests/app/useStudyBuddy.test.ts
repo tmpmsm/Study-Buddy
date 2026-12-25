@@ -261,6 +261,49 @@ describe('useStudyBuddy', () => {
     expect(result.current.track?.current.subject).toBe('psychology');
   });
 
+  it('an import waits for the prefetch in flight, then shows a fresh feed from the imported data', async () => {
+    const dbName = newDbName();
+    await withKey(dbName);
+    const gen = offline();
+    let release!: () => void;
+    const blocked = new Promise<void>((resolve) => (release = resolve));
+    const order: string[] = [];
+    gen.generateTrailStory.mockImplementationOnce(async () => {
+      await blocked;
+      order.push('prefetch settled');
+      return { ok: true, story: { ...trail[0], id: 'ai-stale', topic: 'Stale', origin: 'ai' as const, createdAt: 1 }, usage };
+    });
+    const { result } = setup({ dbName, generate: gen });
+    await ready(result);
+    await act(() => result.current.pickTrack('history'));
+    const file = await act(() => result.current.prepareBackup());
+    await act(() => result.current.pickTrack('psychology'));
+    for (const s of trail) await act(() => result.current.onStoryRead(s, SKIM));
+    act(() => result.current.loadMore());
+    await waitFor(() => expect(gen.generateTrailStory).toHaveBeenCalledTimes(1));
+    expect(result.current.items).toHaveLength(3);
+
+    let imported: Promise<unknown> = Promise.resolve();
+    act(() => {
+      imported = result.current.importBackup(file).then(() => void order.push('imported'));
+    });
+    await new Promise((r) => setTimeout(r, 20));
+    expect(order).toEqual([]); // still waiting for the prefetch
+    release();
+    await act(async () => void (await imported));
+    expect(order).toEqual(['prefetch settled', 'imported']);
+
+    expect(result.current.items).toEqual([]);
+    expect(result.current.track?.current.subject).toBe('history');
+    expect(result.current.progress).toEqual([]);
+    act(() => result.current.loadMore());
+    expect(result.current.items[0]).toMatchObject({ kind: 'story', story: { subject: 'history' } });
+    const db = await openDb(dbName);
+    const stories = await db.getAll('stories');
+    db.close();
+    expect(stories.map((x) => x.id)).not.toContain('ai-stale');
+  });
+
   it('Review Focus 2: with a key and Claude failing, the error shows and the feed carries on', async () => {
     const dbName = newDbName();
     await withKey(dbName);

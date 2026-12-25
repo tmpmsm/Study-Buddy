@@ -213,6 +213,8 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
     // Bumped by a reset or import. An action captures it at its start and writes nothing once
     // it has moved on, so work begun before a reset can't land in the fresh database.
     let generation = 0;
+    // True while an import replaces the data: no action starts, and no prefetch run.
+    let importing = false;
     class Stale extends Error {}
     interface Ctx {
       s: Store;
@@ -221,6 +223,7 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
     const begin = (): Ctx => {
       const s = storeRef.current;
       if (!s) throw new Error('Study Buddy is still loading.');
+      if (importing) throw new Stale();
       return { s, g: generation };
     };
     const live = (c: Ctx) => storeRef.current === c.s && generation === c.g;
@@ -292,7 +295,7 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
     /** Runs the prefetcher in the background. The feed never waits on it, and it may reject. */
     function kick(): void {
       const s = storeRef.current;
-      if (!s?.track) return;
+      if (!s?.track || importing) return;
       const c: Ctx = { s, g: generation };
       const run = prefetcherFor(s.db).run({
         apiKey: s.settings.apiKey,
@@ -351,7 +354,7 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
         safelyNow('loadMore', () => {
           const s = storeRef.current;
           const subject = s && subjectOf(s);
-          if (!s || !subject) return;
+          if (!s || !subject || importing) return;
           const night = tonight();
           const out = composeItems(
             {
@@ -487,7 +490,7 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
       onActivity(): void {
         safelyNow('onActivity', () => {
           const s = storeRef.current;
-          if (!s) return;
+          if (!s || importing) return;
           s.session = touchSession(s.session, now());
           quietly(setMeta(s.db, 'session', s.session));
         });
@@ -513,14 +516,20 @@ export function useStudyBuddy(opts: StudyBuddyOptions = {}): SB {
       importBackup: (raw: unknown) =>
         safely<{ ok: true } | { ok: false; error: string }>('importBackup', { ok: false, error: IMPORT_FAILED }, async () => {
           const { s } = begin();
-          const result = await importBackup(s.db, raw);
-          if (result.ok) {
-            generation++;
-            storeRef.current = await loadStore(s.db, s);
+          // As for a reset: stop work in flight first, so nothing lands in the imported data.
+          importing = true;
+          generation++;
+          try {
+            await prefetcherFor(s.db).idle();
+            const result = await importBackup(s.db, raw);
+            // Imported data starts a fresh feed; after a failure the old one carries on.
+            storeRef.current = await loadStore(s.db, result.ok ? undefined : s);
+            return result;
+          } finally {
+            importing = false;
             bump();
             kick();
           }
-          return result;
         }),
       resetAll: () =>
         safely('resetAll', undefined, async () => {

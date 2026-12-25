@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { SUBJECT_IDS } from '../domain/subjects';
 import type { NightStats, Progress, Settings, Story, TrackState } from '../domain/types';
 import type { SBDB } from './db';
-import { defaultSettings, type MetaKey } from './repo';
+import { defaultSettings, SPEND_KEYS, type MetaKey } from './repo';
 
 export interface BackupFile {
   app: 'study-buddy';
@@ -24,7 +24,7 @@ const DAMAGED = 'This backup file is damaged.';
 const NOT_SAVED = "Couldn't save the backup on this phone.";
 
 // These describe AI calls made from this device with its key, so they never travel in a backup.
-const DEVICE_ONLY: MetaKey[] = ['aiPausedReason', 'lastAiError', 'aiFailures'];
+const DEVICE_ONLY: MetaKey[] = ['aiPausedReason', 'lastAiError', 'aiFailures', ...SPEND_KEYS];
 
 // Loose objects, so a field this schema doesn't list is restored rather than silently dropped.
 const subject = z.enum(SUBJECT_IDS);
