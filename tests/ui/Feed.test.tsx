@@ -44,6 +44,20 @@ describe('Feed', () => {
     expect(onNeedMore).toHaveBeenCalledTimes(1);
   });
 
+  it('reports activity each time the snapped item changes', () => {
+    const onActivity = vi.fn();
+    render(<Feed items={items(6)} onNeedMore={() => {}} onActivity={onActivity} renderItem={renderItem} />);
+    expect(onActivity).not.toHaveBeenCalled();
+    scrollTo(0);
+    expect(onActivity).not.toHaveBeenCalled();
+    scrollTo(1);
+    scrollTo(1);
+    expect(onActivity).toHaveBeenCalledTimes(1);
+    scrollTo(2);
+    scrollTo(1);
+    expect(onActivity).toHaveBeenCalledTimes(3);
+  });
+
   it('keeps each item mounted when one is inserted before it', () => {
     const story = (id: string) => ({ kind: 'story', story: { id } }) as FeedItem;
     const render_ = (item: FeedItem) => <p>{'story' in item ? item.story.id : item.kind}</p>;

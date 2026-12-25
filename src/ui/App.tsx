@@ -149,6 +149,7 @@ export function App() {
           <Feed
             items={sb.items}
             onNeedMore={sb.loadMore}
+            onActivity={sb.onActivity}
             renderItem={(item) => renderItem(sb, item, open !== null, () => openSheet('settings'))}
           />
         </main>

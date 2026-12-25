@@ -7,16 +7,23 @@ const NEAR_END = 2;
 export interface FeedProps {
   items: FeedItem[];
   onNeedMore(): void;
+  /** Called whenever a different item snaps into view: scrolling counts as use. */
+  onActivity?(): void;
   renderItem: (item: FeedItem, index: number) => ReactNode;
 }
 
-export function Feed({ items, onNeedMore, renderItem }: FeedProps) {
+export function Feed({ items, onNeedMore, onActivity, renderItem }: FeedProps) {
   const ref = useRef<HTMLDivElement>(null);
   const askedAt = useRef<number | null>(null);
+  const snapped = useRef(0);
 
   function check() {
     const el = ref.current!;
     const current = el.clientHeight ? Math.round(el.scrollTop / el.clientHeight) : 0;
+    if (current !== snapped.current) {
+      snapped.current = current;
+      onActivity?.();
+    }
     if (items.length - 1 - current > NEAR_END || askedAt.current === items.length) return;
     askedAt.current = items.length;
     onNeedMore();
