@@ -1,0 +1,229 @@
+{
+  "subject": "history",
+  "trail": [
+    {
+      "id": "uruk-first-city",
+      "topic": "Uruk, one of the first cities",
+      "hook": "Five thousand years ago, tens of thousands of people crammed into one place in Iraq. Almost nobody had done that before.",
+      "explain": [
+        "Uruk, in southern Mesopotamia, grew into one of the world's first true cities around 3000 BCE. It had tens of thousands of people, huge temples and a wall said to be built by its legendary king, Gilgamesh.",
+        "Cities needed farmers to grow more food than they ate. The rivers Tigris and Euphrates made that possible. Spare food meant some people could be priests, builders or traders instead."
+      ],
+      "takeaway": "Uruk in Mesopotamia was one of the first cities, made possible by surplus food from river farming.",
+      "quiz": {
+        "question": "Where was Uruk, one of the world's first cities?",
+        "answer": "Mesopotamia, in modern Iraq",
+        "wrong": ["The Nile Delta in Egypt", "The Indus Valley in Pakistan"]
+      },
+      "checkQuery": "Uruk first city Mesopotamia 3000 BCE Gilgamesh"
+    },
+    {
+      "id": "cuneiform",
+      "topic": "Cuneiform",
+      "linkedFrom": "Uruk, one of the first cities",
+      "hook": "In Mesopotamia, writing wasn't invented for poetry or law. It was invented to count beer and sheep.",
+      "explain": [
+        "Cities like Uruk had a problem: too many goods to keep in your head. Around 3200 BCE, scribes started pressing marks into wet clay to track grain, beer and livestock.",
+        "The marks became wedge-shaped, made with a cut reed. That's what cuneiform means: wedge-shaped. It was used for around 3,000 years, for letters, laws and stories as well as receipts."
+      ],
+      "takeaway": "Cuneiform, one of the first writing systems, began as a way of keeping accounts.",
+      "quiz": {
+        "question": "What was cuneiform first used for?",
+        "answer": "Keeping track of goods like grain and beer",
+        "wrong": ["Writing love poems", "Recording royal family trees"]
+      },
+      "checkQuery": "cuneiform origins accounting clay tablets Uruk"
+    },
+    {
+      "id": "code-of-hammurabi",
+      "topic": "Hammurabi's Code",
+      "linkedFrom": "Cuneiform",
+      "hook": "Almost 4,000 years ago, a king carved 282 laws into a black stone. One of them was 'an eye for an eye'.",
+      "explain": [
+        "Once there was writing, laws could be written down. Around 1754 BCE, King Hammurabi of Babylon had his laws carved in cuneiform on a stone pillar over two metres tall. It's now in the Louvre in Paris.",
+        "The laws covered trade, wages, theft and marriage. Punishments depended on who you were. Blinding a nobleman cost you an eye. Blinding a commoner cost you a fine."
+      ],
+      "takeaway": "Hammurabi's Code was an early written law code, with punishments that depended on social rank.",
+      "quiz": {
+        "question": "What was unusual about punishments in Hammurabi's Code?",
+        "answer": "They depended on the victim's social rank",
+        "wrong": ["They were all fines", "There were no punishments"]
+      },
+      "checkQuery": "Code of Hammurabi 1754 BCE 282 laws Louvre stele"
+    },
+    {
+      "id": "persian-empire",
+      "topic": "The Persian Empire",
+      "linkedFrom": "Hammurabi's Code",
+      "hook": "Babylon fell in 539 BCE. The man who took it founded the biggest empire the world had yet seen.",
+      "explain": [
+        "Cyrus the Great of Persia captured Babylon in 539 BCE. At its height, the Achaemenid Empire he founded stretched from Egypt and Turkey to India.",
+        "To run it, the Persians built the Royal Road, about 2,500 km long. Relays of riders with fresh horses at each station carried messages along it in around a week. On foot it took about three months. Basically a pit crew for horses."
+      ],
+      "takeaway": "Cyrus the Great's Persian Empire was held together by roads and fast relay riders.",
+      "quiz": {
+        "question": "What helped the Persians run their huge empire?",
+        "answer": "The Royal Road and relay riders",
+        "wrong": ["Paper money", "A railway network"]
+      },
+      "checkQuery": "Cyrus the Great Babylon 539 BCE Royal Road Persian Empire"
+    },
+    {
+      "id": "silk-road",
+      "topic": "The Silk Road",
+      "linkedFrom": "The Persian Empire",
+      "hook": "The Silk Road wasn't a road, and few people ever travelled the whole thing. So what was it?",
+      "explain": [
+        "Persia's roads were part of a much bigger web. The Silk Road was a network of trade routes linking China to the Mediterranean. Goods passed from trader to trader, a few hundred kilometres at a time, like a relay.",
+        "Silk, spices, glass, horses and ideas moved along it, and so did religions and diseases. The name only caught on in 1877, popularised by a German geographer."
+      ],
+      "takeaway": "The Silk Road was a web of trade routes linking China and the Mediterranean, mostly travelled in relays.",
+      "quiz": {
+        "question": "What was the Silk Road?",
+        "answer": "A network of trade routes",
+        "wrong": ["A single paved highway", "A Roman canal"]
+      },
+      "checkQuery": "Silk Road network of routes Richthofen 1877"
+    },
+    {
+      "id": "han-dynasty",
+      "topic": "The Han dynasty",
+      "linkedFrom": "The Silk Road",
+      "hook": "China's biggest ethnic group still calls itself after a dynasty that fell nearly 2,000 years ago.",
+      "explain": [
+        "The Han dynasty ruled China from 206 BCE to 220 CE. Han envoys pushed west and helped open the Silk Road. A census in the year 2 CE counted about 57 million people.",
+        "The Han ran a huge civil service, partly chosen for merit. They also gave us paper. Tradition credits an official called Cai Lun in 105 CE, though older scraps of paper have been found."
+      ],
+      "takeaway": "The Han dynasty helped open the Silk Road and gave the world paper.",
+      "quiz": {
+        "question": "Which major invention is linked to Han China?",
+        "answer": "Paper",
+        "wrong": ["Gunpowder cannons", "Printed books"]
+      },
+      "checkQuery": "Han dynasty 206 BCE 220 CE paper Cai Lun census 2 CE"
+    },
+    {
+      "id": "byzantine-silk-smuggling",
+      "topic": "Smuggling the secret of silk",
+      "linkedFrom": "The Han dynasty",
+      "hook": "For centuries, silk-making was a closely kept Asian secret. Then, the story goes, some monks smuggled it out.",
+      "explain": [
+        "Silk was one of Asia's most precious exports. The Byzantine Empire, ruled from Constantinople, paid fortunes for it, much of it through Persian middlemen.",
+        "Around 552 CE, the historian Procopius says, monks brought silkworm eggs to Emperor Justinian. Later writers said they hid them in hollow canes. Byzantium soon had its own silk industry. Industrial espionage, sixth-century style."
+      ],
+      "takeaway": "Around 552 CE, smuggled silkworm eggs let Byzantium make its own silk instead of buying it through Persia.",
+      "quiz": {
+        "question": "How did the Byzantine Empire get the secret of silk?",
+        "answer": "Silkworm eggs were smuggled in",
+        "wrong": ["China sold it in a treaty", "Their scientists invented it"]
+      },
+      "checkQuery": "Justinian silkworm eggs smuggled monks Procopius 552"
+    },
+    {
+      "id": "fall-of-constantinople",
+      "topic": "The fall of Constantinople",
+      "linkedFrom": "Smuggling the secret of silk",
+      "hook": "A 21-year-old sultan, a giant cannon and walls that had stopped almost every attack for 1,000 years. Something gave.",
+      "explain": [
+        "The Byzantine Empire lasted over 1,000 years from its capital, Constantinople. Its walls had beaten off siege after siege.",
+        "In 1453, the Ottoman sultan Mehmed II, aged 21, attacked with huge cannons. After a siege of about 53 days, the city fell. It became the Ottoman capital, now Istanbul. The Ottoman Empire lasted until 1922."
+      ],
+      "takeaway": "In 1453 the Ottomans took Constantinople with cannon, ending the Byzantine Empire.",
+      "quiz": {
+        "question": "Who captured Constantinople in 1453?",
+        "answer": "The Ottoman sultan Mehmed II",
+        "wrong": ["Genghis Khan", "The Venetian navy"]
+      },
+      "checkQuery": "fall of Constantinople 1453 Mehmed II cannons siege"
+    },
+    {
+      "id": "columbus-flat-earth-myth",
+      "topic": "Columbus and the flat Earth",
+      "linkedFrom": "The fall of Constantinople",
+      "style": "myth",
+      "hook": "Myth: people told Columbus he'd sail off the edge of a flat Earth.",
+      "explain": [
+        "Spices from Asia reached Europe through many middlemen, including in the eastern Mediterranean. Europeans wanted a direct sea route. Columbus said he could reach Asia by sailing west.",
+        "Educated Europeans already knew Earth was round. Ancient Greeks had worked it out, and Eratosthenes estimated its size around 240 BCE. Columbus's critics thought he'd got the distance badly wrong. They were right. The Americas were in the way."
+      ],
+      "takeaway": "Educated Europeans knew Earth was round; Columbus's critics doubted his distances, not the shape.",
+      "quiz": {
+        "question": "What did Columbus's critics actually doubt?",
+        "answer": "His estimate of the distance to Asia",
+        "wrong": ["That Earth was round", "That Asia existed"]
+      },
+      "checkQuery": "Columbus flat Earth myth Eratosthenes circumference"
+    },
+    {
+      "id": "tenochtitlan",
+      "topic": "Tenochtitlan",
+      "linkedFrom": "Columbus and the flat Earth",
+      "hook": "When Spanish soldiers first saw the Aztec capital, some compared it to a dream. It was built on a lake.",
+      "explain": [
+        "The Aztecs founded Tenochtitlan around 1325 on an island in Lake Texcoco. Causeways linked it to the shore. Farm plots built up from the lake bed, called chinampas, fed it. It may have held 200,000 people, bigger than most European cities then.",
+        "Hernán Cortés arrived in 1519. With local allies and the help of smallpox, the Spanish took the city in 1521. Mexico City stands on its ruins."
+      ],
+      "takeaway": "Tenochtitlan, the Aztec capital built on a lake, fell to the Spanish and their allies in 1521.",
+      "quiz": {
+        "question": "Where was the Aztec capital Tenochtitlan built?",
+        "answer": "On an island in a lake",
+        "wrong": ["On top of a volcano", "On the Pacific coast"]
+      },
+      "checkQuery": "Tenochtitlan Lake Texcoco 1325 Cortés 1521 population"
+    },
+    {
+      "id": "columbian-exchange",
+      "topic": "The Columbian Exchange",
+      "linkedFrom": "Tenochtitlan",
+      "hook": "Italian food without tomatoes. Irish history without potatoes. Before 1492, that was just how it was.",
+      "explain": [
+        "After 1492, plants, animals and germs crossed the Atlantic both ways. Historian Alfred Crosby called it the Columbian Exchange. Potatoes, maize, tomatoes and chillies went from the Americas to the rest of the world.",
+        "Horses, cattle, wheat and sugar went the other way. So did diseases like smallpox, which killed a huge share of Native Americans, who had no immunity."
+      ],
+      "takeaway": "After 1492, crops, animals and diseases crossed between the Americas and the rest of the world.",
+      "quiz": {
+        "question": "Which food came from the Americas in the Columbian Exchange?",
+        "answer": "Potatoes",
+        "wrong": ["Wheat", "Rice"]
+      },
+      "checkQuery": "Columbian Exchange Alfred Crosby potatoes tomatoes smallpox"
+    },
+    {
+      "id": "manila-galleons",
+      "topic": "Spanish silver goes global",
+      "linkedFrom": "The Columbian Exchange",
+      "hook": "Silver dug from a mountain in South America ended up paying taxes in China. That's when trade went truly global.",
+      "explain": [
+        "The Columbian Exchange also moved money. Spain mined vast amounts of silver in the Americas, above all at Potosí in modern Bolivia.",
+        "From 1565 to 1815, Spanish galleons sailed between Mexico and Manila in the Philippines. Silver went west. Silk and porcelain came back. China wanted silver badly, partly because taxes there were paid in it. Many historians see this as the first truly global trade."
+      ],
+      "takeaway": "Spanish American silver shipped to Asia via Manila helped create the first truly global trade.",
+      "quiz": {
+        "question": "What did Spanish galleons mainly carry from Mexico to Manila?",
+        "answer": "Silver",
+        "wrong": ["Potatoes", "Tea"]
+      },
+      "checkQuery": "Manila galleon 1565 1815 Potosí silver China global trade"
+    }
+  ],
+  "crossovers": [
+    {
+      "id": "behistun-inscription",
+      "topic": "The Behistun Inscription",
+      "linkedFrom": "Cuneiform",
+      "subject": "language",
+      "hook": "Cuneiform went unread for about 1,800 years. The key was carved high on a cliff in Iran.",
+      "explain": [
+        "Around 520 BCE, the Persian king Darius I had his deeds carved into a cliff at Behistun. The same text appears in three languages, all in cuneiform: Old Persian, Elamite and Babylonian.",
+        "In the 1830s and 1840s, British officer Henry Rawlinson climbed up to copy it. Old Persian was the easiest to crack. It then unlocked Babylonian, and with it thousands of clay tablets. It's often called Mesopotamia's Rosetta Stone."
+      ],
+      "takeaway": "The Behistun Inscription's three languages were the key to reading cuneiform again.",
+      "quiz": {
+        "question": "Why was the Behistun Inscription so useful?",
+        "answer": "It had the same text in three languages",
+        "wrong": ["It was a cuneiform dictionary", "It was written in Greek"]
+      },
+      "checkQuery": "Behistun Inscription Darius Rawlinson decipher cuneiform"
+    }
+  ]
+}

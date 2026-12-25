@@ -1,0 +1,269 @@
+{
+  "subject": "language",
+  "trail": [
+    {
+      "id": "salary-salt-myth",
+      "topic": "Salary and salt",
+      "style": "myth",
+      "hook": "Myth: Roman soldiers were paid in salt, and that's where the word 'salary' comes from.",
+      "explain": [
+        "Half of this is true. 'Salary' comes from the Latin salarium, and that word does come from sal, meaning salt.",
+        "The rest is a guess. No Roman writer says soldiers were paid in salt. A salarium may have been money for buying salt, or something else. Historians simply don't know. A good story filled the gap."
+      ],
+      "takeaway": "'Salary' does come from the Latin for salt, but there's no evidence soldiers were paid in salt.",
+      "quiz": {
+        "question": "What's the problem with the 'paid in salt' story?",
+        "answer": "No Roman source says soldiers were paid in salt",
+        "wrong": [
+          "'Salary' has nothing to do with salt",
+          "The word 'salary' is Greek, not Latin"
+        ]
+      },
+      "checkQuery": "salary etymology salarium salt myth Roman soldiers"
+    },
+    {
+      "id": "old-norse-words",
+      "topic": "Old Norse words in English",
+      "linkedFrom": "Salary and salt",
+      "hook": "If you've ever said 'they' looked at the 'sky', you've spoken Viking.",
+      "explain": [
+        "From the late 800s, Danish and Norwegian Vikings settled across northern and eastern England. Their language, Old Norse, mixed with Old English.",
+        "English kept hundreds of their words. Sky, egg, knife and law are Norse. So are they, them and their. Window comes from vindauga, 'wind eye': a hole in the wall that let the wind in."
+      ],
+      "takeaway": "Viking settlers left everyday English words behind, even 'they', 'them' and 'their'.",
+      "quiz": {
+        "question": "Which of these English words comes from Old Norse?",
+        "answer": "They",
+        "wrong": [
+          "Beef",
+          "Salary"
+        ]
+      },
+      "checkQuery": "Old Norse loanwords English they sky window vindauga Danelaw"
+    },
+    {
+      "id": "cow-and-beef",
+      "topic": "Why cows become beef",
+      "linkedFrom": "Old Norse words in English",
+      "hook": "On the farm it's a cow, a pig and a sheep. On your plate it's beef, pork and mutton. Why two sets of words?",
+      "explain": [
+        "After the Norman Conquest of 1066, England's rulers spoke French for roughly three centuries. The people working the land kept speaking English.",
+        "The usual explanation: English farmers raised the animals, so the animals kept English names. French-speaking lords ate the meat, so the meat got French names. Beef is from boeuf, pork from porc and mutton from mouton."
+      ],
+      "takeaway": "Animal names in English are often Old English, while the meat names often come from Norman French.",
+      "quiz": {
+        "question": "Where does the word 'beef' come from?",
+        "answer": "French, after the Norman Conquest",
+        "wrong": [
+          "Old Norse, from the Vikings",
+          "Old English, from Anglo-Saxon farmers"
+        ]
+      },
+      "checkQuery": "beef pork mutton Norman French Old English cow pig sheep"
+    },
+    {
+      "id": "great-vowel-shift",
+      "topic": "The Great Vowel Shift",
+      "linkedFrom": "Why cows become beef",
+      "hook": "Six hundred years ago, 'bite' sounded like 'beet' and 'house' sounded like 'hoose'.",
+      "explain": [
+        "Between roughly 1400 and 1700, the long vowels of English moved. Most moved up in the mouth, like cars each moving up a place on the grid. The highest ones became two-part sounds.",
+        "It's called the Great Vowel Shift. Nobody is sure why it happened. It's one reason Chaucer, writing in the late 1300s, sounds so strange read aloud the way he said it."
+      ],
+      "takeaway": "Between about 1400 and 1700, English long vowels shifted, changing how words were said.",
+      "quiz": {
+        "question": "What changed in the Great Vowel Shift?",
+        "answer": "How long vowels were pronounced",
+        "wrong": [
+          "How words were spelled",
+          "Which letters were in the alphabet"
+        ]
+      },
+      "checkQuery": "Great Vowel Shift English 1400 1700 bite house pronunciation"
+    },
+    {
+      "id": "debt-silent-b",
+      "topic": "Why 'debt' has a silent b",
+      "linkedFrom": "The Great Vowel Shift",
+      "hook": "Nobody has ever said the 'b' in 'debt'. So who put it there?",
+      "explain": [
+        "English spelling started to settle after William Caxton brought printing to England in 1476. But how people spoke kept changing, so spelling and sound drifted apart.",
+        "Scholars made it worse. 'Dette' came from French. In the 1500s, writers added a b to make it look like the Latin debitum. 'Island' got its s the same way, from a mistaken link to Latin insula. It's really an old English word."
+      ],
+      "takeaway": "Some silent letters were added on purpose, to make English words look more like Latin.",
+      "quiz": {
+        "question": "Why does 'debt' have a b?",
+        "answer": "Scholars added it to look like Latin",
+        "wrong": [
+          "It was once pronounced",
+          "It shows the word came from German"
+        ]
+      },
+      "checkQuery": "debt silent b debitum island insula spelling Caxton 1476"
+    },
+    {
+      "id": "shakespeare-words-myth",
+      "topic": "Shakespeare's 'invented' words",
+      "linkedFrom": "Why 'debt' has a silent b",
+      "style": "myth",
+      "hook": "Myth: Shakespeare invented around 1,700 English words.",
+      "explain": [
+        "The figure comes from counting words whose first known written use is in his plays. But being first on record isn't the same as making a word up. Dictionary makers read Shakespeare far more closely than his rivals.",
+        "Digital searches of older books keep finding earlier uses of 'his' words. He did coin some, and he made many phrases famous, like 'green-eyed monster' from Othello. The true count of inventions is probably much smaller."
+      ],
+      "takeaway": "Shakespeare popularised many words, but he invented far fewer than the famous figure claims.",
+      "quiz": {
+        "question": "Why is the '1,700 words' figure for Shakespeare doubtful?",
+        "answer": "Many of 'his' words turn up in earlier writing",
+        "wrong": [
+          "Dictionary makers ignored his plays",
+          "Most of his plays are lost"
+        ]
+      },
+      "checkQuery": "Shakespeare invented words myth first recorded OED earlier uses"
+    },
+    {
+      "id": "iambic-pentameter",
+      "topic": "Iambic pentameter",
+      "linkedFrom": "Shakespeare's 'invented' words",
+      "hook": "Most of Shakespeare's verse beats like a heart: da-DUM, da-DUM, da-DUM, da-DUM, da-DUM.",
+      "explain": [
+        "An iamb is a soft beat then a strong one: da-DUM. Pentameter means five of them in a line, so ten syllables.",
+        "Try it: 'Shall I compare thee to a summer's day?' Like a rower's stroke, the steady rhythm carries the line. In his plays, nobles often speak in this metre, while servants and clowns often speak in plain prose."
+      ],
+      "takeaway": "Iambic pentameter is five soft-strong beats a line, the rhythm of most of Shakespeare's verse.",
+      "quiz": {
+        "question": "How many syllables are in a regular line of iambic pentameter?",
+        "answer": "Ten",
+        "wrong": [
+          "Five",
+          "Fourteen"
+        ]
+      },
+      "checkQuery": "iambic pentameter Shakespeare Sonnet 18 da-DUM five feet"
+    },
+    {
+      "id": "free-verse",
+      "topic": "Free verse",
+      "linkedFrom": "Iambic pentameter",
+      "hook": "Can a poem with no rhyme and no regular beat still be a poem?",
+      "explain": [
+        "Free verse drops fixed metre and rhyme. The line breaks and the natural rhythm of speech do the work instead.",
+        "Walt Whitman made it famous with Leaves of Grass in 1855. French poets later called it vers libre, which gave English its name. Much of the poetry written in English today is free verse."
+      ],
+      "takeaway": "Free verse is poetry without fixed rhyme or metre, using the rhythm of speech instead.",
+      "quiz": {
+        "question": "What does free verse leave out?",
+        "answer": "A fixed rhyme scheme and metre",
+        "wrong": [
+          "Line breaks",
+          "Imagery and metaphor"
+        ]
+      },
+      "checkQuery": "free verse vers libre Walt Whitman Leaves of Grass 1855"
+    },
+    {
+      "id": "bouba-kiki",
+      "topic": "Bouba and kiki",
+      "linkedFrom": "Free verse",
+      "hook": "One shape is spiky, one is blobby. One is called 'bouba', one is 'kiki'. Chances are, you know which is which.",
+      "explain": [
+        "In 1929, psychologist Wolfgang Köhler showed people a spiky shape and a rounded one, with two made-up names. Most matched the sharp-sounding name to the spiky shape.",
+        "In 2001, a study using 'bouba' and 'kiki' found the same thing. A 2022 study across 25 languages found about seven in ten people matched them this way. Poets use the same trick: some sounds just feel sharp or soft."
+      ],
+      "takeaway": "Most people link sharp sounds like 'kiki' to spiky shapes and soft sounds like 'bouba' to round ones.",
+      "quiz": {
+        "question": "Which shape do most people call 'kiki'?",
+        "answer": "The spiky one",
+        "wrong": [
+          "The round one",
+          "Neither, it's a coin toss"
+        ]
+      },
+      "checkQuery": "bouba kiki effect Köhler 1929 Ramachandran 2001 25 languages"
+    },
+    {
+      "id": "arbitrary-sign",
+      "topic": "The arbitrary sign",
+      "linkedFrom": "Bouba and kiki",
+      "hook": "Why is a dog called 'dog'? There's no good reason, and that's the point.",
+      "explain": [
+        "The Swiss linguist Ferdinand de Saussure argued that the link between a word's sound and its meaning is mostly arbitrary. After his death, two colleagues rebuilt his lectures from students' notes and published them in 1916.",
+        "Dog, chien, Hund and perro all mean the same animal. Nothing about the sounds is doggy. Sound-alike words like 'buzz' and the bouba-kiki effect are the exceptions, not the rule."
+      ],
+      "takeaway": "For most words, the link between sound and meaning is arbitrary, a point made famous by Saussure.",
+      "quiz": {
+        "question": "What did Saussure mean by the arbitrary sign?",
+        "answer": "Most words' sounds have no natural link to their meaning",
+        "wrong": [
+          "Words change meaning at random every year",
+          "Every language uses the same sounds"
+        ]
+      },
+      "checkQuery": "Saussure arbitrariness of the sign Course in General Linguistics 1916"
+    },
+    {
+      "id": "proto-indo-european",
+      "topic": "Proto-Indo-European",
+      "linkedFrom": "The arbitrary sign",
+      "hook": "Father, pater, pitar. English, Latin and Sanskrit all share a word. They share a long-lost ancestor too.",
+      "explain": [
+        "In 1786, William Jones, a British judge in India, famously pointed out that Sanskrit, Latin and Greek were too alike to be chance. Others had noticed hints before him, but his lecture set the idea going.",
+        "Linguists now trace them, along with English, Hindi, Russian and Persian, to one ancestor: Proto-Indo-European. No one wrote it down. It has been rebuilt by comparing its descendants, which nearly half the world speaks today."
+      ],
+      "takeaway": "English, Hindi, Latin and many more descend from one unwritten ancestor: Proto-Indo-European.",
+      "quiz": {
+        "question": "How do linguists know about Proto-Indo-European?",
+        "answer": "By comparing the languages descended from it",
+        "wrong": [
+          "From clay tablets written in it",
+          "From a dictionary William Jones wrote"
+        ]
+      },
+      "checkQuery": "Proto-Indo-European William Jones 1786 Sanskrit Latin Greek"
+    },
+    {
+      "id": "grimms-law",
+      "topic": "Grimm's law",
+      "linkedFrom": "Proto-Indo-European",
+      "hook": "Latin says pater, piscis and tres. English says father, fish and three. The switch follows a rule.",
+      "explain": [
+        "Long ago, the early Germanic languages shifted some sounds in a regular pattern. A p became an f, a t became a th, and a hard k sound became an h. Latin cornu, English horn.",
+        "The pattern is named after Jacob Grimm, of the fairy tales, who described it in 1822. The Danish scholar Rasmus Rask had spotted much of it a few years earlier. It showed that language change follows rules, not chaos."
+      ],
+      "takeaway": "Grimm's law is a regular sound shift, like p to f, that sets Germanic apart from cousins like Latin.",
+      "quiz": {
+        "question": "Under Grimm's law, which sound did a p often become?",
+        "answer": "F",
+        "wrong": [
+          "B",
+          "K"
+        ]
+      },
+      "checkQuery": "Grimm's law Germanic sound shift pater father Rask 1818 Grimm 1822"
+    }
+  ],
+  "crossovers": [
+    {
+      "id": "language-shapes-colour",
+      "topic": "Does your language shape what you see?",
+      "linkedFrom": "The arbitrary sign",
+      "subject": "psychology",
+      "hook": "Russian has two separate basic words for light blue and dark blue. Does that change how Russian speakers see?",
+      "explain": [
+        "The strong idea that language decides how you think is mostly rejected today. A weaker idea, that it nudges thinking, has some support.",
+        "In a 2007 study, Russian speakers were a little faster at telling two blues apart when the shades fell either side of their goluboy/siniy boundary. English speakers showed no such boost. The effect was small, but real in that test."
+      ],
+      "takeaway": "Language doesn't fix how we think, but in some tests it seems to nudge what we notice.",
+      "quiz": {
+        "question": "What did the 2007 Russian blues study find?",
+        "answer": "Russian speakers were a bit faster at telling some blues apart",
+        "wrong": [
+          "Russian speakers can't see the colour blue",
+          "Russian speakers see more colours overall"
+        ]
+      },
+      "checkQuery": "Winawer 2007 Russian blues goluboy siniy linguistic relativity"
+    }
+  ]
+}

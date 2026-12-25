@@ -1,7 +1,7 @@
 # Study Buddy — Design
 
 Date: 2026-11-29
-Status: Draft, awaiting owner approval (builder check done)
+Status: Approved by owner (2026-12-24)
 
 ## 1. Intent
 
@@ -16,14 +16,14 @@ Study Buddy is a personal, phone-first app for learning bite-sized ideas, in the
 ## 2. Goals, non-goals, anti-goals
 
 **Goals**
-- Endless, swipeable feed of short "idea stories" across 16 topics.
+- Endless, swipeable feed of short "idea stories" across 10 subjects, moving through one themed subject a week along a trail of linked ideas.
 - Ideas stick: spaced-repetition quiz stories mixed into the feed.
 - Feels like a social app: full-screen, gesture-driven, instant, a nightly streak.
 - Comfortable for a dyslexic reader at night.
 - Never runs dry: AI adds new stories, follow-ups and daily current affairs.
 
 **Non-goals**
-- Multiple users, logins, social features, comments, followers.
+- Multiple users, logins, social features, comments, followers, leaderboards against other people.
 - App Store / Play Store distribution.
 - Syncing across devices (export/import backup only).
 - A server or backend of any kind.
@@ -55,18 +55,33 @@ Study Buddy is a personal, phone-first app for learning bite-sized ideas, in the
 
 ## 5. What the owner decided
 
-### 5.1 Topics (16)
+### 5.1 Subjects and sub-topics
 
-Science · Technology · AI · Current affairs · Philosophy · Self improvement · Space & astronomy · Human body & health · Psychology & the brain · Money & economics · Politics explained · F1 & motorsport tech · Maths & numbers · Engineering · Myths busted · Word origins
+The owner's 16 topics plus the subject lists they shared are organised as **10 big subjects**, each holding many sub-topics. Each subject has its own colour tag.
 
-Each topic has its own colour tag.
+| Subject | Example sub-topics |
+|---|---|
+| Psychology & self improvement | cognitive biases, bystander effect, social proof, conformity & groupthink, memory & attention, habit formation, motivation, learned helplessness, decision making |
+| Philosophy | Stoicism, ethics, free will, logic, big thinkers |
+| Economics & money | supply & demand, inflation, interest rates, game theory, behavioural economics, recessions, inequality |
+| History & civilisations | Mesopotamia, Byzantine/Ottoman/Mongol/Persian empires, Han dynasty, Aztec & Maya, Reformation, Meiji Restoration, history of world trade |
+| Politics & government | ideologies, democracy vs authoritarianism, electoral systems, separation of powers, populism, propaganda, the welfare state (always neutral) |
+| Language & literature | word origins, how languages evolve, linguistics, Shakespeare, code-switching, modern poetry |
+| Science | genetics, evolution, neuroscience, human body & health, immunology, quantum mechanics, thermodynamics, space & astrophysics |
+| Earth & planet | climate, glaciers, oceans, natural hazards, atmosphere, geology, planetary geology |
+| Technology & AI | AI, machine learning, algorithms, cybersecurity, cryptography, blockchain, cloud, how computers work |
+| Maths & engineering | probability, clever maths ideas, F1 & motorsport tech, how engines/bridges/everyday things work |
+
+Not weekly subjects:
+- **Current affairs** runs alongside every week: one or two fresh news stories each night.
+- **Myths busted** is a story style that can turn up in any subject.
 
 ### 5.2 Format: "Stories" (option C from the mockups)
 
 Reference mockup: `docs/mockups/feed-styles.html` (option C).
 
 - Each **idea** is a short story of **3–4 pages**:
-  1. **Hook** — a question or surprising claim, with the topic tag.
+  1. **Hook** — a question or surprising claim, with the subject tag.
   2. **Explain** — 1–2 pages, short sentences, can feature a big number/stat.
   3. **Takeaway** — one line that sums it up. This line is what quizzes test.
 - **Swipe sideways** (or tap the right/left edge) to move through pages. Progress ticks at the top.
@@ -74,13 +89,21 @@ Reference mockup: `docs/mockups/feed-styles.html` (option C).
 - On every idea: **Save** (♡), **Go deeper** (＋, AI writes a follow-up story on the same idea), native **Share**, and a **source line** for AI-written stories.
 - A nightly **streak** 🔥 at the top.
 
-### 5.3 The feed
+### 5.3 The feed: weekly theme with a trail inside it (owner chose this over pure themed weeks or a free-roaming trail)
+
+The owner was wary of too many topics in rotation, and wanted to move through topics by theme, with each idea related to the previous one. So:
 
 - **Endless.** No hard stop.
-- **Learns from you** (default "Mix" mode): leans towards topics the owner saves, opens with Go deeper, or spends time reading; leans away from topics swiped past quickly. Always keeps some of every topic so the feed never collapses into one subject.
-- **"Tonight: pick a topic"** button at the top switches to a single-topic feed (plus due quiz stories) until switched back to Mix.
-- **Quiz stories** are mixed into the stream (see 5.4).
+- **Each week has one subject: the "track".** This lines up with the F1 season in 5.10: each week is a Grand Prix weekend with a subject.
+- **A trail inside the week.** Each idea links to the next through a real connection, so the feed reads like a chain, not a shuffle. For example: bystander effect → social proof → conformity → groupthink. A small "Linked to: …" line on the hook page shows the connection.
+- **One crossover a night.** Each night, one idea bridges into a neighbouring subject (e.g. groupthink → propaganda, in Politics). It's a taster for a possible next track.
+- **Only one or two subjects are ever in play.** That's the week's subject plus the crossover. Quizzes and current affairs are separate.
+- **Quiz stories** are mixed into the stream from **anything learned before**, any subject (see 5.4).
+- **Current affairs:** one or two stories a night, whatever the week's subject.
+- **Choosing the next track.** At the end of a week the app suggests the next subject, based on what the owner saved, read deeply and opened with Go deeper, and on which crossovers they enjoyed. The owner can accept it or pick another. The week's subject can also be changed early from the top of the feed.
+- **Go deeper** stays on the current idea and doesn't break the trail.
 - **Pit stop:** after about **30 minutes** of continuous use, a gentle "Pit stop?" story appears (e.g. "30 minutes in, you've learned 14 ideas tonight"). Swiping past dismisses it and the feed carries on.
+- This replaces the earlier "learns from you" topic mix and the "Tonight: pick a topic" button.
 
 ### 5.4 Remembering (spaced repetition)
 
@@ -91,9 +114,9 @@ Reference mockup: `docs/mockups/feed-styles.html` (option C).
 
 ### 5.5 Content
 
-- **Starter library** ships with the app: about **8 stories per topic (~130 total)**, written up front, available offline from day one.
+- **Starter library** ships with the app: about **13 stories per subject (~130 total)**, written as linked trails (each story names what it links to), available offline from day one.
 - **AI on top** (Claude API):
-  - tops up the feed with new stories in the owner's preferred topics, fetched in the background *before* they're needed;
+  - continues the current trail: given the last few ideas and the week's subject, writes the next linked story (and the nightly crossover), fetched in the background *before* it's needed, never repeating an idea already seen;
   - writes **Go deeper** follow-ups on request;
   - writes **current affairs** stories fresh each day, using Claude's web search, with sources.
 - **Politics** is explained neutrally, no side-taking.
@@ -101,7 +124,7 @@ Reference mockup: `docs/mockups/feed-styles.html` (option C).
 
 ### 5.6 Look and feel
 
-- Dark, night-friendly, full-screen; topic colours for tags and soft background glows (as in the mockup).
+- Dark, night-friendly, full-screen; subject colours for tags and soft background glows (as in the mockup).
 - **Lexend** font, large type, generous line spacing, short lines, short sentences.
 - Gestures first; every gesture also has a tap target.
 
@@ -121,23 +144,42 @@ Reference mockup: `docs/mockups/feed-styles.html` (option C).
 
 - The builder writes all ~130 starter stories at build time and double-checks the facts. The owner skims them and flags anything odd before or after first use.
 
+### 5.10 Achievements and points (owner chose a mix of badges and an F1-style points table)
+
+**Rule of thumb:** reward learning and coming back, never raw scrolling.
+
+- **Points every night.** Each night is a "race". Points come from:
+  - reading an idea properly (not swiping straight past);
+  - getting quiz answers right (worth the most);
+  - opening "go deeper" follow-ups.
+- **Season table.** Each month is a season. A championship-style table ranks the owner's own seasons against each other (total points, best night, quiz accuracy). It races your past self, with no other players.
+- **Badge cabinet.** Badges to collect, with a little celebration when one unlocks. For example:
+  - streaks: 🔥 7, 30 and 100 nights;
+  - memory: quiz answers right in a row;
+  - breadth: a full week completed in every subject;
+  - depth: 10 "go deeper" stories opened;
+  - fun ones: night owl (reading after 2am), plus F1-flavoured trophies such as pole position (first quiz of the night right), fastest lap (5 quiz answers right in a row) and grand slam (a perfect week).
+- **Subject levels.** Each subject levels up from Rookie to Champion as its ideas are mastered (quizzed right over time), not just read.
+- **Where it lives:** a Trophies screen (cabinet, subject levels and season table), plus tonight's points shown beside the streak at the top of the feed.
+
 ## 6. Calls I made (owner to check)
 
-- ~8 starter stories per topic (~130).
+- ~13 starter stories per subject (~130), as trails.
 - Politics explained neutrally.
 - Source line on every AI story.
 - Review intervals ~1/3/7/16/35 days.
 - "Pit stop" at ~30 minutes of continuous use; a gap of ~10+ minutes resets the session timer.
 - Stack: TypeScript, Vite, React, PWA service worker, IndexedDB for storage, official Anthropic TypeScript SDK running in the browser.
-- Settings screen: API key, topic on/off toggles, font size, export/import backup, reset.
+- Settings screen: API key, subjects on/off (excluded from track suggestions), font size, export/import backup, reset.
 - No push notifications in v1.
+- Points rules: an idea only scores if its pages were actually read (a short minimum time per page). Quiz answers score the most. Exact point values and the badge list are tuned during the build.
 - **Source line, non-news AI stories:** "Written by Claude" plus a "Check this" link that opens a web search for the story's key claim. Only current affairs uses Claude's web search and cites real sources. (Keeps cost and wait down.)
 - **When nothing new is available** (library used up and offline / no key / API error): the feed never stalls. It falls back to due quizzes, then "Rerun" stories (saved first, then older ones, oldest-seen first), with a small banner saying new stories need a connection.
 - **A "night" runs until 4am**, for the streak and for labels like "From Monday", because the owner reads late.
 
 ## 7. Left to the builder
 
-- Exact feed-mixing algorithm and weights (must respect 5.3: learn from behaviour, keep every topic alive, weave in quizzes).
+- How the trail picks each next idea, how often quizzes and news slot in, and how the next track is suggested (must respect 5.3).
 - How many AI stories to prefetch and when; caching and de-duplication of AI stories against what's already been seen.
 - Prompt design for story generation (must output the hook / explain / takeaway structure, plus quiz question and wrong answers, plus source).
 - Quiz format details (multiple choice vs reveal) per story.

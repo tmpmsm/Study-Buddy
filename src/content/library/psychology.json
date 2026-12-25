@@ -1,0 +1,229 @@
+{
+  "subject": "psychology",
+  "trail": [
+    {
+      "id": "bystander-effect",
+      "topic": "The bystander effect",
+      "hook": "In a crowd of forty, each person is less likely to help than if they were alone. Why?",
+      "explain": [
+        "In 1968, Darley and Latané staged a fake seizure over an intercom. People who thought they were the only listener: 85% went to help before the seizure ended. People who thought four others could hear: just 31%.",
+        "The more people watch, the less each one feels it's their job. Everyone assumes someone else has it covered. Psychologists call this diffusion of responsibility."
+      ],
+      "takeaway": "The more onlookers there are, the less likely any one of them is to help.",
+      "quiz": {
+        "question": "In Darley and Latané's study, what made people less likely to help?",
+        "answer": "Thinking other people could also hear",
+        "wrong": ["Being in a hurry to leave", "Not knowing first aid"]
+      },
+      "checkQuery": "bystander effect Darley Latané 1968 seizure study"
+    },
+    {
+      "id": "social-proof",
+      "topic": "Social proof",
+      "linkedFrom": "The bystander effect",
+      "hook": "Bystanders freeze because they copy each other. That copying has a name, and hotels use it on you.",
+      "explain": [
+        "When we're unsure what to do, we look at what others are doing. That's social proof. It's why a busy restaurant feels safer than an empty one.",
+        "In a 2008 hotel study, a card saying most guests reuse their towels beat a card about saving the planet. Reuse went from about 35% to 44%. Later studies found a smaller effect, but the idea holds up."
+      ],
+      "takeaway": "When we're unsure, we copy what other people are doing.",
+      "quiz": {
+        "question": "What is social proof?",
+        "answer": "Copying others when we're unsure what to do",
+        "wrong": ["Trusting experts over friends", "Proving a claim with data"]
+      },
+      "checkQuery": "social proof Cialdini hotel towel study Goldstein 2008"
+    },
+    {
+      "id": "asch-conformity",
+      "topic": "Conformity",
+      "linkedFrom": "Social proof",
+      "hook": "Which line is longest? Easy. Now say it out loud after seven people gave the wrong answer.",
+      "explain": [
+        "In the 1950s, Solomon Asch showed people a line and asked which of three others matched it. The answer was obvious. But the rest of the group were actors who gave the wrong answer on purpose.",
+        "About three in four real participants went along with the wrong answer at least once. Social proof copies others when we're unsure. Conformity copies them even when we're sure."
+      ],
+      "takeaway": "People will often go along with a group even when they can see it's wrong.",
+      "quiz": {
+        "question": "What did Asch's line experiment show?",
+        "answer": "People often agree with a group's obvious mistake",
+        "wrong": ["People are bad at judging length", "Groups make better guesses than individuals"]
+      },
+      "checkQuery": "Asch conformity experiment lines 1951"
+    },
+    {
+      "id": "groupthink",
+      "topic": "Groupthink",
+      "linkedFrom": "Conformity",
+      "hook": "Put a room full of clever people together and they can make a decision none of them would make alone.",
+      "explain": [
+        "Groupthink is conformity at team level. The group wants harmony so badly that nobody voices doubts. Bad plans sail through because everyone assumes everyone else agrees.",
+        "Psychologist Irving Janis made the term famous in 1972. His classic case was the 1961 Bay of Pigs invasion, approved by President Kennedy's advisers. Think of a pit wall where nobody dares question the tyre call."
+      ],
+      "takeaway": "Groups that prize agreement can silence the doubts that would have saved them.",
+      "quiz": {
+        "question": "What drives groupthink?",
+        "answer": "A wish for harmony that silences doubts",
+        "wrong": ["Too many people arguing", "A lack of information"]
+      },
+      "checkQuery": "groupthink Irving Janis Bay of Pigs"
+    },
+    {
+      "id": "confirmation-bias",
+      "topic": "Confirmation bias",
+      "linkedFrom": "Groupthink",
+      "hook": "Groupthink silences doubts in a team. Your brain does the same thing on its own.",
+      "explain": [
+        "Confirmation bias is our habit of noticing evidence that backs what we already believe, and skipping evidence that doesn't.",
+        "In 1960, Peter Wason gave people the numbers 2, 4, 6 and asked them to find the rule. Most tested only sequences that fitted their guess, like 8, 10, 12. Few tried to prove themselves wrong. The real rule was just 'any rising numbers'."
+      ],
+      "takeaway": "We look for evidence that agrees with us and overlook evidence that doesn't.",
+      "quiz": {
+        "question": "What is confirmation bias?",
+        "answer": "Favouring evidence that fits what we already believe",
+        "wrong": ["Trusting the first thing we hear", "Changing our minds too easily"]
+      },
+      "checkQuery": "confirmation bias Wason 2-4-6 task"
+    },
+    {
+      "id": "reconstructive-memory",
+      "topic": "Memory rewrites itself",
+      "linkedFrom": "Confirmation bias",
+      "hook": "Your memory isn't a recording. It's a remake, and one word can change the script.",
+      "explain": [
+        "In 1974, Elizabeth Loftus showed people film of a car crash. Asked how fast the cars were going when they 'smashed', people guessed about 41 mph. With 'hit', it was about 34 mph.",
+        "A week later, the 'smashed' group were twice as likely to remember broken glass. There was none. Each time we recall something, we rebuild it, and new details can sneak in."
+      ],
+      "takeaway": "Memories are rebuilt each time we recall them, so they can change without us noticing.",
+      "quiz": {
+        "question": "What did Loftus show about memory?",
+        "answer": "A question's wording can change what people remember",
+        "wrong": ["Memories of crashes are perfect", "People forget films within a day"]
+      },
+      "checkQuery": "Loftus Palmer 1974 smashed hit memory study"
+    },
+    {
+      "id": "forgetting-curve",
+      "topic": "The forgetting curve",
+      "linkedFrom": "Memory rewrites itself",
+      "hook": "Memories don't just fade. They leak, fast. A German scientist spent years learning nonsense to measure how fast.",
+      "explain": [
+        "In the 1880s, Hermann Ebbinghaus memorised lists of nonsense syllables like 'DAX' and tested himself. Most of what he learned was gone within a day or two. The drop is steep at first, then levels off.",
+        "The fix is spacing. Reviewing just as you're about to forget resets the curve, and each time it falls more slowly. That's why this app quizzes you after 1, 3, 7, 16 and 35 nights."
+      ],
+      "takeaway": "We forget fast at first, but spaced reviews make memories last longer each time.",
+      "quiz": {
+        "question": "What slows down the forgetting curve?",
+        "answer": "Reviewing at spaced intervals",
+        "wrong": ["Reading it ten times in a row", "Learning it late at night"]
+      },
+      "checkQuery": "Ebbinghaus forgetting curve spacing effect"
+    },
+    {
+      "id": "learning-styles-myth",
+      "topic": "The learning styles myth",
+      "linkedFrom": "The forgetting curve",
+      "style": "myth",
+      "hook": "Myth: you learn best if lessons match your style, visual, auditory or hands-on.",
+      "explain": [
+        "Lots of people believe it, and many schools have taught it. But when researchers tested it, the evidence wasn't there.",
+        "A 2008 review by Pashler and colleagues found no good evidence that matching teaching to someone's 'style' helps them learn. What does help: spacing, testing yourself, and matching the method to the material. Maps are best seen, music is best heard."
+      ],
+      "takeaway": "Matching lessons to a 'learning style' doesn't help; spacing and self-testing do.",
+      "quiz": {
+        "question": "What did a 2008 review find about learning styles?",
+        "answer": "No good evidence that matching them helps",
+        "wrong": ["Visual learners do twice as well", "Most people are hands-on learners"]
+      },
+      "checkQuery": "learning styles myth Pashler 2008 review"
+    },
+    {
+      "id": "habit-loop",
+      "topic": "The habit loop",
+      "linkedFrom": "The learning styles myth",
+      "hook": "Learning facts needs repeats. So does learning actions. Once they stick, you stop deciding.",
+      "explain": [
+        "A habit runs as a loop: a cue, a routine, then a reward. Phone buzzes, you check it, you get a little hit of news. Repeat enough and the cue alone sets it off.",
+        "One study found about 43% of what people do each day is done almost automatically, often while thinking of something else. Drivers' pre-race rituals work the same way: no thinking, just routine."
+      ],
+      "takeaway": "Habits are cue, routine, reward loops that end up running on autopilot.",
+      "quiz": {
+        "question": "What are the three parts of the habit loop?",
+        "answer": "Cue, routine, reward",
+        "wrong": ["Goal, plan, review", "Thought, feeling, action"]
+      },
+      "checkQuery": "habit loop cue routine reward Wood 43% habits"
+    },
+    {
+      "id": "habit-66-days",
+      "topic": "How long a habit takes",
+      "linkedFrom": "The habit loop",
+      "hook": "Forget '21 days to a new habit'. Researchers timed it. The real answer is longer, and messier.",
+      "explain": [
+        "In 2009, Phillippa Lally's team at UCL followed 96 people building a new daily habit, like a walk after lunch.",
+        "Typically it took about 66 days for the habit to feel automatic. But estimates ranged from 18 days to over 250. Easy habits stuck faster. And missing one day didn't ruin it. So the odd lapse isn't a DNF."
+      ],
+      "takeaway": "A new habit typically took about 66 days to become automatic, and a missed day didn't ruin it.",
+      "quiz": {
+        "question": "In Lally's study, how long did a habit typically take to become automatic?",
+        "answer": "About 66 days",
+        "wrong": ["21 days", "7 days"]
+      },
+      "checkQuery": "Lally 2009 habit formation 66 days UCL"
+    },
+    {
+      "id": "overjustification-effect",
+      "topic": "The overjustification effect",
+      "linkedFrom": "How long a habit takes",
+      "hook": "Want to make a child stop loving drawing? Pay them for it.",
+      "explain": [
+        "Habits need motivation to get started. But rewards can backfire. In a 1973 study, nursery children were promised a certificate for drawing. Later, in free play, they drew less than children who got nothing.",
+        "When we're rewarded for something we already enjoy, we start to see it as work. Motivation from inside (fun, curiosity) gets swapped for motivation from outside, and the fun drains away."
+      ],
+      "takeaway": "Rewarding something people already enjoy can make them enjoy it less.",
+      "quiz": {
+        "question": "What happened to children promised a reward for drawing?",
+        "answer": "They later drew less in free play",
+        "wrong": ["They drew more neatly", "They stopped liking certificates"]
+      },
+      "checkQuery": "overjustification effect Lepper 1973 drawing study"
+    },
+    {
+      "id": "learned-helplessness",
+      "topic": "Learned helplessness",
+      "linkedFrom": "The overjustification effect",
+      "hook": "Motivation can drain away. It can also be switched off completely, if nothing you do seems to matter.",
+      "explain": [
+        "In 1967, Martin Seligman found that dogs which couldn't escape small shocks later stopped trying, even when escape was easy. He called it learned helplessness and linked it to depression in people.",
+        "Decades later, Seligman and Steven Maier flipped it round. Giving up seems to be the default. What we learn is that we have control. Small wins teach that lesson back."
+      ],
+      "takeaway": "When nothing we do seems to matter, we stop trying; small wins rebuild a sense of control.",
+      "quiz": {
+        "question": "What is learned helplessness?",
+        "answer": "Giving up after learning nothing you do matters",
+        "wrong": ["Asking for help too often", "Forgetting how to do a skill"]
+      },
+      "checkQuery": "learned helplessness Seligman Maier"
+    }
+  ],
+  "crossovers": [
+    {
+      "id": "propaganda-repetition",
+      "topic": "Propaganda and repetition",
+      "linkedFrom": "Groupthink",
+      "subject": "politics",
+      "hook": "Say something often enough and people start to believe it. That's not a slogan. It's been measured.",
+      "explain": [
+        "In 1977, researchers found that statements people had heard before were rated as more true, whether they were true or not. It's called the illusory truth effect. Familiar feels true.",
+        "Propaganda uses this. Short slogans, repeated everywhere, start to feel like common sense. Later studies found it can work even when people already know the right answer."
+      ],
+      "takeaway": "Hearing a claim again and again makes it feel truer, which is why propaganda repeats itself.",
+      "quiz": {
+        "question": "What is the illusory truth effect?",
+        "answer": "Repeated claims start to feel more true",
+        "wrong": ["Lies are easy to spot", "Experts are always believed"]
+      },
+      "checkQuery": "illusory truth effect Hasher 1977 repetition propaganda"
+    }
+  ]
+}

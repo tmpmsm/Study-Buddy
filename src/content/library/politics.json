@@ -1,0 +1,229 @@
+{
+  "subject": "politics",
+  "trail": [
+    {
+      "id": "left-and-right",
+      "topic": "Where 'left' and 'right' come from",
+      "hook": "Why do we call political views 'left' and 'right'? Blame the seating plan.",
+      "explain": [
+        "In 1789, during the French Revolution, the new National Assembly argued over how much power the king should keep. Those who backed the king's power sat on the president's right. Those who wanted change sat on the left.",
+        "The labels stuck. Today 'left' and 'right' cover many issues, and their meaning shifts between countries and over time."
+      ],
+      "takeaway": "'Left' and 'right' come from where French assembly members sat in 1789.",
+      "quiz": {
+        "question": "Where do the political terms 'left' and 'right' come from?",
+        "answer": "Seating in the French assembly in 1789",
+        "wrong": ["The two sides of the House of Commons", "Rival teams in ancient Rome"]
+      },
+      "checkQuery": "origin left and right politics French National Assembly 1789 seating"
+    },
+    {
+      "id": "big-ideologies",
+      "topic": "Three big ideologies",
+      "linkedFrom": "Where 'left' and 'right' come from",
+      "hook": "Liberal, conservative, socialist. Big words. Each one starts from a different idea of what matters most.",
+      "explain": [
+        "Liberalism stresses individual freedom and rights. Conservatism stresses tradition, stability and change at a careful pace. Socialism stresses equality and shared or public ownership.",
+        "Each has many versions, and most real parties mix them. Supporters of each argue it best protects people. Critics of each argue it neglects something the others value."
+      ],
+      "takeaway": "Liberalism stresses freedom, conservatism tradition and stability, socialism equality.",
+      "quiz": {
+        "question": "Which value does socialism usually stress most?",
+        "answer": "Equality",
+        "wrong": ["Tradition", "Individual freedom above all"]
+      },
+      "checkQuery": "liberalism conservatism socialism core ideas"
+    },
+    {
+      "id": "democracy-authoritarianism",
+      "topic": "Democracy and authoritarianism",
+      "linkedFrom": "Three big ideologies",
+      "hook": "Ideologies are about what to do with power. A bigger question: who gets it, and can you take it back?",
+      "explain": [
+        "In a democracy, people choose leaders in free and fair elections, and can vote them out. Courts and a free press can challenge those in power. In an authoritarian system, power sits with one leader or party, and can't be removed by voters.",
+        "Defenders of strong central rule often point to speed and stability. Defenders of democracy point to accountability and a peaceful way to change leaders."
+      ],
+      "takeaway": "In a democracy voters can remove leaders; in an authoritarian system they can't.",
+      "quiz": {
+        "question": "What is a key feature of a democracy?",
+        "answer": "Voters can remove leaders in free elections",
+        "wrong": ["One party always holds power", "Leaders are chosen by birth"]
+      },
+      "checkQuery": "democracy vs authoritarianism definition elections accountability"
+    },
+    {
+      "id": "magna-carta-myth",
+      "topic": "What Magna Carta really did",
+      "linkedFrom": "Democracy and authoritarianism",
+      "style": "myth",
+      "hook": "Myth: Magna Carta gave ordinary English people their rights in 1215.",
+      "explain": [
+        "In 1215, rebel barons forced King John to agree to Magna Carta. It mostly protected the barons and the Church, not ordinary people. The Pope cancelled it within about ten weeks, and war broke out.",
+        "It was reissued later in changed forms. Only three of its clauses are still law in England today. Its lasting power is the idea that even a ruler is under the law."
+      ],
+      "takeaway": "Magna Carta mainly protected barons, but it set the idea that rulers are under the law.",
+      "quiz": {
+        "question": "Who did Magna Carta mainly protect in 1215?",
+        "answer": "The barons and the Church",
+        "wrong": ["Ordinary farmers", "The king's tax collectors"]
+      },
+      "checkQuery": "Magna Carta 1215 barons annulled three clauses still law"
+    },
+    {
+      "id": "separation-of-powers",
+      "topic": "Separation of powers",
+      "linkedFrom": "What Magna Carta really did",
+      "hook": "Magna Carta put a king under the law. A French writer went further: split power so nobody holds it all.",
+      "explain": [
+        "In 1748, the Baron de Montesquieu argued that power has three jobs. Making laws (the legislature). Carrying them out (the executive). Judging them (the judiciary).",
+        "If one person or body does all three, he warned, liberty is at risk. In F1 terms, the teams don't also act as stewards. Many constitutions since have drawn on his idea."
+      ],
+      "takeaway": "Separation of powers splits law-making, governing and judging between different bodies.",
+      "quiz": {
+        "question": "What are the three branches in the separation of powers?",
+        "answer": "Legislature, executive and judiciary",
+        "wrong": ["Police, army and courts", "King, Church and nobles"]
+      },
+      "checkQuery": "Montesquieu separation of powers Spirit of the Laws 1748"
+    },
+    {
+      "id": "us-checks-and-balances",
+      "topic": "Checks and balances in the US",
+      "linkedFrom": "Separation of powers",
+      "hook": "The US President can veto a law. Congress can overturn the veto. The courts can strike the law down. Who wins?",
+      "explain": [
+        "The US constitution drew on Montesquieu's idea. Congress makes laws, the President carries them out, and the courts judge them. Each branch can block the others.",
+        "The President can veto a bill. Congress can override that with two-thirds of both houses. The Supreme Court can rule a law unconstitutional. Supporters say this stops abuse of power. Critics say it can cause gridlock."
+      ],
+      "takeaway": "In the US, each branch of government can block the others, which prevents abuse but can cause gridlock.",
+      "quiz": {
+        "question": "How can the US Congress override a presidential veto?",
+        "answer": "With a two-thirds vote in both houses",
+        "wrong": ["With a simple majority in one house", "By asking the Supreme Court"]
+      },
+      "checkQuery": "US checks and balances veto override two-thirds judicial review"
+    },
+    {
+      "id": "uk-fusion-of-powers",
+      "topic": "The UK's fusion of powers",
+      "linkedFrom": "Checks and balances in the US",
+      "hook": "The US splits its powers. The UK puts its government inside Parliament. Different design, different trade-offs.",
+      "explain": [
+        "In the UK, the Prime Minister and most ministers sit in Parliament. The government is whoever can command a majority in the House of Commons. So the executive and legislature overlap.",
+        "UK courts can't strike down Acts of Parliament. Supporters say this lets elected governments get things done. Critics say a big majority faces fewer checks."
+      ],
+      "takeaway": "In the UK the government sits inside Parliament, and courts can't strike down Acts of Parliament.",
+      "quiz": {
+        "question": "In the UK, where does the government come from?",
+        "answer": "The majority in the House of Commons",
+        "wrong": ["A separate presidential election", "The Supreme Court"]
+      },
+      "checkQuery": "UK fusion of powers parliamentary sovereignty Supreme Court 2009"
+    },
+    {
+      "id": "first-past-the-post",
+      "topic": "First past the post",
+      "linkedFrom": "The UK's fusion of powers",
+      "hook": "Win by one vote, take the whole seat. Lose by one, get nothing. That's how UK general elections work.",
+      "explain": [
+        "The UK is split into 650 constituencies. In each, the candidate with the most votes wins, even without a majority. The party that wins most seats usually forms the government.",
+        "Supporters say it gives clear results, strong governments and a local MP for each area. Critics say seats often don't match votes, so a party can win millions of votes and very few seats."
+      ],
+      "takeaway": "Under first past the post, the candidate with the most votes in each area wins the seat.",
+      "quiz": {
+        "question": "How is a seat won under first past the post?",
+        "answer": "The candidate with the most votes wins",
+        "wrong": ["Seats are shared by vote share", "The candidate needs over 50%"]
+      },
+      "checkQuery": "first past the post UK 650 constituencies arguments for and against"
+    },
+    {
+      "id": "proportional-representation",
+      "topic": "Proportional representation",
+      "linkedFrom": "First past the post",
+      "hook": "What if a party with 20% of the votes got 20% of the seats? Many countries work roughly like that.",
+      "explain": [
+        "Proportional representation (PR) aims to make each party's share of seats match its share of votes. Most European democracies use some form of it. So do the Scottish Parliament and the Welsh Senedd.",
+        "Supporters say it's fairer and every vote counts. Critics say it often leads to coalitions, can give small parties outsized influence, and can weaken the link to a local representative."
+      ],
+      "takeaway": "Proportional representation gives parties seats in line with their share of the vote.",
+      "quiz": {
+        "question": "What does proportional representation aim to do?",
+        "answer": "Match seat share to vote share",
+        "wrong": ["Give each area one MP", "Give the winner a bonus of seats"]
+      },
+      "checkQuery": "proportional representation arguments for and against Scotland Wales"
+    },
+    {
+      "id": "coalition-government",
+      "topic": "Coalition government",
+      "linkedFrom": "Proportional representation",
+      "hook": "In 2010–11, Belgium went 541 days without a new government. Life carried on. Mostly.",
+      "explain": [
+        "When no party wins a majority, two or more parties may share power in a coalition. It's common under PR. Germany is usually governed this way. Talks can take months, and in Belgium once took 541 days.",
+        "The UK had its first coalition since the Second World War in 2010. Supporters say coalitions force compromise. Critics say voters can't know in advance which promises will survive the deal."
+      ],
+      "takeaway": "A coalition is when parties share power because none has a majority on its own.",
+      "quiz": {
+        "question": "What is a coalition government?",
+        "answer": "Two or more parties sharing power",
+        "wrong": ["A government with no ministers", "One party ruling with no opposition"]
+      },
+      "checkQuery": "coalition government Belgium 541 days UK 2010 coalition"
+    },
+    {
+      "id": "welfare-state",
+      "topic": "The welfare state",
+      "linkedFrom": "Coalition government",
+      "hook": "In the middle of the Second World War, a report about 'five giants' became a surprise bestseller.",
+      "explain": [
+        "The Beveridge Report came out in 1942, under Churchill's wartime coalition. It named five giants to defeat: Want, Disease, Ignorance, Squalor and Idleness. After the war came national insurance and, in 1948, the NHS.",
+        "Supporters say a welfare state protects everyone from hardship and is a fair shared insurance. Critics raise its cost, and argue it can weaken incentives to work."
+      ],
+      "takeaway": "The UK welfare state grew from the 1942 Beveridge Report and its 'five giants'.",
+      "quiz": {
+        "question": "Which 1942 report shaped the UK welfare state?",
+        "answer": "The Beveridge Report",
+        "wrong": ["The Attlee Report", "The Keynes Report"]
+      },
+      "checkQuery": "Beveridge Report 1942 five giants NHS 1948 welfare state"
+    },
+    {
+      "id": "universal-basic-income",
+      "topic": "Universal basic income",
+      "linkedFrom": "The welfare state",
+      "hook": "What if everyone got a monthly payment, no questions asked? Finland tried a version of it.",
+      "explain": [
+        "Universal basic income (UBI) is a regular payment to every adult, with no conditions. From 2017 to 2018, Finland gave 2,000 unemployed people €560 a month, no strings attached. They reported better wellbeing. The effect on finding work was small.",
+        "Supporters say UBI cuts poverty and paperwork, and helps people cope with changing jobs. Critics say it's very costly and may reduce the incentive to work."
+      ],
+      "takeaway": "Universal basic income is a no-strings payment to everyone; supporters and critics split on cost and work.",
+      "quiz": {
+        "question": "What is universal basic income?",
+        "answer": "A regular no-strings payment to every adult",
+        "wrong": ["A payment only to the unemployed", "A tax on high earners"]
+      },
+      "checkQuery": "Finland basic income experiment 2017 2018 results 560 euros"
+    }
+  ],
+  "crossovers": [
+    {
+      "id": "gini-coefficient",
+      "topic": "The Gini coefficient",
+      "linkedFrom": "The welfare state",
+      "subject": "economics",
+      "hook": "One number from 0 to 1 sums up how equal a country is. Here's how to read it.",
+      "explain": [
+        "The Gini coefficient was devised by Italian statistician Corrado Gini in 1912. If everyone had the same income, it would be 0. If one person had all of it, it would be 1.",
+        "Countries can be measured before and after taxes and benefits. In most rich countries, taxes and benefits lower the Gini quite a lot. How far they should go is a political choice."
+      ],
+      "takeaway": "The Gini coefficient measures inequality from 0 (equal) to 1 (one person has everything).",
+      "quiz": {
+        "question": "What does a Gini coefficient of 0 mean?",
+        "answer": "Everyone has the same income",
+        "wrong": ["One person has all the income", "Nobody pays tax"]
+      },
+      "checkQuery": "Gini coefficient explained Corrado Gini 1912 taxes and transfers"
+    }
+  ]
+}

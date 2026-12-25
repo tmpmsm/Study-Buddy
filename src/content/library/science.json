@@ -1,0 +1,269 @@
+{
+  "subject": "science",
+  "trail": [
+    {
+      "id": "dna-instruction-manual",
+      "topic": "DNA, your instruction manual",
+      "hook": "Almost every cell in your body holds about two metres of DNA, folded into a space far too small to see.",
+      "explain": [
+        "DNA is a code written in four chemical letters: A, T, C and G. One full set of your instructions, your genome, is about 3 billion letters long. Most cells carry two sets, one from each parent.",
+        "Only around 20,000 genes actually code for proteins, the parts that build and run you. That's just 1 to 2% of the letters. Scientists are still working out what much of the rest does."
+      ],
+      "takeaway": "DNA is a four-letter code; your genome is about 3 billion letters, with around 20,000 protein genes.",
+      "quiz": {
+        "question": "Roughly how many letters long is one set of the human genome?",
+        "answer": "About 3 billion",
+        "wrong": [
+          "About 20,000",
+          "About 3 million"
+        ]
+      },
+      "checkQuery": "human genome 3 billion base pairs 20000 protein-coding genes"
+    },
+    {
+      "id": "natural-selection",
+      "topic": "Natural selection",
+      "linkedFrom": "DNA, your instruction manual",
+      "hook": "Nobody designs a better beak. Yet over generations, beaks get better. How?",
+      "explain": [
+        "Each time DNA is copied, there's a small chance of a mistake: a mutation. Most do nothing or harm. Now and then one helps a creature survive and have more young.",
+        "Those young carry the helpful change, and over many generations it spreads. Charles Darwin and Alfred Russel Wallace both reached this idea. It was presented for both of them in 1858, and Darwin's On the Origin of Species followed in 1859."
+      ],
+      "takeaway": "Random DNA changes that help survival get passed on more, so living things change over generations.",
+      "quiz": {
+        "question": "Who, along with Darwin, came up with natural selection?",
+        "answer": "Alfred Russel Wallace",
+        "wrong": [
+          "Charles Lyell",
+          "Gregor Mendel"
+        ]
+      },
+      "checkQuery": "natural selection Darwin Wallace 1858 Linnean Society Origin of Species 1859"
+    },
+    {
+      "id": "chimp-ancestor-myth",
+      "topic": "Humans and chimps share an ancestor",
+      "linkedFrom": "Natural selection",
+      "style": "myth",
+      "hook": "Myth: humans evolved from chimpanzees.",
+      "explain": [
+        "Chimps aren't our ancestors. They're our cousins. Humans and chimps both descend from an older ape that lived very roughly 6 to 7 million years ago.",
+        "Since then, both lines have kept evolving. Modern chimps have had just as long to change as we have. Our DNA is about 99% the same by one common measure, a bit less by others."
+      ],
+      "takeaway": "Humans didn't evolve from chimps; both evolved from a shared ancestor millions of years ago.",
+      "quiz": {
+        "question": "How are humans and chimpanzees related?",
+        "answer": "Both descend from a shared ancestor",
+        "wrong": [
+          "Humans evolved from modern chimps",
+          "Chimps evolved from early humans"
+        ]
+      },
+      "checkQuery": "humans chimpanzees common ancestor 6-7 million years DNA similarity"
+    },
+    {
+      "id": "antibiotic-resistance",
+      "topic": "Antibiotic resistance",
+      "linkedFrom": "Humans and chimps share an ancestor",
+      "hook": "You can watch evolution happen in a few days. Just give bacteria an antibiotic and wait.",
+      "explain": [
+        "An antibiotic kills most bacteria in an infection. But if a few happen to carry a change that lets them survive, they multiply. Soon the drug stops working. That's natural selection at high speed.",
+        "Alexander Fleming discovered penicillin in 1928. In 1945, in his Nobel lecture, he warned that misuse could breed resistant germs. A major study estimated drug-resistant bacteria directly caused about 1.27 million deaths in 2019."
+      ],
+      "takeaway": "Antibiotics select for resistant bacteria, so overuse makes the drugs stop working.",
+      "quiz": {
+        "question": "Why does antibiotic resistance spread?",
+        "answer": "Surviving resistant bacteria multiply",
+        "wrong": [
+          "Antibiotics turn into poison over time",
+          "Our bodies get used to the drug"
+        ]
+      },
+      "checkQuery": "antibiotic resistance Fleming Nobel lecture 1945 1.27 million deaths 2019"
+    },
+    {
+      "id": "how-vaccines-work",
+      "topic": "How vaccines work",
+      "linkedFrom": "Antibiotic resistance",
+      "hook": "Your immune system can't read. But it's very good at remembering faces.",
+      "explain": [
+        "When a germ invades, your immune system learns its shape and makes antibodies to match. Afterwards, memory cells keep the pattern, so a second attack is beaten faster.",
+        "A vaccine shows your body that shape without the real disease. In 1796, Edward Jenner tested the folk belief that catching cowpox protected you from smallpox. Vaccination grew from his work, and smallpox was declared wiped out in 1980."
+      ],
+      "takeaway": "Vaccines train immune memory with a harmless preview, so the real germ is fought off faster.",
+      "quiz": {
+        "question": "How does a vaccine protect you?",
+        "answer": "It trains your immune memory without the full disease",
+        "wrong": [
+          "It kills germs directly, like an antibiotic",
+          "It makes your blood too warm for germs"
+        ]
+      },
+      "checkQuery": "how vaccines work immune memory Jenner 1796 cowpox smallpox eradicated 1980"
+    },
+    {
+      "id": "seven-year-body-myth",
+      "topic": "The seven-year body swap",
+      "linkedFrom": "How vaccines work",
+      "style": "myth",
+      "hook": "Myth: every seven years, your body replaces every single cell.",
+      "explain": [
+        "Different cells last very different times. The lining of your gut is renewed every few days. Red blood cells last about four months. Fat cells average about ten years.",
+        "Some cells stay with you for life. They include most neurons in the outer layer of your brain, and the cells in the middle of your eye's lens. So there's no clean seven-year reset. You're part brand-new, part original."
+      ],
+      "takeaway": "Cells renew at very different rates, and some, like many brain cells, last your whole life.",
+      "quiz": {
+        "question": "What's wrong with the 'new body every seven years' idea?",
+        "answer": "Some cells, like many neurons, are never replaced",
+        "wrong": [
+          "Cells are actually replaced every seven days",
+          "No cells are ever replaced"
+        ]
+      },
+      "checkQuery": "body replaces cells every seven years myth Frisen carbon dating neurons"
+    },
+    {
+      "id": "body-clock",
+      "topic": "Your body clock",
+      "linkedFrom": "The seven-year body swap",
+      "hook": "Fly to a race in Japan and your body still thinks it's in Britain. It takes days to catch up.",
+      "explain": [
+        "A tiny region deep in your brain acts as a master clock. It runs on a cycle of roughly 24 hours and is reset each day mainly by light hitting your eyes.",
+        "It tells your body when to feel sleepy and when to be alert. Jet lag is the clock out of sync with local time. A common rule of thumb is about a day to adjust per time zone crossed. Finding the genes behind it won a Nobel Prize in 2017."
+      ],
+      "takeaway": "A master clock in your brain runs on a roughly 24-hour cycle, reset mainly by light.",
+      "quiz": {
+        "question": "What mainly resets your body clock each day?",
+        "answer": "Light",
+        "wrong": [
+          "Food",
+          "Exercise"
+        ]
+      },
+      "checkQuery": "circadian rhythm suprachiasmatic nucleus light jet lag Nobel 2017"
+    },
+    {
+      "id": "body-100-watts",
+      "topic": "Your body runs at about 100 watts",
+      "linkedFrom": "Your body clock",
+      "hook": "Sitting still, you give off about as much heat as an old 100-watt light bulb.",
+      "explain": [
+        "Your cells burn food to stay alive, and most of that energy ends up as heat. At rest, an adult gives off roughly 80 to 100 watts.",
+        "Pack 60,000 fans into a stadium and that's around 6 megawatts of body heat, before anyone even cheers. Exercise pushes it far higher, which is why you sweat to dump the extra heat."
+      ],
+      "takeaway": "A resting adult gives off roughly 100 watts of heat, like an old light bulb.",
+      "quiz": {
+        "question": "Roughly how much heat does a resting adult give off?",
+        "answer": "About 100 watts",
+        "wrong": [
+          "About 1 watt",
+          "About 10,000 watts"
+        ]
+      },
+      "checkQuery": "human body heat output resting 100 watts metabolic rate"
+    },
+    {
+      "id": "entropy-second-law",
+      "topic": "Entropy and the second law",
+      "linkedFrom": "Your body runs at about 100 watts",
+      "hook": "Hot brakes cool down. Cold drinks warm up. Nothing ever goes the other way on its own. Why?",
+      "explain": [
+        "The second law of thermodynamics says heat flows from hot to cold, never the reverse, unless you put work in. That's why a fridge needs power.",
+        "The deeper idea is entropy, roughly a measure of how spread out energy is. Rudolf Clausius named it in 1865. Left sealed off, a system's entropy never goes down. F1 brakes can top 1,000°C, then shed that heat into the air."
+      ],
+      "takeaway": "Heat flows from hot to cold on its own, and in a sealed-off system entropy never falls.",
+      "quiz": {
+        "question": "Which way does heat flow on its own?",
+        "answer": "From hot to cold",
+        "wrong": [
+          "From cold to hot",
+          "From the bigger object to the smaller one"
+        ]
+      },
+      "checkQuery": "second law of thermodynamics entropy Clausius 1865 heat flows hot to cold"
+    },
+    {
+      "id": "quanta-energy-packets",
+      "topic": "Quanta: energy comes in packets",
+      "linkedFrom": "Entropy and the second law",
+      "hook": "Heat a poker and it glows red, then yellow, then white. Explaining that glow started quantum physics.",
+      "explain": [
+        "Around 1900, physicists couldn't explain the exact mix of colours that hot objects give off. Their theories didn't match the measurements.",
+        "In 1900, Max Planck fixed it by assuming energy is given off in tiny fixed packets, called quanta. He saw it as a maths trick. In 1905, Einstein argued light itself comes in packets, now called photons. Quantum physics grew from there."
+      ],
+      "takeaway": "Quantum physics began when Planck found energy comes in tiny fixed packets, called quanta.",
+      "quiz": {
+        "question": "What did Max Planck propose in 1900?",
+        "answer": "Energy is given off in tiny fixed packets",
+        "wrong": [
+          "Light travels faster than anything can measure",
+          "Atoms can never be split"
+        ]
+      },
+      "checkQuery": "Planck 1900 quanta black-body radiation Einstein 1905 photons"
+    },
+    {
+      "id": "sunlight-8-minutes",
+      "topic": "Sunlight is 8 minutes old",
+      "linkedFrom": "Quanta: energy comes in packets",
+      "hook": "The sunlight on your face left the Sun about 8 minutes ago. You're seeing the past.",
+      "explain": [
+        "Light is fast, about 300,000 km every second, but space is big. The Sun is around 150 million km away, so its light takes about 8 minutes 20 seconds to reach us.",
+        "The nearest other star, Proxima Centauri, is about 4.2 light years away. Its light set off over four years ago. The further out you look, the older the light, so telescopes are time machines."
+      ],
+      "takeaway": "Light takes time to travel, so we see the Sun as it was about 8 minutes ago.",
+      "quiz": {
+        "question": "How long does sunlight take to reach Earth?",
+        "answer": "About 8 minutes",
+        "wrong": [
+          "About 8 seconds",
+          "About 8 hours"
+        ]
+      },
+      "checkQuery": "sunlight travel time 8 minutes 20 seconds Proxima Centauri 4.2 light years"
+    },
+    {
+      "id": "bones-in-space",
+      "topic": "Space weakens your bones",
+      "linkedFrom": "Sunlight is 8 minutes old",
+      "hook": "Astronauts on the space station work out for around two hours a day. Without it, their bones would waste away.",
+      "explain": [
+        "On Earth, gravity loads your bones every time you stand or walk. Bones respond by staying strong. In orbit, that load vanishes.",
+        "NASA says astronauts can lose about 1 to 1.5% of the bone in their hips and legs each month in space. That's why the station has a treadmill with straps and a weight machine. Mars crews would face the same problem for years."
+      ],
+      "takeaway": "Without gravity loading them, bones weaken in space, so astronauts must exercise every day.",
+      "quiz": {
+        "question": "Why do astronauts lose bone in space?",
+        "answer": "Their bones no longer carry their weight",
+        "wrong": [
+          "Space radiation dissolves calcium",
+          "They drink too little water in orbit"
+        ]
+      },
+      "checkQuery": "astronaut bone loss 1-1.5% per month NASA exercise ISS"
+    }
+  ],
+  "crossovers": [
+    {
+      "id": "why-the-sky-is-blue",
+      "topic": "Why the sky is blue",
+      "linkedFrom": "Sunlight is 8 minutes old",
+      "subject": "earth",
+      "hook": "Sunlight is white, a mix of every colour. So why is the sky blue and the sunset red?",
+      "explain": [
+        "As sunlight passes through the air, gas molecules scatter short blue wavelengths far more than long red ones. Blue light gets bounced all over the sky, so blue reaches your eyes from every direction. This is called Rayleigh scattering.",
+        "At sunset, light crosses much more air to reach you. Most of the blue is scattered away first, leaving reds and oranges. Violet scatters even more, but the Sun gives off less of it and our eyes are less sensitive to it."
+      ],
+      "takeaway": "Air scatters blue light most, so the sky looks blue; at sunset, the long path leaves mostly red.",
+      "quiz": {
+        "question": "Why does the sky look blue?",
+        "answer": "Air scatters blue light more than red",
+        "wrong": [
+          "It reflects the colour of the oceans",
+          "Blue light is the only colour the Sun gives off"
+        ]
+      },
+      "checkQuery": "why is the sky blue Rayleigh scattering sunset red"
+    }
+  ]
+}
