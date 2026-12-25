@@ -1,0 +1,229 @@
+{
+  "subject": "economics",
+  "trail": [
+    {
+      "id": "supply-and-demand",
+      "topic": "Supply and demand",
+      "hook": "Why can a hotel room near Silverstone cost several times more on race weekend? Same bed. Same towels.",
+      "explain": [
+        "Prices are set where supply meets demand. On race weekend, demand for rooms near the track soars. The number of rooms can't change. So the price rises until only as many people want rooms as there are rooms.",
+        "It works the other way too. Flood a market with something and its price falls. Prices are signals: they tell buyers what's scarce and sellers what to make more of."
+      ],
+      "takeaway": "Prices rise when demand outstrips supply and fall when supply outstrips demand.",
+      "quiz": {
+        "question": "If demand rises but supply can't change, what happens to price?",
+        "answer": "It rises",
+        "wrong": ["It falls", "It stays the same"]
+      },
+      "checkQuery": "supply and demand price equilibrium explained"
+    },
+    {
+      "id": "price-elasticity",
+      "topic": "Price elasticity",
+      "linkedFrom": "Supply and demand",
+      "hook": "Raise the price of crisps and people buy fewer. Raise the price of petrol and most people keep buying. Why?",
+      "explain": [
+        "Price elasticity measures how much demand changes when price changes. If people can easily switch or go without, demand is elastic. A small price rise loses lots of buyers.",
+        "If they need it and have no substitute, demand is inelastic. In the short run, most drivers still have to get to work, so petrol sales barely dip when prices rise. That's why governments like taxing it."
+      ],
+      "takeaway": "Elasticity measures how much buying changes when price changes; essentials with no substitute barely move.",
+      "quiz": {
+        "question": "Why is petrol demand inelastic in the short run?",
+        "answer": "People need it and have few substitutes",
+        "wrong": ["It is always cheap", "Petrol prices never change"]
+      },
+      "checkQuery": "price elasticity of demand petrol inelastic"
+    },
+    {
+      "id": "inflation",
+      "topic": "Inflation",
+      "linkedFrom": "Price elasticity",
+      "hook": "Elasticity is about one price. Inflation is when nearly all of them climb at once.",
+      "explain": [
+        "Inflation is the rate at which prices rise across the economy. The UK measures it by tracking the cost of a big 'basket' of hundreds of everyday goods and services, month by month.",
+        "In October 2022, UK inflation hit 11.1%, the highest in about 40 years, driven largely by energy and food prices. If inflation is 10%, a £10 note buys what £9.09 bought a year ago."
+      ],
+      "takeaway": "Inflation is the general rise in prices, so the same money buys less over time.",
+      "quiz": {
+        "question": "What is inflation?",
+        "answer": "A general rise in prices across the economy",
+        "wrong": ["A rise in one product's price", "A rise in the number of banks"]
+      },
+      "checkQuery": "UK CPI inflation 11.1% October 2022 basket of goods"
+    },
+    {
+      "id": "interest-rates-boe",
+      "topic": "Interest rates and the Bank of England",
+      "linkedFrom": "Inflation",
+      "hook": "Nine people meet about eight times a year and change the cost of every mortgage in Britain.",
+      "explain": [
+        "The Bank of England's Monetary Policy Committee has nine members. Their job is to keep inflation at 2%. Their main tool is Bank Rate, the interest rate that shapes what banks charge and pay.",
+        "Raise rates and borrowing gets dearer and saving more rewarding. People spend less and price rises slow. Cut rates and the opposite happens. It's like brake bias: small tweaks, big effect on handling."
+      ],
+      "takeaway": "The Bank of England raises interest rates to slow inflation and cuts them to boost spending.",
+      "quiz": {
+        "question": "What inflation rate does the Bank of England aim for?",
+        "answer": "2%",
+        "wrong": ["0%", "5%"]
+      },
+      "checkQuery": "Bank of England Monetary Policy Committee 2% inflation target Bank Rate"
+    },
+    {
+      "id": "compound-interest",
+      "topic": "Compound interest",
+      "linkedFrom": "Interest rates and the Bank of England",
+      "hook": "Put £1,000 away at 5% a year. Don't touch it. After 30 years you don't have £2,500. You have over £4,300.",
+      "explain": [
+        "Simple interest pays you on your original money only. Compound interest pays interest on your interest too. Year one, £1,000 earns £50. Year two, £1,050 earns £52.50. It snowballs.",
+        "After 30 years at 5%, simple interest gives £2,500. Compound gives about £4,322. The same maths works against you on debts, which is why credit card balances can grow so fast."
+      ],
+      "takeaway": "Compound interest earns interest on interest, so money (and debt) snowballs over time.",
+      "quiz": {
+        "question": "What makes compound interest grow faster than simple interest?",
+        "answer": "You earn interest on past interest",
+        "wrong": ["The bank adds a yearly bonus", "The rate rises every year"]
+      },
+      "checkQuery": "compound interest vs simple interest example"
+    },
+    {
+      "id": "recessions",
+      "topic": "Recessions",
+      "linkedFrom": "Compound interest",
+      "hook": "Growth compounds year after year. So what happens when the economy goes into reverse?",
+      "explain": [
+        "In the UK, a recession usually means two quarters in a row where the economy shrinks. The economy's size is measured by GDP: the value of everything produced.",
+        "In a recession, firms sell less, cut jobs and invest less. People who lose work spend less, so other firms sell less too. The 2008 financial crisis caused the UK's deepest recession in decades at the time."
+      ],
+      "takeaway": "A recession, by the usual UK rule, is two quarters in a row of a shrinking economy.",
+      "quiz": {
+        "question": "What is the usual UK rule of thumb for a recession?",
+        "answer": "Two quarters in a row of shrinking GDP",
+        "wrong": ["Inflation above 5%", "One month of falling house prices"]
+      },
+      "checkQuery": "recession definition two consecutive quarters GDP UK"
+    },
+    {
+      "id": "lump-of-labour",
+      "topic": "The lump of labour fallacy",
+      "linkedFrom": "Recessions",
+      "style": "myth",
+      "hook": "Myth: there's a fixed number of jobs, so machines or newcomers must take them from someone.",
+      "explain": [
+        "When recessions bite, it's tempting to think jobs are a fixed pie. Economists call this the lump of labour fallacy. Work isn't a set amount. New workers also spend money, which creates demand for more work.",
+        "In 1900, around 40% of US workers worked on farms. Today it's under 2%. Tractors didn't leave 38% of people jobless forever. New kinds of work appeared. The change can still be painful for the people caught in it."
+      ],
+      "takeaway": "The number of jobs isn't fixed; new workers and new technology also create new work.",
+      "quiz": {
+        "question": "What does the lump of labour fallacy wrongly assume?",
+        "answer": "There is a fixed amount of work to go round",
+        "wrong": ["Wages never change", "Machines never break"]
+      },
+      "checkQuery": "lump of labour fallacy farm employment 1900 United States"
+    },
+    {
+      "id": "comparative-advantage",
+      "topic": "Comparative advantage",
+      "linkedFrom": "The lump of labour fallacy",
+      "hook": "Even if you're better than your mate at everything, you're both better off splitting the jobs.",
+      "explain": [
+        "In 1817, David Ricardo used England and Portugal, cloth and wine. Even if Portugal made both more cheaply, each country gains by focusing on what it gives up least to make. Then they trade.",
+        "Think of a team with a star driver who's also a great engineer. The team still hires an engineer, so the driver can drive. It's not about being best. It's about what you give up."
+      ],
+      "takeaway": "Trade pays when each side focuses on what it gives up least to produce, even if one is better at everything.",
+      "quiz": {
+        "question": "Who set out the idea of comparative advantage in 1817?",
+        "answer": "David Ricardo",
+        "wrong": ["Adam Smith", "John Maynard Keynes"]
+      },
+      "checkQuery": "Ricardo comparative advantage England Portugal cloth wine 1817"
+    },
+    {
+      "id": "prisoners-dilemma",
+      "topic": "The prisoner's dilemma",
+      "linkedFrom": "Comparative advantage",
+      "hook": "Trade helps both sides. So why do people who'd both gain from teaming up so often refuse to?",
+      "explain": [
+        "Two suspects are questioned apart. If both stay silent, both get a year. If one betrays the other, the betrayer walks free and the other gets ten. If both betray, both get five.",
+        "Whatever the other does, betraying looks better for you. So both betray and both end up worse off. Two drivers fighting wheel to wheel for a lap both lose time to the car behind."
+      ],
+      "takeaway": "In the prisoner's dilemma, each side's best move alone leaves both worse off than cooperating.",
+      "quiz": {
+        "question": "In the prisoner's dilemma, why do both end up worse off?",
+        "answer": "Each betrays because it looks best for them alone",
+        "wrong": ["They are forced to stay silent", "The police lie to them"]
+      },
+      "checkQuery": "prisoner's dilemma game theory explained"
+    },
+    {
+      "id": "tit-for-tat",
+      "topic": "Tit for tat",
+      "linkedFrom": "The prisoner's dilemma",
+      "hook": "In 1980, experts entered computer programs into a betrayal tournament. The simplest one won.",
+      "explain": [
+        "Political scientist Robert Axelrod ran a tournament where programs played the prisoner's dilemma against each other, again and again. The winner, sent in by Anatol Rapoport, was called Tit for Tat.",
+        "Its rule: cooperate on the first move, then copy whatever the other player did last time. It was nice, it hit back, and it forgave. It won a second tournament too. Repeated games reward cooperation."
+      ],
+      "takeaway": "When games repeat, starting nice and copying your opponent's last move does very well.",
+      "quiz": {
+        "question": "What does the Tit for Tat strategy do after its first move?",
+        "answer": "Copies the other player's last move",
+        "wrong": ["Always betrays", "Picks a move at random"]
+      },
+      "checkQuery": "Axelrod tournament Tit for Tat Rapoport 1980"
+    },
+    {
+      "id": "loss-aversion",
+      "topic": "Loss aversion",
+      "linkedFrom": "Tit for tat",
+      "hook": "Game theory assumes cool, rational players. Then two psychologists showed how much we hate losing.",
+      "explain": [
+        "In 1979, Daniel Kahneman and Amos Tversky showed that losses hurt more than equal gains feel good. Losing £100 stings roughly twice as much as winning £100 pleases.",
+        "So most people turn down a coin flip that wins £110 or loses £100, even though it's a good bet. It's why a team protecting a podium often drives more cautiously than one chasing it."
+      ],
+      "takeaway": "Losses feel roughly twice as powerful as equal gains, so we play it safe more than logic says.",
+      "quiz": {
+        "question": "According to loss aversion, how does losing £100 compare with winning £100?",
+        "answer": "Losing hurts roughly twice as much",
+        "wrong": ["They feel exactly the same", "Winning feels twice as strong"]
+      },
+      "checkQuery": "loss aversion Kahneman Tversky 1979 prospect theory"
+    },
+    {
+      "id": "nudges",
+      "topic": "Nudges",
+      "linkedFrom": "Loss aversion",
+      "hook": "Britain got millions more people saving for retirement without forcing anyone. It just changed the default.",
+      "explain": [
+        "If we're not fully rational, small changes in how choices are set out can steer us. Richard Thaler and Cass Sunstein called these nudges in their 2008 book.",
+        "From 2012, UK employers had to enrol staff in a workplace pension automatically. You could opt out, but most didn't. Among eligible private-sector staff, the share saving roughly doubled by the end of the decade."
+      ],
+      "takeaway": "Nudges, like changing the default, steer choices without banning any options.",
+      "quiz": {
+        "question": "How did UK pension auto-enrolment work?",
+        "answer": "Staff were enrolled unless they opted out",
+        "wrong": ["Saving was made compulsory", "Staff were paid a bonus to join"]
+      },
+      "checkQuery": "UK pension automatic enrolment 2012 participation nudge Thaler Sunstein"
+    }
+  ],
+  "crossovers": [
+    {
+      "id": "rule-of-72",
+      "topic": "The rule of 72",
+      "linkedFrom": "Compound interest",
+      "subject": "maths",
+      "hook": "Want to know how long it takes your money to double? You only need one number: 72.",
+      "explain": [
+        "Divide 72 by the yearly growth rate. The answer is roughly how many years it takes to double. At 6%, it's 72 ÷ 6 = 12 years. At 9%, about 8 years.",
+        "It works for anything that compounds, including inflation. At 3% inflation, prices double in about 24 years, so your money buys half as much. It's an approximation, but a very good one for everyday rates."
+      ],
+      "takeaway": "Divide 72 by the growth rate to estimate how many years something takes to double.",
+      "quiz": {
+        "question": "Using the rule of 72, how long does money take to double at 6%?",
+        "answer": "About 12 years",
+        "wrong": ["About 6 years", "About 72 years"]
+      },
+      "checkQuery": "rule of 72 doubling time compound interest"
+    }
+  ]
+}
