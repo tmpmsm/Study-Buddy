@@ -85,6 +85,39 @@ function failure(error: unknown, usage?: Usage): GenFail {
   return { ok: false, reason, ...(usage ? { usage } : {}) };
 }
 
+/** Why a reply can't be used, judging by how it stopped. */
+function stopFailure({ stop_reason, usage }: Reply): GenFail | null {
+  if (stop_reason === 'refusal') return { ok: false, reason: 'refusal', usage };
+  if (stop_reason === 'pause_turn') return { ok: false, reason: 'other', usage };
+  if (stop_reason === 'schema_enforcement_failed') return { ok: false, reason: 'invalid', usage };
+  return null;
+}
+
+/** The urls the web search returned. */
+function searchResults(content: Reply['content']) {
+  // A failed search has an error object here instead of a list.
+  return content.flatMap((block) =>
+    block.type === 'web_search_tool_result' && Array.isArray(block.content) ? block.content : [],
+  );
+}
+
+// With tools, the reply opens with chatter and citations can split the JSON over several text
+// blocks, so parsed_output (read from the first one) is no use. Join what follows the last
+// tool result instead.
+function jsonAfterTools(content: Reply['content']): unknown {
+  const last = content.findLastIndex((block) => block.type.endsWith('tool_result'));
+  const text = content
+    .slice(last + 1)
+    .map((block) => (block.type === 'text' ? block.text : ''))
+    .join('');
+  const fenced = /```(?:json)?([\s\S]*?)```/.exec(text);
+  try {
+    return JSON.parse(fenced ? fenced[1] : text);
+  } catch {
+    return null;
+  }
+}
+
 const normalise = (topic: string) => topic.trim().toLowerCase();
 
 const slug = (topic: string) =>
@@ -120,8 +153,9 @@ async function generateStory(client: Anthropic, request: StoryRequest): Promise<
   } catch (error) {
     return failure(error);
   }
+  const stopped = stopFailure(reply);
+  if (stopped) return stopped;
   const { usage } = reply;
-  if (reply.stop_reason === 'refusal') return { ok: false, reason: 'refusal', usage };
 
   const story = buildStory(
     reply.parsed_output,
@@ -181,24 +215,29 @@ function addUsage(a: Usage, b: Usage): Usage {
   };
 }
 
-function buildNews(output: unknown, seenTopics: string[], usage: Usage): NewsResult {
-  const invalid: GenFail = { ok: false, reason: 'invalid', usage };
+// Bad items are dropped one by one. A url counts only if the search returned exactly that url.
+function buildNews(output: unknown, urls: string[], seenTopics: string[], usage: Usage): NewsResult {
   const list = output && typeof output === 'object' && 'stories' in output ? output.stories : null;
-  if (!Array.isArray(list) || list.length === 0) return invalid;
-
+  const found = new Set(urls);
   const seen = new Set(seenTopics.map(normalise));
   const stories: Story[] = [];
-  for (const item of list.slice(0, 2)) {
+  let duplicate = false;
+  for (const item of Array.isArray(list) ? list : []) {
     const from = NewsSourceSchema.safeParse(item);
-    if (!from.success) return invalid;
+    if (!from.success || !found.has(from.data.url)) continue;
     const { outlet: label, url } = from.data;
     const story = buildStory(item, 'news', () => ({ kind: 'web', label, url }));
-    if (!story) return invalid;
-    if (seen.has(normalise(story.topic))) continue;
+    if (!story) continue;
+    if (seen.has(normalise(story.topic))) {
+      duplicate = true;
+      continue;
+    }
     seen.add(normalise(story.topic));
     stories.push(story);
+    if (stories.length === 2) break;
   }
-  return stories.length > 0 ? { ok: true, stories, usage } : { ok: false, reason: 'duplicate', usage };
+  if (stories.length > 0) return { ok: true, stories, usage };
+  return { ok: false, reason: duplicate ? 'duplicate' : 'invalid', usage };
 }
 
 /** The fallback for news: one call to search, then one to shape what it found. */
@@ -207,31 +246,33 @@ async function searchThenFormat(client: Anthropic, prompt: string, seenTopics: s
   try {
     const found = await ask(client, { prompt, search: true });
     usage = found.usage;
-    if (found.stop_reason === 'refusal') return { ok: false, reason: 'refusal', usage };
+    const stopped = stopFailure(found);
+    if (stopped) return stopped;
 
-    const notes: string[] = [];
-    const sources: string[] = [];
-    for (const block of found.content) {
-      if (block.type === 'text') notes.push(block.text);
-      // A failed search has an error object here instead of a list.
-      if (block.type === 'web_search_tool_result' && Array.isArray(block.content)) {
-        sources.push(...block.content.map((r) => `${r.title}: ${r.url}`));
-      }
-    }
-
+    const notes = found.content.map((block) => (block.type === 'text' ? block.text : '')).join('');
+    const results = searchResults(found.content);
     // With no sources, any url in the reply would be made up.
-    if (sources.length === 0) return { ok: false, reason: 'invalid', usage };
+    if (results.length === 0) return { ok: false, reason: 'invalid', usage };
 
     const shaped = await ask(client, {
-      prompt: formatNewsPrompt(prompt, notes.join(''), sources),
+      prompt: formatNewsPrompt(prompt, notes, results.map((r) => `${r.title}: ${r.url}`)),
       schema: NewsOutputSchema,
     });
     usage = addUsage(usage, shaped.usage);
-    if (shaped.stop_reason === 'refusal') return { ok: false, reason: 'refusal', usage };
-    return buildNews(shaped.parsed_output, seenTopics, usage);
+    const failed = stopFailure(shaped);
+    if (failed) return { ...failed, usage };
+    return buildNews(shaped.parsed_output, results.map((r) => r.url), seenTopics, usage);
   } catch (error) {
     return failure(error, usage);
   }
+}
+
+// The API may not allow web search and a fixed format in one request.
+function rejectsCombination(error: unknown): boolean {
+  return (
+    error instanceof Anthropic.BadRequestError &&
+    /output_config|format|json|schema|tools/i.test(error.apiMessage ?? error.message)
+  );
 }
 
 export async function generateNews(
@@ -243,11 +284,11 @@ export async function generateNews(
   try {
     reply = await ask(client, { prompt, schema: NewsOutputSchema, search: true });
   } catch (error) {
-    // The API may not allow web search and a fixed format in one request.
-    if (error instanceof Anthropic.BadRequestError) return searchThenFormat(client, prompt, a.seenTopics);
+    if (rejectsCombination(error)) return searchThenFormat(client, prompt, a.seenTopics);
     return failure(error);
   }
-  const { usage } = reply;
-  if (reply.stop_reason === 'refusal') return { ok: false, reason: 'refusal', usage };
-  return buildNews(reply.parsed_output, a.seenTopics, usage);
+  const stopped = stopFailure(reply);
+  if (stopped) return stopped;
+  const urls = searchResults(reply.content).map((r) => r.url);
+  return buildNews(jsonAfterTools(reply.content), urls, a.seenTopics, reply.usage);
 }

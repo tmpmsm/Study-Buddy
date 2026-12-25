@@ -121,6 +121,15 @@ describe('generateTrailStory', () => {
     expect(result).toEqual({ ok: false, reason: 'duplicate', usage });
   });
 
+  it('discards a reply that failed schema enforcement', async () => {
+    const reply = { ...parsed(validStory), stop_reason: 'schema_enforcement_failed' };
+    expect(await generateTrailStory(fake(reply), args)).toEqual({ ok: false, reason: 'invalid', usage });
+  });
+
+  it('treats a paused turn as other', async () => {
+    expect(await generateTrailStory(fake(stop('pause_turn')), args)).toEqual({ ok: false, reason: 'other', usage });
+  });
+
   it('reports a refusal', async () => {
     expect(await generateTrailStory(fake(stop('refusal')), args)).toEqual({ ok: false, reason: 'refusal', usage });
   });
@@ -185,11 +194,29 @@ describe('generateDeeper', () => {
   });
 });
 
+const hit = (url: string) => ({ type: 'web_search_result', title: 'Page', url });
+const results = (...urls: string[]) => ({ type: 'web_search_tool_result', content: urls.map(hit) });
+const text = (value: string) => ({ type: 'text', text: value });
+
+// A combined search reply: parsed_output is junk, as the SDK takes it from the first text block.
+const found = (output: unknown, urls = [newsItem.url], stop_reason = 'end_turn') => ({
+  stop_reason,
+  parsed_output: null,
+  usage,
+  content: [text("I'll search."), results(...urls), text(JSON.stringify(output))],
+});
+
+const badRequestSaying = (message: string) =>
+  new Anthropic.BadRequestError(400, { type: 'error', error: { type: 'invalid_request_error', message } }, undefined, new Headers());
+
 describe('generateNews', () => {
   const news = { night: '2026-12-24', seenTopics: [] as string[] };
+  const second = { ...newsItem, topic: 'Snow forecast', url: 'https://www.bbc.co.uk/news/b' };
+  const urls = [newsItem.url, second.url];
+  const topics = (result: unknown) => (result as { stories: Story[] }).stories.map((s) => s.topic);
 
   it('returns web-sourced news stories', async () => {
-    const client = fake(parsed({ stories: [newsItem, { ...newsItem, topic: 'Snow forecast' }] }));
+    const client = fake(found({ stories: [newsItem, second] }, urls));
     const result = await generateNews(client, news);
     expect(result).toMatchObject({
       ok: true,
@@ -215,8 +242,18 @@ describe('generateNews', () => {
 
   it('keeps at most two stories', async () => {
     const stories = ['One thing', 'Two things', 'Three things'].map((topic) => ({ ...newsItem, topic }));
-    const result = await generateNews(fake(parsed({ stories })), news);
-    expect((result as { stories: Story[] }).stories).toHaveLength(2);
+    expect(topics(await generateNews(fake(found({ stories })), news))).toEqual(['One thing', 'Two things']);
+  });
+
+  it('keeps the valid stories and drops the bad ones', async () => {
+    const stories = [
+      { ...newsItem, topic: 'Too long', hook: 'x'.repeat(200) },
+      { ...newsItem, topic: 'Made up', url: 'https://example.com/made-up' },
+      second,
+    ];
+    const result = await generateNews(fake(found({ stories }, urls)), news);
+    expect(result).toMatchObject({ ok: true });
+    expect(topics(result)).toEqual(['Snow forecast']);
   });
 
   it.each([
@@ -225,22 +262,28 @@ describe('generateNews', () => {
     ['an http url', { ...newsItem, url: 'http://example.com/a' }],
     ['a javascript url', { ...newsItem, url: 'javascript:alert(1)' }],
     ['a non-url', { ...newsItem, url: 'bbc' }],
+    ['a url the search did not return', { ...newsItem, url: `${newsItem.url}/` }],
     ['an overlong hook', { ...newsItem, hook: 'x'.repeat(200) }],
   ])('rejects a story with %s', async (_name, story) => {
-    expect(await generateNews(fake(parsed({ stories: [story] })), news)).toEqual({ ok: false, reason: 'invalid', usage });
+    const reply = found({ stories: [story] }, [newsItem.url, 'http://example.com/a', 'javascript:alert(1)', 'bbc']);
+    expect(await generateNews(fake(reply), news)).toEqual({ ok: false, reason: 'invalid', usage });
   });
 
   it('rejects empty output and refusals', async () => {
-    expect(await generateNews(fake(parsed(null)), news)).toMatchObject({ reason: 'invalid' });
-    expect(await generateNews(fake(parsed({ stories: [] })), news)).toMatchObject({ reason: 'invalid' });
+    expect(await generateNews(fake(found(null)), news)).toMatchObject({ reason: 'invalid' });
+    expect(await generateNews(fake(found({ stories: [] })), news)).toMatchObject({ reason: 'invalid' });
     expect(await generateNews(fake(stop('refusal')), news)).toMatchObject({ reason: 'refusal' });
+  });
+
+  it('treats a paused search as other', async () => {
+    const reply = found({ stories: [newsItem] }, urls, 'pause_turn');
+    expect(await generateNews(fake(reply), news)).toEqual({ ok: false, reason: 'other', usage });
   });
 
   it('drops seen and repeated topics', async () => {
     const stories = [newsItem, { ...newsItem, topic: 'rate cut ' }];
-    const one = await generateNews(fake(parsed({ stories })), news);
-    expect((one as { stories: Story[] }).stories).toHaveLength(1);
-    const none = await generateNews(fake(parsed({ stories })), { ...news, seenTopics: ['Rate Cut'] });
+    expect(topics(await generateNews(fake(found({ stories })), news))).toHaveLength(1);
+    const none = await generateNews(fake(found({ stories })), { ...news, seenTopics: ['Rate Cut'] });
     expect(none).toEqual({ ok: false, reason: 'duplicate', usage });
   });
 
@@ -248,14 +291,30 @@ describe('generateNews', () => {
     stop_reason: 'end_turn',
     parsed_output: null,
     usage: { ...usage, server_tool_use: { web_search_requests: 2 } },
-    content: [
-      { type: 'web_search_tool_result', content: [{ type: 'web_search_result', title: 'Rates', url: newsItem.url }] },
-      { type: 'text', text: 'The Bank cut rates.' },
-    ],
+    content: [results(newsItem.url), text('The Bank cut rates.')],
   };
+  const unsupported = () => badRequestSaying('output_config.format is not supported with these tools');
 
-  it('splits into search then format if the API rejects the two together', async () => {
-    const client = fake(throws(badRequest()), searched, parsed({ stories: [newsItem] }));
+  it.each([
+    'output_config: not allowed with web search',
+    'Structured Format cannot be combined',
+    'invalid JSON mode',
+    'Schema is not compatible with citations',
+    'tools cannot be used here',
+  ])('splits into search then format on the 400 "%s"', async (message) => {
+    const client = fake(throws(badRequestSaying(message)), searched, parsed({ stories: [newsItem] }));
+    expect(await generateNews(client, news)).toMatchObject({ ok: true });
+    expect(client.requests).toHaveLength(3);
+  });
+
+  it('does not split on an unrelated 400', async () => {
+    const client = fake(throws(badRequestSaying('Your credit balance is too low')));
+    expect(await generateNews(client, news)).toEqual({ ok: false, reason: 'other' });
+    expect(client.requests).toHaveLength(1);
+  });
+
+  it('searches, then formats what was found', async () => {
+    const client = fake(throws(unsupported()), searched, parsed({ stories: [newsItem] }));
     const result = await generateNews(client, news);
     expect(result).toMatchObject({
       ok: true,
@@ -270,15 +329,26 @@ describe('generateNews', () => {
     expect(JSON.stringify(format.messages)).toContain(newsItem.url);
   });
 
+  it('checks urls against the search in the two-call path too', async () => {
+    const client = fake(throws(unsupported()), searched, parsed({ stories: [second] }));
+    expect(await generateNews(client, news)).toMatchObject({ ok: false, reason: 'invalid' });
+  });
+
+  it('does not format a paused search', async () => {
+    const client = fake(throws(unsupported()), { ...searched, stop_reason: 'pause_turn' });
+    expect(await generateNews(client, news)).toMatchObject({ ok: false, reason: 'other', usage: { input_tokens: 100 } });
+    expect(client.requests).toHaveLength(2);
+  });
+
   it('does not ask for stories when the search found no sources', async () => {
-    const client = fake(throws(badRequest()), { ...searched, content: [{ type: 'text', text: 'Nothing.' }] });
+    const client = fake(throws(unsupported()), { ...searched, content: [text('Nothing.')] });
     expect(await generateNews(client, news)).toMatchObject({ ok: false, reason: 'invalid' });
     expect(client.requests).toHaveLength(2);
   });
 
   it('keeps the search usage if the format call fails', async () => {
     const limited = new Anthropic.RateLimitError(429, {}, 'slow', new Headers());
-    const result = await generateNews(fake(throws(badRequest()), searched, throws(limited)), news);
+    const result = await generateNews(fake(throws(unsupported()), searched, throws(limited)), news);
     expect(result).toMatchObject({ ok: false, reason: 'rate', usage: { input_tokens: 100 } });
   });
 
@@ -291,7 +361,7 @@ describe('generateNews', () => {
 
 // The fakes above bypass the SDK, so check against the real one with a canned HTTP reply.
 describe('through the real SDK', () => {
-  function sdk(text: string, stop_reason = 'end_turn') {
+  function sdk(reply: string | object[], stop_reason = 'end_turn') {
     const bodies: any[] = [];
     const client = new Anthropic({
       apiKey: 'sk-test',
@@ -305,7 +375,7 @@ describe('through the real SDK', () => {
           type: 'message',
           role: 'assistant',
           model: MODEL,
-          content: [{ type: 'text', text }],
+          content: typeof reply === 'string' ? [{ type: 'text', text: reply }] : reply,
           stop_reason,
           usage,
         });
@@ -336,8 +406,26 @@ describe('through the real SDK', () => {
     expect(await generateTrailStory(client, args)).toEqual({ ok: false, reason: 'invalid', usage });
   });
 
-  it('builds the news format', async () => {
-    const { client } = sdk(JSON.stringify({ stories: [newsItem] }));
-    expect(await generateNews(client, { night: '2026-12-24', seenTopics: [] })).toMatchObject({ ok: true });
+  it.each([
+    ['plain', (json: string) => json],
+    ['fenced', (json: string) => '```json\n' + json + '\n```'],
+  ])('reads %s news JSON split over blocks after the search', async (_name, wrap) => {
+    const json = wrap(JSON.stringify({ stories: [newsItem] }));
+    const { client, bodies } = sdk([
+      { type: 'text', text: "I'll search for tonight's news." },
+      { type: 'server_tool_use', id: 'srvtoolu_1', name: 'web_search', input: { query: 'news' } },
+      {
+        type: 'web_search_tool_result',
+        tool_use_id: 'srvtoolu_1',
+        content: [{ ...hit(newsItem.url), encrypted_content: 'x', page_age: null }],
+      },
+      { type: 'text', text: json.slice(0, 40) },
+      { type: 'text', text: json.slice(40) },
+    ]);
+    expect(await generateNews(client, { night: '2026-12-24', seenTopics: [] })).toMatchObject({
+      ok: true,
+      stories: [{ topic: 'Rate cut' }],
+    });
+    expect(bodies).toHaveLength(1);
   });
 });
