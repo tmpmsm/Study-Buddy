@@ -398,11 +398,23 @@ describe('useStudyBuddy', () => {
     await act(() => result.current.onStoryRead(trail[0], PROPER));
     await act(() => result.current.onStoryRead(trail[0], PROPER));
     expect(result.current.pointsTonight).toBe(10);
-    // A skim marks it seen, so reading it properly afterwards doesn't score either.
+    expect(result.current.nights[0].ideasRead).toBe(1);
+  });
+
+  it('scores a proper read after a skim, and schedules its first quiz', async () => {
+    const { result } = setup();
+    await ready(result);
+    await act(() => result.current.pickTrack('psychology'));
     await act(() => result.current.onStoryRead(trail[1], SKIM));
+    expect(result.current.pointsTonight).toBe(0);
     await act(() => result.current.onStoryRead(trail[1], PROPER));
     expect(result.current.pointsTonight).toBe(10);
-    expect(result.current.nights[0].ideasRead).toBe(1);
+    expect(result.current.progress.find((p) => p.storyId === trail[1].id)).toMatchObject({
+      readNight: '2026-12-25',
+      dueNight: '2026-12-26',
+    });
+    await act(() => result.current.onStoryRead(trail[1], PROPER));
+    expect(result.current.pointsTonight).toBe(10);
   });
 
   it('scores a quiz answer once a night', async () => {

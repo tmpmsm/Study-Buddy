@@ -25,11 +25,13 @@ describe('recordRead', () => {
     expect(recordRead(undefined, s, [2000, 2000, 2000], NIGHT, 5).scores).toBe(false);
   });
 
-  it('a proper read after a skim only marks it seen: only a first read scores', () => {
+  it('a proper read after a skim scores and schedules the first quiz', () => {
     const skimmed = recordRead(undefined, s, skim, '2026-12-20', 1).progress;
     const out = recordRead({ ...skimmed, saved: true }, s, proper, NIGHT, 5);
-    expect(out.scores).toBe(false);
-    expect(out.progress).toEqual({ ...skimmed, saved: true, lastSeenAt: 5 });
+    expect(out.scores).toBe(true);
+    expect(out.progress).toMatchObject({ readNight: NIGHT, dueNight: '2026-12-26', box: 0, saved: true, lastSeenAt: 5 });
+    // Skimmed again afterwards: seen, nothing more.
+    expect(recordRead(out.progress, s, skim, NIGHT, 6)).toEqual({ scores: false, progress: { ...out.progress, lastSeenAt: 6 } });
   });
 
   it('leaves the schedule alone on a re-read', () => {

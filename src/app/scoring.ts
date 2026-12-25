@@ -25,8 +25,9 @@ export function pageCount(story: Story): number {
 }
 
 /**
- * Any read marks the story seen (readNight set) and updates lastSeenAt. Only the first proper
- * read, one where readNight was still null, scores and schedules the first quiz.
+ * Any read marks the story seen (readNight set) and updates lastSeenAt. The first proper read
+ * scores and schedules the first quiz. A skim doesn't block it: a story that has never been
+ * scheduled (dueNight null; every schedule sets one) can still score once.
  */
 export function recordRead(
   p: Progress | undefined,
@@ -35,9 +36,10 @@ export function recordRead(
   night: string,
   now: number,
 ): { progress: Progress; scores: boolean } {
-  const firstRead = (p?.readNight ?? null) === null;
-  const scores = firstRead && isProperRead(pageMs, pageCount(story));
-  if (scores) return { scores, progress: scheduleAfterRead(p, story, night, now) };
+  const neverScheduled = !p || p.readNight === null || p.dueNight === null;
+  const scores = neverScheduled && isProperRead(pageMs, pageCount(story));
+  // scheduleAfterRead treats a set readNight as a re-read, so clear a skim's first.
+  if (scores) return { scores, progress: scheduleAfterRead(p && { ...p, readNight: null }, story, night, now) };
   const base = p ?? blankProgress(story, now);
   return { scores, progress: { ...base, readNight: base.readNight ?? night, lastSeenAt: now } };
 }
