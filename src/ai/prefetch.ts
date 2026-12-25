@@ -100,8 +100,9 @@ export function createPrefetcher(deps: PrefetchDeps): { run(state: PrefetchState
         await setMeta(db, 'lastAiError', AUTH_MESSAGE);
         return 'stop';
       }
-      // A call that never got through costs nothing, so it doesn't use up the budget.
-      if (reply.reason !== 'rate' && reply.reason !== 'network') await addFailure(state.night, slot);
+      // Only a call that never got through is free; anything billed uses up the budget.
+      const free = !reply.usage && (reply.reason === 'rate' || reply.reason === 'network');
+      if (!free) await addFailure(state.night, slot);
       if (reply.reason === 'rate' || reply.reason === 'network' || reply.reason === 'other') {
         await setMeta(db, 'lastAiError', STOP_MESSAGES[reply.reason]);
         return 'stop';

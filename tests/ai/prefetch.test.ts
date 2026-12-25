@@ -224,6 +224,15 @@ describe('prefetch', () => {
     expect(gen.generateNews).toHaveBeenCalledTimes(2);
   });
 
+  it('counts a network failure that was still billed', async () => {
+    // The news fallback: the search was paid for, then the connection dropped.
+    gen.generateNews.mockResolvedValue({ ok: false, reason: 'network', usage });
+    for (let i = 0; i < 3; i++) await pf.run(state);
+    expect(gen.generateNews).toHaveBeenCalledTimes(2);
+    expect(await getMeta(db, 'aiFailures')).toEqual({ night: NIGHT, trail: 0, crossover: 0, news: 2 });
+    expect(await getMeta(db, 'newsNight')).toBe(NIGHT);
+  });
+
   it.each(['rate', 'network'] as const)('does not count %s failures, so news still arrives later', async (reason) => {
     for (let i = 0; i < 3; i++) gen.generateNews.mockResolvedValueOnce({ ok: false, reason });
     for (let i = 0; i < 3; i++) await pf.run(state);
