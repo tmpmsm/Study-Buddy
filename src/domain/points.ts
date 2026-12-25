@@ -60,9 +60,9 @@ export function applyEvent(n: NightStats, e: GameEvent, hour: number): NightStat
   }
 }
 
-/** Nights in a row with an idea read. Tonight not read yet doesn't break it. */
+/** Nights in a row with an idea read or a quiz answered. Tonight not done yet doesn't break it. */
 export function currentStreak(nights: NightStats[], today: string): number {
-  const read = new Set(nights.filter((n) => n.ideasRead > 0).map((n) => n.night));
+  const read = new Set(nights.filter((n) => n.ideasRead > 0 || n.quizRight + n.quizWrong > 0).map((n) => n.night));
   let night = read.has(today) ? today : addNights(today, -1);
   let streak = 0;
   while (read.has(night)) {

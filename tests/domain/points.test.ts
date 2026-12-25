@@ -100,4 +100,16 @@ describe('currentStreak', () => {
     expect(currentStreak([night('2026-12-23', 0)], '2026-12-24')).toBe(0);
     expect(currentStreak([], '2026-12-24')).toBe(0);
   });
+
+  it('counts a night with only quiz answers, right or wrong', () => {
+    const quizNight = (key: string, quizRight: number, quizWrong: number): NightStats => ({
+      ...night(key, 0),
+      quizRight,
+      quizWrong,
+    });
+    expect(
+      currentStreak([night('2026-12-22', 1), quizNight('2026-12-23', 1, 0), quizNight('2026-12-24', 0, 1)], '2026-12-24'),
+    ).toBe(3);
+    expect(currentStreak([night('2026-12-22', 1), quizNight('2026-12-23', 0, 0)], '2026-12-24')).toBe(0);
+  });
 });
