@@ -25,10 +25,20 @@ export function Feed({ items, onNeedMore, renderItem }: FeedProps) {
   // A short list may never be scrolled, so look whenever its length changes.
   useEffect(check, [items.length]);
 
+  // Keys ignore position, so inserting an item never remounts the ones after it.
+  // The count only separates repeats, such as a second pit stop.
+  const seen = new Map<string, number>();
+  const keys = items.map((item) => {
+    const base = 'story' in item ? `${item.kind}:${item.story.id}` : item.kind;
+    const repeat = seen.get(base) ?? 0;
+    seen.set(base, repeat + 1);
+    return `${base}:${repeat}`;
+  });
+
   return (
     <div ref={ref} className="feed" role="feed" aria-label="Ideas" onScroll={check}>
       {items.map((item, index) => (
-        <div className="feed-item" key={`${item.kind}:${'story' in item ? item.story.id : ''}:${index}`}>
+        <div className="feed-item" key={keys[index]}>
           {renderItem(item, index)}
         </div>
       ))}

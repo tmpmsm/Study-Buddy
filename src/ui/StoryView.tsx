@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
-import { MIN_MS_PER_PAGE } from '../domain/points';
+import { isProperRead, MIN_MS_PER_PAGE } from '../domain/points';
 import { subjectColor, subjectName } from '../domain/subjects';
 import type { Story } from '../domain/types';
 
@@ -20,8 +20,8 @@ export interface StoryViewProps {
 
 /**
  * Times each page while the story is on screen. Reports once: when the last page
- * has had long enough to be read, or as the story leaves the screen after that
- * page was reached.
+ * has had long enough to be read, or as the story leaves the screen if the read
+ * already counts. Leaving earlier only pauses, so a revisit carries on.
  */
 function useReadTimer(pageCount: number, onRead: (pageMs: number[]) => void) {
   const rootRef = useRef<HTMLElement>(null);
@@ -35,7 +35,6 @@ function useReadTimer(pageCount: number, onRead: (pageMs: number[]) => void) {
     let onScreen = false;
     let since: number | null = null;
     let timeout: ReturnType<typeof setTimeout> | undefined;
-    let reached = false;
     let reported = false;
 
     function stop() {
@@ -62,14 +61,16 @@ function useReadTimer(pageCount: number, onRead: (pageMs: number[]) => void) {
       turnTo(next: number) {
         stop();
         page = next;
-        if (page === last) reached = true;
         start();
       },
       setOnScreen(visible: boolean) {
         onScreen = visible;
-        if (visible) start();
-        else if (reached) report();
-        else stop();
+        if (visible) {
+          start();
+          return;
+        }
+        stop();
+        if (isProperRead(pageMs, pageCount)) report();
       },
       setHidden(hidden: boolean) {
         if (hidden) stop();
@@ -152,6 +153,7 @@ export function StoryView({
   const { rootRef, turnTo } = useReadTimer(pages.length, onRead);
   const press = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
+  const captionId = useId();
 
   function move(step: 1 | -1) {
     const next = page + step;
@@ -256,6 +258,7 @@ export function StoryView({
           className="action"
           aria-label="Go deeper"
           aria-busy={deeperState === 'loading'}
+          aria-describedby={deeperState === 'unavailable' ? captionId : undefined}
           title={deeperState === 'unavailable' ? DEEPER_UNAVAILABLE : undefined}
           disabled={deeperState !== 'idle'}
           onClick={onDeeper}
@@ -266,6 +269,12 @@ export function StoryView({
           <button type="button" className="action" aria-label="Share" onClick={share}>
             ↗ Share
           </button>
+        )}
+        {/* Shown as text too: a phone never shows the tooltip. */}
+        {deeperState === 'unavailable' && (
+          <p id={captionId} className="action-caption">
+            {DEEPER_UNAVAILABLE}
+          </p>
         )}
       </div>
     </article>

@@ -5,7 +5,7 @@ export function PitStop({ minutes, ideasTonight }: { minutes: number; ideasTonig
         ☕
       </span>
       <h2>{minutes} minutes in. Pit stop?</h2>
-      <p>You've learned {ideasTonight} ideas tonight. Your brain stores them better after a break. Keep going if you like.</p>
+      <p>You've learned {ideasTonight} {ideasTonight === 1 ? 'idea' : 'ideas'} tonight. Your brain stores them better after a break. Keep going if you like.</p>
     </section>
   );
 }

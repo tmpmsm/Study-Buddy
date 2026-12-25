@@ -43,4 +43,23 @@ describe('Feed', () => {
     rerender(<Feed items={items(2)} onNeedMore={onNeedMore} renderItem={renderItem} />);
     expect(onNeedMore).toHaveBeenCalledTimes(1);
   });
+
+  it('keeps each item mounted when one is inserted before it', () => {
+    const story = (id: string) => ({ kind: 'story', story: { id } }) as FeedItem;
+    const render_ = (item: FeedItem) => <p>{'story' in item ? item.story.id : item.kind}</p>;
+    const error = vi.spyOn(console, 'error');
+    const pit: FeedItem = { kind: 'pitstop', minutes: 30, ideasTonight: 1 };
+    const { rerender } = render(<Feed items={[story('a'), story('b'), pit]} onNeedMore={() => {}} renderItem={render_} />);
+    const b = screen.getByText('b');
+    const stop = screen.getByText('pitstop');
+    // A deeper story goes in after "a"; a repeat and a second pit stop arrive at the end.
+    rerender(
+      <Feed items={[story('a'), story('new'), story('b'), pit, story('a'), pit]} onNeedMore={() => {}} renderItem={render_} />,
+    );
+    expect(screen.getByText('b')).toBe(b);
+    expect(screen.getAllByText('pitstop')[0]).toBe(stop);
+    expect(screen.getAllByText('a')).toHaveLength(2);
+    expect(error).not.toHaveBeenCalled(); // no duplicate keys
+    error.mockRestore();
+  });
 });

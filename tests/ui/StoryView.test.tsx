@@ -116,7 +116,23 @@ describe('StoryView', () => {
     expect(onRead.mock.calls[0][0]).toEqual([2000, 2000, 1500]);
   });
 
-  it('reports what it has when swiped away from the last page early', () => {
+  it('reports nothing when left before the read counts', () => {
+    const scrollTo = fakeObserver();
+    const onRead = vi.fn();
+    const { unmount } = render(<StoryView {...props} story={s3pages} onRead={onRead} />);
+    scrollTo(1);
+    wait(2000);
+    fireEvent.click(next());
+    wait(2000);
+    fireEvent.click(next());
+    wait(300);
+    scrollTo(0);
+    wait(60_000);
+    unmount();
+    expect(onRead).not.toHaveBeenCalled();
+  });
+
+  it('picks up where it left off on a revisit, and reports one proper read', () => {
     const scrollTo = fakeObserver();
     const onRead = vi.fn();
     render(<StoryView {...props} story={s3pages} onRead={onRead} />);
@@ -127,8 +143,15 @@ describe('StoryView', () => {
     fireEvent.click(next());
     wait(300);
     scrollTo(0);
+    wait(60_000);
+    scrollTo(1);
+    wait(1200);
+    scrollTo(0);
+    scrollTo(1);
+    wait(10_000);
     expect(onRead).toHaveBeenCalledTimes(1);
-    expect(onRead.mock.calls[0][0]).toEqual([2000, 2000, 300]);
+    expect(onRead.mock.calls[0][0]).toEqual([2000, 2000, 1500]);
+    expect(isProperRead(onRead.mock.calls[0][0], 3)).toBe(true);
   });
 
   it('pauses the clock while the app is in the background', () => {
@@ -202,6 +225,9 @@ describe('StoryView', () => {
     const button = screen.getByRole('button', { name: 'Go deeper' });
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute('title', 'Needs a connection and a Claude key');
+    const caption = screen.getByText('Needs a connection and a Claude key');
+    expect(caption).toBeVisible();
+    expect(button).toHaveAttribute('aria-describedby', caption.id);
   });
 
   it('hides Share when unsupported, and shares hook and takeaway when supported', async () => {

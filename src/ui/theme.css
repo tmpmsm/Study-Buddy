@@ -217,9 +217,10 @@ a {
 .story-source a {
   position: relative;
   z-index: 2;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   min-width: 44px;
-  padding: 10px 0;
+  min-height: 44px;
 }
 
 .tap {
@@ -262,6 +263,14 @@ a {
   min-width: 44px;
   padding: 6px 12px;
   font-size: 0.8rem;
+}
+
+.action-caption {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-align: center;
 }
 
 .action:disabled {

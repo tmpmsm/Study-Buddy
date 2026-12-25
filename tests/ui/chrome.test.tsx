@@ -44,6 +44,13 @@ describe('PitStop', () => {
   });
 });
 
+describe('PitStop with one idea', () => {
+  it('says "1 idea"', () => {
+    render(<PitStop minutes={30} ideasTonight={1} />);
+    expect(screen.getByRole('region', { name: 'Pit stop' })).toHaveTextContent("You've learned 1 idea tonight.");
+  });
+});
+
 describe('BadgeToast', () => {
   it('celebrates for 2.5 seconds, even if the parent re-renders', () => {
     vi.useFakeTimers();
