@@ -357,6 +357,192 @@ a {
   font-size: 2.5rem;
 }
 
+/* The app: top bar, an optional banner, then the feed filling the rest */
+.app {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app > .topbar {
+  flex: none;
+}
+
+.app > .feed {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+.banner {
+  margin: 0;
+  padding: 4px var(--edge-guard);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* Full-screen sheets over the feed. The badge toast stays above them. */
+.sheet {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sheet ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid #ffffff33;
+  border-radius: 12px;
+  background: #ffffff14;
+}
+
+.button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.button:disabled {
+  opacity: 0.5;
+}
+
+.danger {
+  border-color: #ff5a5a;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Track picker */
+.track-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 8px;
+  text-align: left;
+  font-weight: 600;
+}
+
+/* Trophies */
+.badges li,
+.levels li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.levels li {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.badge-emoji {
+  font-size: 2rem;
+}
+
+.badges p {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.badges .locked {
+  opacity: 0.45;
+}
+
+.badges .locked .badge-emoji {
+  filter: grayscale(1);
+}
+
+.levels progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.season {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+  text-align: left;
+}
+
+.season th,
+.season td {
+  padding: 6px 4px;
+  border-bottom: 1px solid #ffffff22;
+}
+
+/* Settings */
+.key-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #ffffff33;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.check input[type="file"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.check input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--accent);
+}
+
+.muted-box {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.key-input + .row {
+  margin-top: 8px;
+}
+
 /* Motion only for those who haven't asked for less of it. */
 @media (prefers-reduced-motion: no-preference) {
   .story-page {

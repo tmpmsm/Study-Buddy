@@ -264,4 +264,20 @@ describe('StoryView', () => {
     fireEvent.click(next());
     expect(screen.getByText(/Study Buddy library/)).toHaveTextContent('Study Buddy library · Check this');
   });
+
+  it('stops the clock while paused, and carries on after', async () => {
+    const onRead = vi.fn();
+    const { rerender } = render(<StoryView {...props} story={s3pages} onRead={onRead} />);
+    const show = (paused: boolean) => rerender(<StoryView {...props} story={s3pages} onRead={onRead} paused={paused} />);
+    const user = setup();
+    await user.click(next());
+    await user.click(next());
+    show(true);
+    wait(60_000);
+    expect(onRead).not.toHaveBeenCalled();
+    show(false);
+    wait(10_000);
+    expect(onRead).toHaveBeenCalledTimes(1);
+    expect(onRead.mock.calls[0][0].reduce((a: number, b: number) => a + b, 0)).toBeLessThan(60_000);
+  });
 });

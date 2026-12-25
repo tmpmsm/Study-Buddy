@@ -16,6 +16,8 @@ export interface StoryViewProps {
   deeperState: 'idle' | 'loading' | 'unavailable';
   onDeeper(): void;
   onActivity?(): void;
+  /** True while something covers the feed, so the time doesn't count as reading. */
+  paused?: boolean;
 }
 
 /**
@@ -23,7 +25,7 @@ export interface StoryViewProps {
  * has had long enough to be read, or as the story leaves the screen if the read
  * already counts. Leaving earlier only pauses, so a revisit carries on.
  */
-function useReadTimer(pageCount: number, onRead: (pageMs: number[]) => void) {
+function useReadTimer(pageCount: number, onRead: (pageMs: number[]) => void, paused: boolean) {
   const rootRef = useRef<HTMLElement>(null);
   const onReadRef = useRef(onRead);
   onReadRef.current = onRead;
@@ -33,6 +35,7 @@ function useReadTimer(pageCount: number, onRead: (pageMs: number[]) => void) {
     const last = pageCount - 1;
     let page = 0;
     let onScreen = false;
+    let covered = false;
     let since: number | null = null;
     let timeout: ReturnType<typeof setTimeout> | undefined;
     let reported = false;
@@ -49,7 +52,7 @@ function useReadTimer(pageCount: number, onRead: (pageMs: number[]) => void) {
       onReadRef.current([...pageMs]);
     }
     function start() {
-      if (since !== null || !onScreen || document.hidden) return;
+      if (since !== null || !onScreen || covered || document.hidden) return;
       since = Date.now();
       if (page !== last || reported) return;
       // Long enough for the whole story to count, never less than one page's worth.
@@ -76,8 +79,15 @@ function useReadTimer(pageCount: number, onRead: (pageMs: number[]) => void) {
         if (hidden) stop();
         else start();
       },
+      setCovered(next: boolean) {
+        covered = next;
+        if (next) stop();
+        else start();
+      },
     };
   });
+
+  useEffect(() => timer.setCovered(paused), [timer, paused]);
 
   useEffect(() => {
     const onVisibility = () => timer.setHidden(document.hidden);
@@ -146,11 +156,12 @@ export function StoryView({
   deeperState,
   onDeeper,
   onActivity,
+  paused = false,
 }: StoryViewProps) {
   const pages = [story.hook, ...story.explain, story.takeaway];
   const last = pages.length - 1;
   const [page, setPage] = useState(0);
-  const { rootRef, turnTo } = useReadTimer(pages.length, onRead);
+  const { rootRef, turnTo } = useReadTimer(pages.length, onRead, paused);
   const press = useRef<{ x: number; y: number } | null>(null);
   const swiped = useRef(false);
   const captionId = useId();
